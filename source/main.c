@@ -87,8 +87,9 @@ static uint64_t readKeys(void)
 }
 
 // How many frames a second go out (while something moves, and on the GPU
-// while the screen is kept awake), and the interval the screen shows them at:
-// logged a few times, to see whether the 120 Hz screen is used.
+// while the screen is kept awake): logged a few times, to see whether the
+// 120 Hz screen is used. The screen's own interval isn't asked for: asking
+// opens a display event that libounce closes only at exit, after the GPU.
 static void frameRate(void)
 {
     static uint64_t first, last;
@@ -107,12 +108,7 @@ static void frameRate(void)
     run = 1;
     if (logged && fps > logged_fps * 0.9 && fps < logged_fps * 1.1)
         return;  // About the same as before.
-    u16 num = 0, den = 0;
-    Result rc = nwindowGetPresentInterval(nwindowGetDefault(), &num, &den);
-    if (R_SUCCEEDED(rc))
-        logLine("frames: %.0f a second (the screen: one every %u/%u s)", fps, num, den);
-    else
-        logLine("frames: %.0f a second", fps);
+    logLine("frames: %.0f a second", fps);
     logged_fps = fps;
     logged++;
 }
@@ -141,6 +137,25 @@ static bool keepScreenAwake(uint64_t still_ns)
 #else
     (void)still_ns;
     return false;
+#endif
+}
+
+// Quitting closes the screen in an order that leaves nothing for libounce's
+// own exit, which runs after the GPU driver has shut down: KaiMods crashed
+// instead of going back to the homebrew menu while its window still asked
+// for 120 Hz then. The request is taken back while the GPU still draws, and
+// once drawing has stopped, the window's display layer is closed (as
+// libounce's notes say to before the GPU is opened again: the homebrew menu
+// opens it next). The result is logged.
+static void screenExit(void)
+{
+#ifdef __SWITCH2__
+    nwindowSetSwapInterval(nwindowGetDefault(), 1);  // Every 60th of a second: the 120 Hz request goes.
+#endif
+    gfxExit();
+#ifdef __SWITCH2__
+    Result rc = nwindowReleaseVi2Layer(nwindowGetDefault());
+    logLine("exit: screen closed (0x%X)", rc);
 #endif
 }
 
@@ -227,11 +242,13 @@ int main(int argc, char **argv)
         else
             svcSleepThread(4000000ULL);  // Nothing to draw: the buttons again in 4 ms, so a press shows at once.
     }
+    logLine("exit: closing");
     appDestroy(app);
+    logLine("exit: background work stopped");
     dumpExit();
     galleryUnmount();
     fontExit();
-    gfxExit();
+    screenExit();
     if (net)
         netExit();
     logLine("bye");

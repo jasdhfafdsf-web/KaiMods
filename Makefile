@@ -25,7 +25,7 @@ INCLUDES	:=	source third_party usb/include
 ROMFS		:=	romfs
 APP_TITLE	:=	KaiMods
 APP_AUTHOR	:=	kaiHEN mod manager
-APP_VERSION	:=	1.0.0
+APP_VERSION	:=	1.0.1
 ICON		:=	icon.jpg
 
 ARCH	:=	$(SWITCH2_CPU) -mtp=soft -fPIE

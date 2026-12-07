@@ -3,6 +3,15 @@
 Newest first. Each release has its version and date, then what was added,
 changed and fixed. The version is `APP_VERSION` in the `Makefile`.
 
+## 1.0.1 (2026-12-07)
+
+### Fixed
+
+- Pressing **+** now goes back to the homebrew menu. Before, the console
+  could close KaiMods with an error instead. KaiMods now closes the screen
+  itself before it quits.
+- The log records each step of quitting (lines starting **exit:**).
+
 ## 1.0.0 (2026-12-06)
 
 The first public release.
