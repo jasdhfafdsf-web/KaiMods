@@ -1,0 +1,34 @@
+{
+    "_idRow": 1000679,
+    "_sFile": "visuals_fixed.zip",
+    "_nFilesize": 2864,
+    "_tsDateAdded": 1686630234,
+    "_nDownloadCount": 51625,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1000679",
+    "_sMd5Checksum": "dfce555f338c8a7a1ce67c953063b8d3",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Merged Disable FXAA into PCHTXT, Sky Island Standalone Added at the request of Zakai",
+    "_aArchiveFileTree": {
+        "Sky Island Fix Standalone": {
+            "exefs": [
+                "1.1.2.pchtxt"
+            ]
+        },
+        "Visuals Fixed 30fps": {
+            "exefs": [
+                "1.1.2.pchtxt"
+            ]
+        },
+        "Visuals Fixed 60fps": {
+            "exefs": [
+                "1.1.2.pchtxt"
+            ]
+        }
+    }
+}

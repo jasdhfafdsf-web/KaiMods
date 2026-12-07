@@ -1,0 +1,38 @@
+{
+    "_idRow": 996800,
+    "_sFile": "16-10_steam_deck_.zip",
+    "_nFilesize": 44768459,
+    "_tsDateAdded": 1686082178,
+    "_nDownloadCount": 2757,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/996800",
+    "_sMd5Checksum": "ae97e0136dcc4506bcdffe79d3046cc5",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_aArchiveFileTree": {
+        "16-10 (Steam Deck)": {
+            "exefs": [
+                "main-1.1.0.pchtxt",
+                "main-1.1.1.pchtxt",
+                "main-1.1.2.pchtxt"
+            ],
+            "romfs": {
+                "Font": [
+                    "Font.Nin_NX_NVN.bfarc.zs",
+                    "Font_CNzh.Nin_NX_NVN.bfarc.zs",
+                    "Font_KRko.Nin_NX_NVN.bfarc.zs",
+                    "Font_TWzh.Nin_NX_NVN.bfarc.zs"
+                ],
+                "UI": {
+                    "LayoutArchive": [
+                        "Common.Product.110.Nin_NX_NVN.blarc.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

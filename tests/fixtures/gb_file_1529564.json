@@ -1,0 +1,1929 @@
+{
+    "_idRow": 1529564,
+    "_sFile": "kepa_-_wolflink_ver32_ch.zip",
+    "_nFilesize": 119051131,
+    "_tsDateAdded": 1759333825,
+    "_nDownloadCount": 1361,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1529564",
+    "_sMd5Checksum": "bc646c1802c23fc7b62e350b6b8c6ec6",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_aArchiveFileTree": {
+        "KePa - WolfLink Ver3.2_Ch": {
+            "0": "\u4f7f\u7528\u524d\u52a1\u5fc5\u5148\u9605\u8bfb\u672c\u8bf4\u660e.txt",
+            "\u514d\u914d\u7f6e\u7248\u672c(\u7528\u4e8e\u6392\u67e5\u8fd0\u884c\u5931\u8d25\u7684\u539f\u56e0)": {
+                "romfs": {
+                    "Mals": [
+                        "EUen.Product.110.sarc.zs",
+                        "USen.Product.110.sarc.zs"
+                    ],
+                    "Model": [
+                        "Armor_001.Armor_001_Head_A.bfres.mc",
+                        "Armor_001.Armor_001_Head_B.bfres.mc",
+                        "Armor_001.Armor_001_Lower.bfres.mc",
+                        "Armor_001.Armor_001_RaulSkin_Upper.bfres.mc",
+                        "Armor_005.Armor_005_Head.bfres.mc",
+                        "Armor_005.Armor_005_Lower.bfres.mc",
+                        "Armor_005.Armor_005_RaulSkin_Upper.bfres.mc",
+                        "Armor_006.Armor_006_Head.bfres.mc",
+                        "Armor_006.Armor_006_Lower.bfres.mc",
+                        "Armor_006.Armor_006_RaulSkin_Upper.bfres.mc",
+                        "Armor_008.Armor_008_Head.bfres.mc",
+                        "Armor_008.Armor_008_Lower.bfres.mc",
+                        "Armor_008.Armor_008_RaulSkin_Upper.bfres.mc",
+                        "Armor_009.Armor_009_Head.bfres.mc",
+                        "Armor_009.Armor_009_Lower.bfres.mc",
+                        "Armor_009.Armor_009_RaulSkin_Upper.bfres.mc",
+                        "Armor_012.Armor_012_Head_A.bfres.mc",
+                        "Armor_012.Armor_012_Head_B.bfres.mc",
+                        "Armor_012.Armor_012_Lower.bfres.mc",
+                        "Armor_012.Armor_012_RaulSkin_Upper.bfres.mc",
+                        "Armor_014.Armor_014_Head.bfres.mc",
+                        "Armor_014.Armor_014_Lower.bfres.mc",
+                        "Armor_014.Armor_014_RaulSkin_Upper.bfres.mc",
+                        "Armor_017.Armor_017_Head.bfres.mc",
+                        "Armor_017.Armor_017_Lower.bfres.mc",
+                        "Armor_017.Armor_017_RaulSkin_Upper.bfres.mc",
+                        "Armor_020.Armor_020_Head.bfres.mc",
+                        "Armor_020.Armor_020_Lower.bfres.mc",
+                        "Armor_020.Armor_020_RaulSkin_Upper.bfres.mc",
+                        "Armor_020.Armor_020_RaulSkin_Upper.mc",
+                        "Armor_022.Armor_022_Head_A.bfres.mc",
+                        "Armor_022.Armor_022_Head_B.bfres.mc",
+                        "Armor_024.Armor_024_Head.bfres.mc",
+                        "Armor_025.Armor_025_Head.bfres.mc",
+                        "Armor_026.Armor_026_Head.bfres.mc",
+                        "Armor_027.Armor_027_Head.bfres.mc",
+                        "Armor_028.Armor_028_Head.bfres.mc",
+                        "Armor_029.Armor_029_Head.bfres.mc",
+                        "Armor_030.Armor_030_Head.bfres.mc",
+                        "Armor_030.Armor_030_Lower.bfres.mc",
+                        "Armor_045.Armor_045_Head.bfres.mc",
+                        "Armor_046.Armor_046_Head.bfres.mc",
+                        "Armor_046.Armor_046_Lower.bfres.mc",
+                        "Armor_046.Armor_046_RaulSkin_Upper.bfres.mc",
+                        "Armor_048.Armor_048_Head.bfres.mc",
+                        "Armor_048.Armor_048_Lower.bfres.mc",
+                        "Armor_048.Armor_048_RaulSkin_Upper.bfres.mc",
+                        "Armor_049.Armor_049_Lower.bfres.mc",
+                        "Armor_055.Armor_055_Head.bfres.mc",
+                        "Armor_056.Armor_056_Head.bfres.mc",
+                        "Armor_1006.Armor_1006_Head.bfres.mc",
+                        "Armor_1006.Armor_1006_Lower.bfres.mc",
+                        "Armor_1006.Armor_1006_RaulSkin_Upper.bfres.mc",
+                        "Armor_1036.Armor_1036_Head.bfres.mc",
+                        "Armor_1036.Armor_1036_Lower.bfres.mc",
+                        "Armor_1036.Armor_1036_RaulSkin_Upper.bfres.mc",
+                        "Armor_1043.Armor_1043_Lower.bfres.mc",
+                        "Armor_1043.Armor_1043_RaulSkin_Upper.bfres.mc",
+                        "Armor_1044.Armor_1044_Lower.bfres.mc",
+                        "Armor_1046.Armor_1046_Head.bfres.mc",
+                        "Armor_1046.Armor_1046_Lower.bfres.mc",
+                        "Armor_1046.Armor_1046_RaulSkin_Upper.bfres.mc",
+                        "Armor_1051.Armor_1051_Head.bfres.mc",
+                        "Armor_1051.Armor_1051_Lower.bfres.mc",
+                        "Armor_1051.Armor_1051_RaulSkin_Upper.bfres.mc",
+                        "Armor_1061.Armor_1061_Head.bfres.mc",
+                        "Armor_1061.Armor_1061_Lower.bfres.mc",
+                        "Armor_1061.Armor_1061_RaulSkin_Upper.bfres.mc",
+                        "Armor_1066.Armor_1066_Head.bfres.mc",
+                        "Armor_1066.Armor_1066_Lower.bfres.mc",
+                        "Armor_1066.Armor_1066_RaulSkin_Upper.bfres.mc",
+                        "Armor_1071.Armor_1071_Head.bfres.mc",
+                        "Armor_1071.Armor_1071_Lower.bfres.mc",
+                        "Armor_1071.Armor_1071_RaulSkin_Upper.bfres.mc",
+                        "Armor_1076.Armor_1076_Head.bfres.mc",
+                        "Armor_1086.Armor_1086_Head.bfres.mc",
+                        "Armor_1086.Armor_1086_Lower.bfres.mc",
+                        "Armor_1086.Armor_1086_RaulSkin_Upper.bfresmc.mc",
+                        "Armor_1091.Armor_1091_Head.bfres.mc",
+                        "Armor_1091.Armor_1091_Lower.bfres.mc",
+                        "Armor_1091.Armor_1091_RaulSkin_Upper.bfres.mc",
+                        "Armor_1096.Armor_1096_Head.bfres.mc",
+                        "Armor_1106.Armor_1106_RaulSkin_Upper.bfres.mc",
+                        "Armor_1125.Armor_1125_Head_A.bfres.mc",
+                        "Armor_1125.Armor_1125_Head_B.bfres.mc",
+                        "Armor_1141.Armor_1141_Head.bfres.mc",
+                        "Armor_1141.Armor_1141_Lower.bfres.mc",
+                        "Armor_1141.Armor_1141_RaulSkin_Upper.bfres.mc",
+                        "Armor_115.Armor_115_Head.bfres.mc",
+                        "Armor_1152.Armor_1152_Head_A.bfres.mc",
+                        "Armor_1152.Armor_1152_Head_B.bfres.mc",
+                        "Armor_116.Armor_116_RaulSkin_Upper.bfres.mc",
+                        "Armor_1300.Armor_1300_Head.bfres.mc",
+                        "Armor_1300.Armor_1300_Lower.bfres.mc",
+                        "Armor_1300.Armor_1300_RaulSkin_Upper.bfres.mc",
+                        "Armor_141.Armor_141_Lower.bfres.mc",
+                        "Armor_1501.Armor_1501_RaulSkin_Upper.bfres.mc",
+                        "Armor_160.Armor_160_Head.bfres.mc",
+                        "Armor_160.Armor_160_Lower.bfres.mc",
+                        "Armor_160.Armor_160_RaulSkin_Upper.bfres.mc",
+                        "Armor_172.Armor_172_Head.bfres.mc",
+                        "Armor_173.Armor_173_Head.bfres.mc",
+                        "Armor_175.Armor_175_RaulSkin_Upper.bfres.mc",
+                        "Armor_176.Armor_176_Head.bfres.mc",
+                        "Armor_176_Head_Animation.anim.bfres.zs",
+                        "Armor_177.Armor_177_Head_A.bfres.mc",
+                        "Armor_177.Armor_177_Head_B.bfres.mc",
+                        "Armor_178.Armor_178_Head_A.bfres.mc",
+                        "Armor_178.Armor_178_Head_B.bfres.mc",
+                        "Armor_179.Armor_179_Head.bfres.mc",
+                        "Armor_179.Armor_179_Lower.bfres.mc",
+                        "Armor_179.Armor_179_RaulSkin_Upper.bfres.mc",
+                        "Armor_180.Armor_180_Head.bfres.mc",
+                        "Armor_180.Armor_180_Lower.bfres.mc",
+                        "Armor_180.Armor_180_RaulSkin_Upper.bfres.mc",
+                        "Armor_181.Armor_181_Head.bfres.mc",
+                        "Armor_182.Armor_182_Head.bfres.mc",
+                        "Armor_183.Armor_183_Head.bfres.mc",
+                        "Armor_184.Armor_184_Head.bfres.mc",
+                        "Armor_200.Armor_200_Head.bfres.mc",
+                        "Armor_200.Armor_200_Lower.bfres.mc",
+                        "Armor_200.Armor_200_RaulSkin_Upper.bfres.mc",
+                        "Armor_205.Armor_205_Head.bfres.mc",
+                        "Armor_205.Armor_205_Lower.bfres.mc",
+                        "Armor_205.Armor_205_RaulSkin_Upper.bfres.mc",
+                        "Armor_210.Armor_210_Head.bfres.mc",
+                        "Armor_210.Armor_210_Lower.bfres.mc",
+                        "Armor_210.Armor_210_RaulSkin_Upper.bfres.mc",
+                        "Armor_215.Armor_215_Head.bfres.mc",
+                        "Armor_215.Armor_215_Lower.bfres.mc",
+                        "Armor_215.Armor_215_RaulSkin_Upper.bfres.mc",
+                        "Armor_225.Armor_225_Head.bfres.mc",
+                        "Armor_225.Armor_225_Lower.bfres.mc",
+                        "Armor_225.Armor_225_RaulSkin_Upper.bfres.mc",
+                        "Armor_230.Armor_230_Head.bfres.mc",
+                        "Armor_230.Armor_230_Lower.bfres.mc",
+                        "Armor_230.Armor_230_RaulSkin_Upper.bfres.mc",
+                        "Armor_999.Armor_999_Head.bfres.mc",
+                        "Armor_Default.Armor_Default_Extra_00.bfres.mc",
+                        "Armor_Default.Armor_Default_Extra_01.bfres.mc",
+                        "Armor_Default.Armor_Default_Head.bfres.mc",
+                        "Armor_Default.Armor_Default_Lower.bfres.mc",
+                        "Armor_Default.Armor_Default_RaulSkin_Upper.bfres.mc",
+                        "Item_Battery.Item_Battery.bfres.mc",
+                        "Link.Link_RaulSkin.bfres.mc",
+                        "Weapon_Quiver_001.Weapon_Quiver_001.bfres.mc"
+                    ],
+                    "Pack": {
+                        "Actor": [
+                            "Armor_001_Lower.pack.zs",
+                            "Armor_002_Lower.pack.zs",
+                            "Armor_003_Lower.pack.zs",
+                            "Armor_004_Lower.pack.zs",
+                            "Armor_005_Lower.pack.zs",
+                            "Armor_005_Upper.pack.zs",
+                            "Armor_006_Lower.pack.zs",
+                            "Armor_006_Upper.pack.zs",
+                            "Armor_007_Lower.pack.zs",
+                            "Armor_007_Upper.pack.zs",
+                            "Armor_008_Lower.pack.zs",
+                            "Armor_009_Lower.pack.zs",
+                            "Armor_011_Lower.pack.zs",
+                            "Armor_011_Upper.pack.zs",
+                            "Armor_012_Lower.pack.zs",
+                            "Armor_014_Lower.pack.zs",
+                            "Armor_015_Lower.pack.zs",
+                            "Armor_017_Lower.pack.zs",
+                            "Armor_017_Upper.pack.zs",
+                            "Armor_020_Lower.pack.zs",
+                            "Armor_020_Upper.pack.zs",
+                            "Armor_022_Head.pack.zs",
+                            "Armor_022_Head_B.pack.zs",
+                            "Armor_035_Lower.pack.zs",
+                            "Armor_035_Upper.pack.zs",
+                            "Armor_036_Lower.pack.zs",
+                            "Armor_037_Lower.pack.zs",
+                            "Armor_037_Upper.pack.zs",
+                            "Armor_039_Lower.pack.zs",
+                            "Armor_039_Upper.pack.zs",
+                            "Armor_040_Lower.pack.zs",
+                            "Armor_042_Lower.pack.zs",
+                            "Armor_045_Head.pack.zs",
+                            "Armor_046_Lower.pack.zs",
+                            "Armor_046_Upper.pack.zs",
+                            "Armor_048_Lower.pack.zs",
+                            "Armor_049_Lower.pack.zs",
+                            "Armor_055_Head.pack.zs",
+                            "Armor_056_Head.pack.zs",
+                            "Armor_060_Lower.pack.zs",
+                            "Armor_060_Upper.pack.zs",
+                            "Armor_061_Lower.pack.zs",
+                            "Armor_061_Upper.pack.zs",
+                            "Armor_062_Lower.pack.zs",
+                            "Armor_062_Upper.pack.zs",
+                            "Armor_063_Lower.pack.zs",
+                            "Armor_063_Upper.pack.zs",
+                            "Armor_064_Lower.pack.zs",
+                            "Armor_064_Upper.pack.zs",
+                            "Armor_065_Lower.pack.zs",
+                            "Armor_066_Lower.pack.zs",
+                            "Armor_067_Lower.pack.zs",
+                            "Armor_071_Lower.pack.zs",
+                            "Armor_072_Lower.pack.zs",
+                            "Armor_073_Lower.pack.zs",
+                            "Armor_074_Lower.pack.zs",
+                            "Armor_074_Upper.pack.zs",
+                            "Armor_075_Lower.pack.zs",
+                            "Armor_075_Upper.pack.zs",
+                            "Armor_076_Lower.pack.zs",
+                            "Armor_076_Upper.pack.zs",
+                            "Armor_077_Lower.pack.zs",
+                            "Armor_078_Lower.pack.zs",
+                            "Armor_079_Lower.pack.zs",
+                            "Armor_083_Lower.pack.zs",
+                            "Armor_084_Lower.pack.zs",
+                            "Armor_085_Lower.pack.zs",
+                            "Armor_086_Lower.pack.zs",
+                            "Armor_087_Lower.pack.zs",
+                            "Armor_087_Upper.pack.zs",
+                            "Armor_088_Lower.pack.zs",
+                            "Armor_088_Upper.pack.zs",
+                            "Armor_089_Lower.pack.zs",
+                            "Armor_089_Upper.pack.zs",
+                            "Armor_090_Lower.pack.zs",
+                            "Armor_090_Upper.pack.zs",
+                            "Armor_095_Lower.pack.zs",
+                            "Armor_095_Upper.pack.zs",
+                            "Armor_096_Lower.pack.zs",
+                            "Armor_096_Upper.pack.zs",
+                            "Armor_097_Lower.pack.zs",
+                            "Armor_097_Upper.pack.zs",
+                            "Armor_098_Lower.pack.zs",
+                            "Armor_098_Upper.pack.zs",
+                            "Armor_1006_Lower.pack.zs",
+                            "Armor_1006_Upper.pack.zs",
+                            "Armor_1007_Lower.pack.zs",
+                            "Armor_1007_Upper.pack.zs",
+                            "Armor_1008_Lower.pack.zs",
+                            "Armor_1008_Upper.pack.zs",
+                            "Armor_1009_Lower.pack.zs",
+                            "Armor_1009_Upper.pack.zs",
+                            "Armor_1010_Lower.pack.zs",
+                            "Armor_1010_Upper.pack.zs",
+                            "Armor_1036_Head.pack.zs",
+                            "Armor_1036_Lower.pack.zs",
+                            "Armor_1036_Upper.pack.zs",
+                            "Armor_1037_Head.pack.zs",
+                            "Armor_1037_Lower.pack.zs",
+                            "Armor_1037_Upper.pack.zs",
+                            "Armor_1038_Head.pack.zs",
+                            "Armor_1038_Lower.pack.zs",
+                            "Armor_1038_Upper.pack.zs",
+                            "Armor_1039_Head.pack.zs",
+                            "Armor_1039_Lower.pack.zs",
+                            "Armor_1039_Upper.pack.zs",
+                            "Armor_103_Lower.pack.zs",
+                            "Armor_103_Upper.pack.zs",
+                            "Armor_1040_Head.pack.zs",
+                            "Armor_1040_Lower.pack.zs",
+                            "Armor_1040_Upper.pack.zs",
+                            "Armor_1043_Lower.pack.zs",
+                            "Armor_1044_Lower.pack.zs",
+                            "Armor_1046_Lower.pack.zs",
+                            "Armor_1047_Lower.pack.zs",
+                            "Armor_1048_Lower.pack.zs",
+                            "Armor_1049_Lower.pack.zs",
+                            "Armor_104_Lower.pack.zs",
+                            "Armor_104_Upper.pack.zs",
+                            "Armor_1050_Lower.pack.zs",
+                            "Armor_105_Lower.pack.zs",
+                            "Armor_105_Upper.pack.zs",
+                            "Armor_1061_Lower.pack.zs",
+                            "Armor_1061_Upper.pack.zs",
+                            "Armor_1062_Lower.pack.zs",
+                            "Armor_1062_Upper.pack.zs",
+                            "Armor_1063_Lower.pack.zs",
+                            "Armor_1063_Upper.pack.zs",
+                            "Armor_1064_Lower.pack.zs",
+                            "Armor_1064_Upper.pack.zs",
+                            "Armor_1065_Lower.pack.zs",
+                            "Armor_1065_Upper.pack.zs",
+                            "Armor_1066_Upper.pack.zs",
+                            "Armor_1067_Upper.pack.zs",
+                            "Armor_1068_Upper.pack.zs",
+                            "Armor_1069_Upper.pack.zs",
+                            "Armor_106_Lower.pack.zs",
+                            "Armor_106_Upper.pack.zs",
+                            "Armor_1070_Upper.pack.zs",
+                            "Armor_1071_Lower.pack.zs",
+                            "Armor_1071_Upper.pack.zs",
+                            "Armor_1072_Lower.pack.zs",
+                            "Armor_1072_Upper.pack.zs",
+                            "Armor_1073_Lower.pack.zs",
+                            "Armor_1073_Upper.pack.zs",
+                            "Armor_1074_Lower.pack.zs",
+                            "Armor_1074_Upper.pack.zs",
+                            "Armor_1075_Lower.pack.zs",
+                            "Armor_1075_Upper.pack.zs",
+                            "Armor_1086_Lower.pack.zs",
+                            "Armor_1091_Lower.pack.zs",
+                            "Armor_1091_Upper.pack.zs",
+                            "Armor_1092_Lower.pack.zs",
+                            "Armor_1092_Upper.pack.zs",
+                            "Armor_1093_Lower.pack.zs",
+                            "Armor_1093_Upper.pack.zs",
+                            "Armor_1094_Lower.pack.zs",
+                            "Armor_1094_Upper.pack.zs",
+                            "Armor_1095_Lower.pack.zs",
+                            "Armor_1095_Upper.pack.zs",
+                            "Armor_1096_Head.pack.zs",
+                            "Armor_1096_Lower.pack.zs",
+                            "Armor_1096_Upper.pack.zs",
+                            "Armor_1097_Head.pack.zs",
+                            "Armor_1097_Lower.pack.zs",
+                            "Armor_1097_Upper.pack.zs",
+                            "Armor_1098_Head.pack.zs",
+                            "Armor_1098_Lower.pack.zs",
+                            "Armor_1098_Upper.pack.zs",
+                            "Armor_1099_Head.pack.zs",
+                            "Armor_1099_Lower.pack.zs",
+                            "Armor_1099_Upper.pack.zs",
+                            "Armor_1100_Head.pack.zs",
+                            "Armor_1100_Lower.pack.zs",
+                            "Armor_1100_Upper.pack.zs",
+                            "Armor_111_Lower.pack.zs",
+                            "Armor_1125_Head.pack.zs",
+                            "Armor_1125_Head_B.pack.zs",
+                            "Armor_112_Lower.pack.zs",
+                            "Armor_113_Lower.pack.zs",
+                            "Armor_1141_Lower.pack.zs",
+                            "Armor_1141_Upper.pack.zs",
+                            "Armor_1142_Lower.pack.zs",
+                            "Armor_1142_Upper.pack.zs",
+                            "Armor_1143_Lower.pack.zs",
+                            "Armor_1143_Upper.pack.zs",
+                            "Armor_1144_Lower.pack.zs",
+                            "Armor_1144_Upper.pack.zs",
+                            "Armor_1145_Lower.pack.zs",
+                            "Armor_1145_Upper.pack.zs",
+                            "Armor_1146_Lower.pack.zs",
+                            "Armor_1146_Upper.pack.zs",
+                            "Armor_1147_Lower.pack.zs",
+                            "Armor_1147_Upper.pack.zs",
+                            "Armor_1148_Lower.pack.zs",
+                            "Armor_1148_Upper.pack.zs",
+                            "Armor_1149_Lower.pack.zs",
+                            "Armor_1149_Upper.pack.zs",
+                            "Armor_114_Lower.pack.zs",
+                            "Armor_116_Upper.pack.zs",
+                            "Armor_1300_Lower.pack.zs",
+                            "Armor_1301_Lower.pack.zs",
+                            "Armor_1302_Lower.pack.zs",
+                            "Armor_1303_Lower.pack.zs",
+                            "Armor_1304_Lower.pack.zs",
+                            "Armor_141_Lower.pack.zs",
+                            "Armor_148_Upper.pack.zs",
+                            "Armor_149_Upper.pack.zs",
+                            "Armor_150_Upper.pack.zs",
+                            "Armor_151_Upper.pack.zs",
+                            "Armor_152_Lower.pack.zs",
+                            "Armor_153_Lower.pack.zs",
+                            "Armor_154_Lower.pack.zs",
+                            "Armor_155_Lower.pack.zs",
+                            "Armor_156_Lower.pack.zs",
+                            "Armor_157_Lower.pack.zs",
+                            "Armor_158_Lower.pack.zs",
+                            "Armor_159_Lower.pack.zs",
+                            "Armor_160_Head.pack.zs",
+                            "Armor_160_Lower.pack.zs",
+                            "Armor_160_Upper.pack.zs",
+                            "Armor_171_Head.pack.zs",
+                            "Armor_171_Upper.pack.zs",
+                            "Armor_174_Lower.pack.zs",
+                            "Armor_174_Upper.pack.zs",
+                            "Armor_175_Upper.pack.zs",
+                            "Armor_178_Head.pack.zs",
+                            "Armor_179_Lower.pack.zs",
+                            "Armor_179_Upper.pack.zs",
+                            "Armor_180_Lower.pack.zs",
+                            "Armor_180_Upper.pack.zs",
+                            "Armor_200_Lower.pack.zs",
+                            "Armor_201_Lower.pack.zs",
+                            "Armor_202_Lower.pack.zs",
+                            "Armor_203_Lower.pack.zs",
+                            "Armor_204_Lower.pack.zs",
+                            "Armor_205_Lower.pack.zs",
+                            "Armor_205_Upper.pack.zs",
+                            "Armor_206_Lower.pack.zs",
+                            "Armor_206_Upper.pack.zs",
+                            "Armor_207_Lower.pack.zs",
+                            "Armor_207_Upper.pack.zs",
+                            "Armor_208_Lower.pack.zs",
+                            "Armor_208_Upper.pack.zs",
+                            "Armor_209_Lower.pack.zs",
+                            "Armor_209_Upper.pack.zs",
+                            "Armor_210_Lower.pack.zs",
+                            "Armor_211_Lower.pack.zs",
+                            "Armor_212_Lower.pack.zs",
+                            "Armor_213_Lower.pack.zs",
+                            "Armor_214_Lower.pack.zs",
+                            "Armor_215_Lower.pack.zs",
+                            "Armor_216_Lower.pack.zs",
+                            "Armor_217_Lower.pack.zs",
+                            "Armor_218_Lower.pack.zs",
+                            "Armor_219_Lower.pack.zs",
+                            "Armor_225_Lower.pack.zs",
+                            "Armor_225_Upper.pack.zs",
+                            "Armor_226_Lower.pack.zs",
+                            "Armor_226_Upper.pack.zs",
+                            "Armor_227_Lower.pack.zs",
+                            "Armor_227_Upper.pack.zs",
+                            "Armor_228_Lower.pack.zs",
+                            "Armor_228_Upper.pack.zs",
+                            "Armor_229_Lower.pack.zs",
+                            "Armor_229_Upper.pack.zs",
+                            "Armor_230_Lower.pack.zs",
+                            "Armor_231_Lower.pack.zs",
+                            "Armor_232_Lower.pack.zs",
+                            "Armor_233_Lower.pack.zs",
+                            "Armor_234_Lower.pack.zs",
+                            "Armor_999_Head.pack.zs",
+                            "Armor_Default_Extra_00.pack.zs",
+                            "Armor_Default_Extra_01.pack.zs",
+                            "Armor_Default_Lower.pack.zs",
+                            "Player.pack.zs"
+                        ]
+                    },
+                    "System": {
+                        "Resource": [
+                            "ResourceSizeTable.Product.111.rsizetable.zs",
+                            "ResourceSizeTable.Product.112.rsizetable.zs",
+                            "ResourceSizeTable.Product.120.rsizetable.zs",
+                            "ResourceSizeTable.Product.121.rsizetable.zs",
+                            "ResourceSizeTable.Product.140.Nin_NX_NVN.rsizetable.zs",
+                            "ResourceSizeTable.Product.142.Nin_NX_NVN.rsizetable.zs"
+                        ]
+                    },
+                    "TexToGo": [
+                        "Armor_005_Head_Alb.0.txtg",
+                        "Armor_005_Head_Nrm.txtg",
+                        "Armor_017_Head_Alb.0_Wolf.txtg",
+                        "Armor_017_Head_Emm_Wolf.txtg",
+                        "Armor_017_Head_Nrm_Wolf.txtg",
+                        "Armor_017_Head_Spm_Wolf.txtg",
+                        "Armor_1036_Wolf_Skin_Alb.txtg",
+                        "Armor_1066_Upper_R_Nrm.txtg",
+                        "Armor_1096_Head_Alb.txtg",
+                        "Armor_1096_Head_Nrm.txtg",
+                        "Armor_1096_Head_Spm.txtg",
+                        "Armor_160_Head_Alb.txtg",
+                        "Armor_160_Head_Nrm.txtg",
+                        "Armor_177_Head_Alb.txtg",
+                        "Armor_200_Head_Alb.txtg",
+                        "Armor_200_Head_Nrm.txtg",
+                        "Armor_205_Head_Alb.txtg",
+                        "Armor_205_Head_Nrm.txtg",
+                        "Armor_210_Head_Alb.txtg",
+                        "Armor_210_Head_Nrm.txtg",
+                        "Armor_215_Head_Alb.txtg",
+                        "Armor_215_Head_Nrm.txtg",
+                        "Armor_230_Head_Alb.txtg",
+                        "Armor_230_Head_Nrm.txtg",
+                        "Cmn_AO.txtg",
+                        "Cmn_Nrm.txtg",
+                        "Cmn_Red.txtg",
+                        "Cmn_Spm.txtg",
+                        "FootPrint_Nrm.txtg",
+                        "FootPrint_Water.txtg",
+                        "Link_RaulSkin_AO.txtg",
+                        "Link_RaulSkin_Alb.txtg",
+                        "Link_RaulSkin_Nrm.txtg",
+                        "Link_RaulSkin_Red_Alb.txtg",
+                        "Link_RaulSkin_Spm.txtg",
+                        "MarcWolf_BaseBody_AO.txtg",
+                        "MarcWolf_BaseBody_Alb.txtg",
+                        "MarcWolf_BaseBody_Nrm.txtg",
+                        "MarcWolf_BaseBody_Spm.txtg",
+                        "MarcWolf_Bean_Alb.txtg",
+                        "MarcWolf_Dark_BaseBody_Alb.txtg",
+                        "MarcWolf_Dark_Head_Alb.txtg",
+                        "MarcWolf_Dark_NeckFluff_Alb.txtg",
+                        "MarcWolf_Eyeball_Alb.txtg",
+                        "MarcWolf_Eyeball_Shadow_L_Alb.txtg",
+                        "MarcWolf_Eyeball_Shadow_R_Alb.txtg",
+                        "MarcWolf_Fulffy_Alb.txtg",
+                        "MarcWolf_Hair_Alb.txtg",
+                        "MarcWolf_Hair_Spm.txtg",
+                        "MarcWolf_Head_AO.txtg",
+                        "MarcWolf_Head_Alb.txtg",
+                        "MarcWolf_Head_Spm.txtg",
+                        "MarcWolf_NeckFluff_Alb.txtg",
+                        "MarcWolf_NeckFluff_Spm.txtg",
+                        "MarcWolf_UnderWear_Alb.txtg",
+                        "MarcWolf_UnderWear_Nrm.txtg"
+                    ],
+                    "UI": {
+                        "Tex": {
+                            "Icon": [
+                                "Armor_1096_Head.bntx.zs"
+                            ]
+                        }
+                    }
+                },
+                "0": "\u4f7f\u7528\u8bf4\u660e.txt"
+            },
+            "\u6807\u51c6\u5934\u90e8\u7248\u672c": {
+                "KePa - WolfLink Ver3.2": {
+                    "romfs": {
+                        "Mals": [
+                            "EUen.Product.110.sarc.zs",
+                            "USen.Product.110.sarc.zs"
+                        ],
+                        "Model": [
+                            "Armor_001.Armor_001_Head_A.bfres.mc",
+                            "Armor_001.Armor_001_Head_B.bfres.mc",
+                            "Armor_001.Armor_001_Lower.bfres.mc",
+                            "Armor_001.Armor_001_RaulSkin_Upper.bfres.mc",
+                            "Armor_005.Armor_005_Head.bfres.mc",
+                            "Armor_005.Armor_005_Lower.bfres.mc",
+                            "Armor_005.Armor_005_RaulSkin_Upper.bfres.mc",
+                            "Armor_006.Armor_006_Head.bfres.mc",
+                            "Armor_006.Armor_006_Lower.bfres.mc",
+                            "Armor_006.Armor_006_RaulSkin_Upper.bfres.mc",
+                            "Armor_008.Armor_008_Head.bfres.mc",
+                            "Armor_008.Armor_008_RaulSkin_Upper.bfres.mc",
+                            "Armor_009.Armor_009_Head.bfres.mc",
+                            "Armor_009.Armor_009_Lower.bfres.mc",
+                            "Armor_009.Armor_009_RaulSkin_Upper.bfres.mc",
+                            "Armor_012.Armor_012_Head_A.bfres.mc",
+                            "Armor_012.Armor_012_Head_B.bfres.mc",
+                            "Armor_012.Armor_012_Lower.bfres.mc",
+                            "Armor_012.Armor_012_RaulSkin_Upper.bfres.mc",
+                            "Armor_014.Armor_014_Head.bfres.mc",
+                            "Armor_014.Armor_014_Lower.bfres.mc",
+                            "Armor_014.Armor_014_RaulSkin_Upper.bfres.mc",
+                            "Armor_017.Armor_017_Head.bfres.mc",
+                            "Armor_017.Armor_017_Lower.bfres.mc",
+                            "Armor_017.Armor_017_RaulSkin_Upper.bfres.mc",
+                            "Armor_020.Armor_020_Head.bfres.mc",
+                            "Armor_020.Armor_020_Lower.bfres.mc",
+                            "Armor_020.Armor_020_RaulSkin_Upper.bfres.mc",
+                            "Armor_020.Armor_020_RaulSkin_Upper.mc",
+                            "Armor_024.Armor_024_Head.bfres.mc",
+                            "Armor_025.Armor_025_Head.bfres.mc",
+                            "Armor_026.Armor_026_Head.bfres.mc",
+                            "Armor_027.Armor_027_Head.bfres.mc",
+                            "Armor_028.Armor_028_Head.bfres.mc",
+                            "Armor_029.Armor_029_Head.bfres.mc",
+                            "Armor_030.Armor_030_Head.bfres.mc",
+                            "Armor_030.Armor_030_Lower.bfres.mc",
+                            "Armor_046.Armor_046_Head.bfres.mc",
+                            "Armor_046.Armor_046_Lower.bfres.mc",
+                            "Armor_046.Armor_046_RaulSkin_Upper.bfres.mc",
+                            "Armor_048.Armor_048_Lower.bfres.mc",
+                            "Armor_048.Armor_048_RaulSkin_Upper.bfres.mc",
+                            "Armor_049.Armor_049_Lower.bfres.mc",
+                            "Armor_1006.Armor_1006_Head.bfres.mc",
+                            "Armor_1006.Armor_1006_Lower.bfres.mc",
+                            "Armor_1006.Armor_1006_RaulSkin_Upper.bfres.mc",
+                            "Armor_1043.Armor_1043_Lower.bfres.mc",
+                            "Armor_1043.Armor_1043_RaulSkin_Upper.bfres.mc",
+                            "Armor_1044.Armor_1044_Lower.bfres.mc",
+                            "Armor_1046.Armor_1046_Head.bfres.mc",
+                            "Armor_1046.Armor_1046_Lower.bfres.mc",
+                            "Armor_1046.Armor_1046_RaulSkin_Upper.bfres.mc",
+                            "Armor_1051.Armor_1051_Head.bfres.mc",
+                            "Armor_1051.Armor_1051_RaulSkin_Upper.bfres.mc",
+                            "Armor_1061.Armor_1061_Head.bfres.mc",
+                            "Armor_1061.Armor_1061_Lower.bfres.mc",
+                            "Armor_1061.Armor_1061_RaulSkin_Upper.bfres.mc",
+                            "Armor_1066.Armor_1066_Head.bfres.mc",
+                            "Armor_1066.Armor_1066_Lower.bfres.mc",
+                            "Armor_1066.Armor_1066_RaulSkin_Upper.bfres.mc",
+                            "Armor_1071.Armor_1071_Head.bfres.mc",
+                            "Armor_1071.Armor_1071_Lower.bfres.mc",
+                            "Armor_1071.Armor_1071_RaulSkin_Upper.bfres.mc",
+                            "Armor_1076.Armor_1076_Head.bfres.mc",
+                            "Armor_1086.Armor_1086_Head.bfres.mc",
+                            "Armor_1086.Armor_1086_Lower.bfres.mc",
+                            "Armor_1086.Armor_1086_RaulSkin_Upper.bfresmc.mc",
+                            "Armor_1091.Armor_1091_Head.bfres.mc",
+                            "Armor_1091.Armor_1091_Lower.bfres.mc",
+                            "Armor_1091.Armor_1091_RaulSkin_Upper.bfres.mc",
+                            "Armor_1096.Armor_1096_Head.bfres.mc",
+                            "Armor_1106.Armor_1106_RaulSkin_Upper.bfres.mc",
+                            "Armor_1141.Armor_1141_Head.bfres.mc",
+                            "Armor_1141.Armor_1141_Lower.bfres.mc",
+                            "Armor_1141.Armor_1141_RaulSkin_Upper.bfres.mc",
+                            "Armor_115.Armor_115_Head.bfres.mc",
+                            "Armor_1152.Armor_1152_Head_A.bfres.mc",
+                            "Armor_1152.Armor_1152_Head_B.bfres.mc",
+                            "Armor_116.Armor_116_RaulSkin_Upper.bfres.mc",
+                            "Armor_1300.Armor_1300_Head.bfres.mc",
+                            "Armor_1300.Armor_1300_Lower.bfres.mc",
+                            "Armor_1300.Armor_1300_RaulSkin_Upper.bfres.mc",
+                            "Armor_141.Armor_141_Lower.bfres.mc",
+                            "Armor_1501.Armor_1501_RaulSkin_Upper.bfres.mc",
+                            "Armor_160.Armor_160_Head.bfres.mc",
+                            "Armor_160.Armor_160_Lower.bfres.mc",
+                            "Armor_160.Armor_160_RaulSkin_Upper.bfres.mc",
+                            "Armor_172.Armor_172_Head.bfres.mc",
+                            "Armor_173.Armor_173_Head.bfres.mc",
+                            "Armor_175.Armor_175_RaulSkin_Upper.bfres.mc",
+                            "Armor_176.Armor_176_Head.bfres.mc",
+                            "Armor_176_Head_Animation.anim.bfres.zs",
+                            "Armor_177.Armor_177_Head_A.bfres.mc",
+                            "Armor_177.Armor_177_Head_B.bfres.mc",
+                            "Armor_178.Armor_178_Head_A.bfres.mc",
+                            "Armor_178.Armor_178_Head_B.bfres.mc",
+                            "Armor_179.Armor_179_Head.bfres.mc",
+                            "Armor_179.Armor_179_Lower.bfres.mc",
+                            "Armor_179.Armor_179_RaulSkin_Upper.bfres.mc",
+                            "Armor_180.Armor_180_Lower.bfres.mc",
+                            "Armor_180.Armor_180_RaulSkin_Upper.bfres.mc",
+                            "Armor_181.Armor_181_Head.bfres.mc",
+                            "Armor_182.Armor_182_Head.bfres.mc",
+                            "Armor_183.Armor_183_Head.bfres.mc",
+                            "Armor_184.Armor_184_Head.bfres.mc",
+                            "Armor_200.Armor_200_Head.bfres.mc",
+                            "Armor_200.Armor_200_Lower.bfres.mc",
+                            "Armor_200.Armor_200_RaulSkin_Upper.bfres.mc",
+                            "Armor_205.Armor_205_Head.bfres.mc",
+                            "Armor_205.Armor_205_Lower.bfres.mc",
+                            "Armor_205.Armor_205_RaulSkin_Upper.bfres.mc",
+                            "Armor_210.Armor_210_Head.bfres.mc",
+                            "Armor_210.Armor_210_Lower.bfres.mc",
+                            "Armor_210.Armor_210_RaulSkin_Upper.bfres.mc",
+                            "Armor_215.Armor_215_Head.bfres.mc",
+                            "Armor_215.Armor_215_Lower.bfres.mc",
+                            "Armor_215.Armor_215_RaulSkin_Upper.bfres.mc",
+                            "Armor_225.Armor_225_Head.bfres.mc",
+                            "Armor_225.Armor_225_Lower.bfres.mc",
+                            "Armor_225.Armor_225_RaulSkin_Upper.bfres.mc",
+                            "Armor_230.Armor_230_Head.bfres.mc",
+                            "Armor_230.Armor_230_Lower.bfres.mc",
+                            "Armor_230.Armor_230_RaulSkin_Upper.bfres.mc",
+                            "Armor_999.Armor_999_Head.bfres.mc",
+                            "Armor_Default.Armor_Default_Extra_00.bfres.mc",
+                            "Armor_Default.Armor_Default_Extra_01.bfres.mc",
+                            "Armor_Default.Armor_Default_Head.bfres.mc",
+                            "Armor_Default.Armor_Default_RaulSkin_Upper.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_001_Lower.pack.zs",
+                                "Armor_002_Lower.pack.zs",
+                                "Armor_003_Lower.pack.zs",
+                                "Armor_004_Lower.pack.zs",
+                                "Armor_005_Lower.pack.zs",
+                                "Armor_005_Upper.pack.zs",
+                                "Armor_006_Lower.pack.zs",
+                                "Armor_006_Upper.pack.zs",
+                                "Armor_007_Lower.pack.zs",
+                                "Armor_007_Upper.pack.zs",
+                                "Armor_008_Lower.pack.zs",
+                                "Armor_009_Lower.pack.zs",
+                                "Armor_011_Lower.pack.zs",
+                                "Armor_011_Upper.pack.zs",
+                                "Armor_012_Lower.pack.zs",
+                                "Armor_014_Lower.pack.zs",
+                                "Armor_015_Lower.pack.zs",
+                                "Armor_017_Lower.pack.zs",
+                                "Armor_017_Upper.pack.zs",
+                                "Armor_020_Lower.pack.zs",
+                                "Armor_020_Upper.pack.zs",
+                                "Armor_035_Lower.pack.zs",
+                                "Armor_035_Upper.pack.zs",
+                                "Armor_036_Lower.pack.zs",
+                                "Armor_037_Lower.pack.zs",
+                                "Armor_037_Upper.pack.zs",
+                                "Armor_039_Lower.pack.zs",
+                                "Armor_039_Upper.pack.zs",
+                                "Armor_040_Lower.pack.zs",
+                                "Armor_042_Lower.pack.zs",
+                                "Armor_046_Lower.pack.zs",
+                                "Armor_046_Upper.pack.zs",
+                                "Armor_048_Lower.pack.zs",
+                                "Armor_049_Lower.pack.zs",
+                                "Armor_060_Lower.pack.zs",
+                                "Armor_060_Upper.pack.zs",
+                                "Armor_061_Lower.pack.zs",
+                                "Armor_061_Upper.pack.zs",
+                                "Armor_062_Lower.pack.zs",
+                                "Armor_062_Upper.pack.zs",
+                                "Armor_063_Lower.pack.zs",
+                                "Armor_063_Upper.pack.zs",
+                                "Armor_064_Lower.pack.zs",
+                                "Armor_064_Upper.pack.zs",
+                                "Armor_065_Lower.pack.zs",
+                                "Armor_066_Lower.pack.zs",
+                                "Armor_067_Lower.pack.zs",
+                                "Armor_071_Lower.pack.zs",
+                                "Armor_072_Lower.pack.zs",
+                                "Armor_073_Lower.pack.zs",
+                                "Armor_074_Lower.pack.zs",
+                                "Armor_074_Upper.pack.zs",
+                                "Armor_075_Lower.pack.zs",
+                                "Armor_075_Upper.pack.zs",
+                                "Armor_076_Lower.pack.zs",
+                                "Armor_076_Upper.pack.zs",
+                                "Armor_077_Lower.pack.zs",
+                                "Armor_078_Lower.pack.zs",
+                                "Armor_079_Lower.pack.zs",
+                                "Armor_083_Lower.pack.zs",
+                                "Armor_084_Lower.pack.zs",
+                                "Armor_085_Lower.pack.zs",
+                                "Armor_086_Lower.pack.zs",
+                                "Armor_087_Lower.pack.zs",
+                                "Armor_087_Upper.pack.zs",
+                                "Armor_088_Lower.pack.zs",
+                                "Armor_088_Upper.pack.zs",
+                                "Armor_089_Lower.pack.zs",
+                                "Armor_089_Upper.pack.zs",
+                                "Armor_090_Lower.pack.zs",
+                                "Armor_090_Upper.pack.zs",
+                                "Armor_095_Lower.pack.zs",
+                                "Armor_095_Upper.pack.zs",
+                                "Armor_096_Lower.pack.zs",
+                                "Armor_096_Upper.pack.zs",
+                                "Armor_097_Lower.pack.zs",
+                                "Armor_097_Upper.pack.zs",
+                                "Armor_098_Lower.pack.zs",
+                                "Armor_098_Upper.pack.zs",
+                                "Armor_1006_Lower.pack.zs",
+                                "Armor_1006_Upper.pack.zs",
+                                "Armor_1007_Lower.pack.zs",
+                                "Armor_1007_Upper.pack.zs",
+                                "Armor_1008_Lower.pack.zs",
+                                "Armor_1008_Upper.pack.zs",
+                                "Armor_1009_Lower.pack.zs",
+                                "Armor_1009_Upper.pack.zs",
+                                "Armor_1010_Lower.pack.zs",
+                                "Armor_1010_Upper.pack.zs",
+                                "Armor_103_Lower.pack.zs",
+                                "Armor_103_Upper.pack.zs",
+                                "Armor_1043_Lower.pack.zs",
+                                "Armor_1044_Lower.pack.zs",
+                                "Armor_1046_Lower.pack.zs",
+                                "Armor_1047_Lower.pack.zs",
+                                "Armor_1048_Lower.pack.zs",
+                                "Armor_1049_Lower.pack.zs",
+                                "Armor_104_Lower.pack.zs",
+                                "Armor_104_Upper.pack.zs",
+                                "Armor_1050_Lower.pack.zs",
+                                "Armor_105_Lower.pack.zs",
+                                "Armor_105_Upper.pack.zs",
+                                "Armor_1061_Lower.pack.zs",
+                                "Armor_1061_Upper.pack.zs",
+                                "Armor_1062_Lower.pack.zs",
+                                "Armor_1062_Upper.pack.zs",
+                                "Armor_1063_Lower.pack.zs",
+                                "Armor_1063_Upper.pack.zs",
+                                "Armor_1064_Lower.pack.zs",
+                                "Armor_1064_Upper.pack.zs",
+                                "Armor_1065_Lower.pack.zs",
+                                "Armor_1065_Upper.pack.zs",
+                                "Armor_1066_Upper.pack.zs",
+                                "Armor_1067_Upper.pack.zs",
+                                "Armor_1068_Upper.pack.zs",
+                                "Armor_1069_Upper.pack.zs",
+                                "Armor_106_Lower.pack.zs",
+                                "Armor_106_Upper.pack.zs",
+                                "Armor_1070_Upper.pack.zs",
+                                "Armor_1071_Lower.pack.zs",
+                                "Armor_1071_Upper.pack.zs",
+                                "Armor_1072_Lower.pack.zs",
+                                "Armor_1072_Upper.pack.zs",
+                                "Armor_1073_Lower.pack.zs",
+                                "Armor_1073_Upper.pack.zs",
+                                "Armor_1074_Lower.pack.zs",
+                                "Armor_1074_Upper.pack.zs",
+                                "Armor_1075_Lower.pack.zs",
+                                "Armor_1075_Upper.pack.zs",
+                                "Armor_1086_Lower.pack.zs",
+                                "Armor_1091_Lower.pack.zs",
+                                "Armor_1091_Upper.pack.zs",
+                                "Armor_1092_Lower.pack.zs",
+                                "Armor_1092_Upper.pack.zs",
+                                "Armor_1093_Lower.pack.zs",
+                                "Armor_1093_Upper.pack.zs",
+                                "Armor_1094_Lower.pack.zs",
+                                "Armor_1094_Upper.pack.zs",
+                                "Armor_1095_Lower.pack.zs",
+                                "Armor_1095_Upper.pack.zs",
+                                "Armor_1096_Head.pack.zs",
+                                "Armor_1096_Lower.pack.zs",
+                                "Armor_1096_Upper.pack.zs",
+                                "Armor_1097_Head.pack.zs",
+                                "Armor_1097_Lower.pack.zs",
+                                "Armor_1097_Upper.pack.zs",
+                                "Armor_1098_Head.pack.zs",
+                                "Armor_1098_Lower.pack.zs",
+                                "Armor_1098_Upper.pack.zs",
+                                "Armor_1099_Head.pack.zs",
+                                "Armor_1099_Lower.pack.zs",
+                                "Armor_1099_Upper.pack.zs",
+                                "Armor_1100_Head.pack.zs",
+                                "Armor_1100_Lower.pack.zs",
+                                "Armor_1100_Upper.pack.zs",
+                                "Armor_111_Lower.pack.zs",
+                                "Armor_112_Lower.pack.zs",
+                                "Armor_113_Lower.pack.zs",
+                                "Armor_1141_Lower.pack.zs",
+                                "Armor_1141_Upper.pack.zs",
+                                "Armor_1142_Lower.pack.zs",
+                                "Armor_1142_Upper.pack.zs",
+                                "Armor_1143_Lower.pack.zs",
+                                "Armor_1143_Upper.pack.zs",
+                                "Armor_1144_Lower.pack.zs",
+                                "Armor_1144_Upper.pack.zs",
+                                "Armor_1145_Lower.pack.zs",
+                                "Armor_1145_Upper.pack.zs",
+                                "Armor_1146_Lower.pack.zs",
+                                "Armor_1146_Upper.pack.zs",
+                                "Armor_1147_Lower.pack.zs",
+                                "Armor_1147_Upper.pack.zs",
+                                "Armor_1148_Lower.pack.zs",
+                                "Armor_1148_Upper.pack.zs",
+                                "Armor_1149_Lower.pack.zs",
+                                "Armor_1149_Upper.pack.zs",
+                                "Armor_114_Lower.pack.zs",
+                                "Armor_116_Upper.pack.zs",
+                                "Armor_1300_Lower.pack.zs",
+                                "Armor_1301_Lower.pack.zs",
+                                "Armor_1302_Lower.pack.zs",
+                                "Armor_1303_Lower.pack.zs",
+                                "Armor_1304_Lower.pack.zs",
+                                "Armor_141_Lower.pack.zs",
+                                "Armor_148_Upper.pack.zs",
+                                "Armor_149_Upper.pack.zs",
+                                "Armor_150_Upper.pack.zs",
+                                "Armor_151_Upper.pack.zs",
+                                "Armor_152_Lower.pack.zs",
+                                "Armor_153_Lower.pack.zs",
+                                "Armor_154_Lower.pack.zs",
+                                "Armor_155_Lower.pack.zs",
+                                "Armor_156_Lower.pack.zs",
+                                "Armor_157_Lower.pack.zs",
+                                "Armor_158_Lower.pack.zs",
+                                "Armor_159_Lower.pack.zs",
+                                "Armor_160_Head.pack.zs",
+                                "Armor_160_Lower.pack.zs",
+                                "Armor_160_Upper.pack.zs",
+                                "Armor_171_Head.pack.zs",
+                                "Armor_171_Upper.pack.zs",
+                                "Armor_174_Lower.pack.zs",
+                                "Armor_174_Upper.pack.zs",
+                                "Armor_175_Upper.pack.zs",
+                                "Armor_178_Head.pack.zs",
+                                "Armor_179_Lower.pack.zs",
+                                "Armor_179_Upper.pack.zs",
+                                "Armor_180_Lower.pack.zs",
+                                "Armor_180_Upper.pack.zs",
+                                "Armor_200_Lower.pack.zs",
+                                "Armor_201_Lower.pack.zs",
+                                "Armor_202_Lower.pack.zs",
+                                "Armor_203_Lower.pack.zs",
+                                "Armor_204_Lower.pack.zs",
+                                "Armor_205_Lower.pack.zs",
+                                "Armor_205_Upper.pack.zs",
+                                "Armor_206_Lower.pack.zs",
+                                "Armor_206_Upper.pack.zs",
+                                "Armor_207_Lower.pack.zs",
+                                "Armor_207_Upper.pack.zs",
+                                "Armor_208_Lower.pack.zs",
+                                "Armor_208_Upper.pack.zs",
+                                "Armor_209_Lower.pack.zs",
+                                "Armor_209_Upper.pack.zs",
+                                "Armor_210_Lower.pack.zs",
+                                "Armor_211_Lower.pack.zs",
+                                "Armor_212_Lower.pack.zs",
+                                "Armor_213_Lower.pack.zs",
+                                "Armor_214_Lower.pack.zs",
+                                "Armor_215_Lower.pack.zs",
+                                "Armor_216_Lower.pack.zs",
+                                "Armor_217_Lower.pack.zs",
+                                "Armor_218_Lower.pack.zs",
+                                "Armor_219_Lower.pack.zs",
+                                "Armor_225_Lower.pack.zs",
+                                "Armor_225_Upper.pack.zs",
+                                "Armor_226_Lower.pack.zs",
+                                "Armor_226_Upper.pack.zs",
+                                "Armor_227_Lower.pack.zs",
+                                "Armor_227_Upper.pack.zs",
+                                "Armor_228_Lower.pack.zs",
+                                "Armor_228_Upper.pack.zs",
+                                "Armor_229_Lower.pack.zs",
+                                "Armor_229_Upper.pack.zs",
+                                "Armor_230_Lower.pack.zs",
+                                "Armor_231_Lower.pack.zs",
+                                "Armor_232_Lower.pack.zs",
+                                "Armor_233_Lower.pack.zs",
+                                "Armor_234_Lower.pack.zs",
+                                "Armor_Default_Extra_00.pack.zs",
+                                "Armor_Default_Extra_01.pack.zs"
+                            ]
+                        },
+                        "System": {
+                            "Resource": [
+                                "ResourceSizeTable.Product.111.rsizetable.zs",
+                                "ResourceSizeTable.Product.112.rsizetable.zs",
+                                "ResourceSizeTable.Product.120.rsizetable.zs",
+                                "ResourceSizeTable.Product.121.rsizetable.zs",
+                                "ResourceSizeTable.Product.140.Nin_NX_NVN.rsizetable.zs",
+                                "ResourceSizeTable.Product.142.Nin_NX_NVN.rsizetable.zs"
+                            ]
+                        },
+                        "TexToGo": [
+                            "Armor_005_Head_Alb.0.txtg",
+                            "Armor_005_Head_Nrm.txtg",
+                            "Armor_017_Head_Alb.0_Wolf.txtg",
+                            "Armor_017_Head_Emm_Wolf.txtg",
+                            "Armor_017_Head_Nrm_Wolf.txtg",
+                            "Armor_017_Head_Spm_Wolf.txtg",
+                            "Armor_1066_Upper_R_Nrm.txtg",
+                            "Armor_1096_Head_Alb.txtg",
+                            "Armor_1096_Head_Nrm.txtg",
+                            "Armor_1096_Head_Spm.txtg",
+                            "Armor_160_Head_Alb.txtg",
+                            "Armor_160_Head_Nrm.txtg",
+                            "Armor_177_Head_Alb.txtg",
+                            "Armor_200_Head_Alb.txtg",
+                            "Armor_200_Head_Nrm.txtg",
+                            "Armor_205_Head_Alb.txtg",
+                            "Armor_205_Head_Nrm.txtg",
+                            "Armor_210_Head_Alb.txtg",
+                            "Armor_210_Head_Nrm.txtg",
+                            "Armor_215_Head_Alb.txtg",
+                            "Armor_215_Head_Nrm.txtg",
+                            "Armor_230_Head_Alb.txtg",
+                            "Armor_230_Head_Nrm.txtg",
+                            "Cmn_AO.txtg",
+                            "Cmn_Nrm.txtg",
+                            "Cmn_Red.txtg",
+                            "Cmn_Spm.txtg",
+                            "FootPrint_Nrm.txtg",
+                            "FootPrint_Water.txtg",
+                            "Link_RaulSkin_AO.txtg",
+                            "Link_RaulSkin_Alb.txtg",
+                            "Link_RaulSkin_Nrm.txtg",
+                            "Link_RaulSkin_Red_Alb.txtg",
+                            "Link_RaulSkin_Spm.txtg",
+                            "MarcWolf_BaseBody_AO.txtg",
+                            "MarcWolf_BaseBody_Nrm.txtg",
+                            "MarcWolf_BaseBody_Spm.txtg",
+                            "MarcWolf_Dark_BaseBody_Alb.txtg",
+                            "MarcWolf_Dark_Head_Alb.txtg",
+                            "MarcWolf_Dark_NeckFluff_Alb.txtg",
+                            "MarcWolf_Eyeball_Alb.txtg",
+                            "MarcWolf_Eyeball_Shadow_L_Alb.txtg",
+                            "MarcWolf_Eyeball_Shadow_R_Alb.txtg",
+                            "MarcWolf_Fulffy_Alb.txtg",
+                            "MarcWolf_Hair_Alb.txtg",
+                            "MarcWolf_Hair_Spm.txtg",
+                            "MarcWolf_Head_AO.txtg",
+                            "MarcWolf_Head_Alb.txtg",
+                            "MarcWolf_Head_Spm.txtg",
+                            "MarcWolf_NeckFluff_Alb.txtg",
+                            "MarcWolf_NeckFluff_Spm.txtg",
+                            "MarcWolf_UnderWear_Alb.txtg",
+                            "MarcWolf_UnderWear_Nrm.txtg"
+                        ],
+                        "UI": {
+                            "Tex": {
+                                "Icon": [
+                                    "Armor_1096_Head.bntx.zs"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u72fc\u6797\u514b\u4f46\u662f\u6ce2\u514b\u5e03\u6797\u514b": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_022.Armor_022_Head_A.bfres.mc",
+                            "Armor_022.Armor_022_Head_B.bfres.mc",
+                            "Armor_045.Armor_045_Head.bfres.mc",
+                            "Armor_055.Armor_055_Head.bfres.mc",
+                            "Armor_056.Armor_056_Head.bfres.mc",
+                            "Armor_1125.Armor_1125_Head_A.bfres.mc",
+                            "Armor_1125.Armor_1125_Head_B.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_022_Head.pack.zs",
+                                "Armor_022_Head_B.pack.zs",
+                                "Armor_045_Head.pack.zs",
+                                "Armor_055_Head.pack.zs",
+                                "Armor_056_Head.pack.zs",
+                                "Armor_1125_Head.pack.zs",
+                                "Armor_1125_Head_B.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u9690\u85cf\u7535\u6c60": {
+                    "romfs": {
+                        "Model": [
+                            "Item_Battery.Item_Battery.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u9690\u85cf\u7bad\u888b": {
+                    "romfs": {
+                        "Model": [
+                            "Weapon_Quiver_001.Weapon_Quiver_001.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e1\u3011\u8865\u4e01_\u5f00\u59cb\u65b0\u6e38\u620f\u65f6\u9700\u8981\u4f7f\u7528\u6b64\u8865\u4e01\uff0c\u4ee5\u786e\u4fdd\u5e8f\u7ae0\u4e2d\u5c3e\u5df4\u548c\u5934\u53d1\u6b63\u786e\u663e\u793a": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_999_Head.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e1\u3011\u8865\u4e01_\u83b7\u5f97\u8150\u673d\u7684\u5927\u5e08\u4e4b\u5251\u540e\u63a8\u8350\u5207\u6362\u5230\u6b64\u8865\u4e01\uff0c\u907f\u514d\u5934\u53d1\u548c\u5c3e\u5df4\u51fa\u73b0\u91cd\u5f71": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_999_Head.pack.zs",
+                                "Armor_Default_Lower.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e2\u3011\u8eab\u4f53\u6bdb\u8272_\u7eff": {
+                    "romfs": {
+                        "TexToGo": [
+                            "Armor_1036_Wolf_Skin_Alb.txtg",
+                            "MarcWolf_BaseBody_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e2\u3011\u8eab\u4f53\u6bdb\u8272_\u8910": {
+                    "romfs": {
+                        "TexToGo": [
+                            "Armor_1036_Wolf_Skin_Alb.txtg",
+                            "MarcWolf_BaseBody_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e3\u3011\u624b\u811a\u8089\u57ab\u7684\u989c\u8272_\u7c89": {
+                    "romfs": {
+                        "TexToGo": [
+                            "MarcWolf_Bean_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e3\u3011\u624b\u811a\u8089\u57ab\u7684\u989c\u8272_\u8910": {
+                    "romfs": {
+                        "TexToGo": [
+                            "MarcWolf_Bean_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u4e0d\u7a7f\u5185\u88e4_\u6807\u51c6": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u4e0d\u7a7f\u5185\u88e4_\u7fd8\u81c0": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u7a7f\u5185\u88e4": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u6807\u51c6\u7684\u8eab\u4f53\u7279\u6027": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u6807\u51c6\u7684\u8eab\u4f53\u7279\u6027+\u6c38\u4e45\u89c9\u9192\u7684\u5927\u5e08\u5251": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u72fc\u7684\u8eab\u4f53\u7279\u6027": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u72fc\u7684\u8eab\u4f53\u7279\u6027+\u6c38\u4e45\u89c9\u9192\u7684\u5927\u5e08\u5251": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e6\u3011\u86ee\u65cf\u5934\u76d4_\u89d2\u6307\u5411\u524d\u65b9": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_048.Armor_048_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e6\u3011\u86ee\u65cf\u5934\u76d4_\u89d2\u6307\u5411\u540e\u65b9": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_048.Armor_048_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e7\u3011\u5f02\u6b21\u5143\u6076\u7075\u5934\u76d4_\u65e0\u9762\u5177": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_180.Armor_180_Head.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_180_Head.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e7\u3011\u5f02\u6b21\u5143\u6076\u7075\u5934\u76d4_\u6709\u9762\u5177": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_180.Armor_180_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e8\u3011\u4f7f\u7528\u5de6\u7eb3\u4e4c\u53e4\u4ee3\u52c7\u8005\u4e4b\u9b42\u5957\u88c5MOD": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_1036_Upper.pack.zs",
+                                "Armor_1037_Upper.pack.zs",
+                                "Armor_1038_Upper.pack.zs",
+                                "Armor_1039_Upper.pack.zs",
+                                "Armor_1040_Upper.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e8\u3011\u4f7f\u7528\u6807\u51c6\u53e4\u4ee3\u52c7\u8005\u4e4b\u9b42\u5957\u88c5": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_1036.Armor_1036_Head.bfres.mc",
+                            "Armor_1036.Armor_1036_Lower.bfres.mc",
+                            "Armor_1036.Armor_1036_RaulSkin_Upper.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_1036_Head.pack.zs",
+                                "Armor_1036_Lower.pack.zs",
+                                "Armor_1036_Upper.pack.zs",
+                                "Armor_1037_Head.pack.zs",
+                                "Armor_1037_Lower.pack.zs",
+                                "Armor_1037_Upper.pack.zs",
+                                "Armor_1038_Head.pack.zs",
+                                "Armor_1038_Lower.pack.zs",
+                                "Armor_1038_Upper.pack.zs",
+                                "Armor_1039_Head.pack.zs",
+                                "Armor_1039_Lower.pack.zs",
+                                "Armor_1039_Upper.pack.zs",
+                                "Armor_1040_Head.pack.zs",
+                                "Armor_1040_Lower.pack.zs",
+                                "Armor_1040_Upper.pack.zs"
+                            ]
+                        }
+                    }
+                }
+            },
+            "\u8f83\u5c0f\u7684\u5934\u90e8\u7248\u672c": {
+                "KePa - WolfLink Ver3.2": {
+                    "romfs": {
+                        "Mals": [
+                            "EUen.Product.110.sarc.zs",
+                            "USen.Product.110.sarc.zs"
+                        ],
+                        "Model": [
+                            "Armor_001.Armor_001_Head_A.bfres.mc",
+                            "Armor_001.Armor_001_Head_B.bfres.mc",
+                            "Armor_001.Armor_001_Lower.bfres.mc",
+                            "Armor_001.Armor_001_RaulSkin_Upper.bfres.mc",
+                            "Armor_005.Armor_005_Head.bfres.mc",
+                            "Armor_005.Armor_005_Lower.bfres.mc",
+                            "Armor_005.Armor_005_RaulSkin_Upper.bfres.mc",
+                            "Armor_006.Armor_006_Head.bfres.mc",
+                            "Armor_006.Armor_006_Lower.bfres.mc",
+                            "Armor_006.Armor_006_RaulSkin_Upper.bfres.mc",
+                            "Armor_008.Armor_008_Head.bfres.mc",
+                            "Armor_008.Armor_008_RaulSkin_Upper.bfres.mc",
+                            "Armor_009.Armor_009_Head.bfres.mc",
+                            "Armor_009.Armor_009_Lower.bfres.mc",
+                            "Armor_009.Armor_009_RaulSkin_Upper.bfres.mc",
+                            "Armor_012.Armor_012_Head_A.bfres.mc",
+                            "Armor_012.Armor_012_Head_B.bfres.mc",
+                            "Armor_012.Armor_012_Lower.bfres.mc",
+                            "Armor_012.Armor_012_RaulSkin_Upper.bfres.mc",
+                            "Armor_014.Armor_014_Head.bfres.mc",
+                            "Armor_014.Armor_014_Lower.bfres.mc",
+                            "Armor_014.Armor_014_RaulSkin_Upper.bfres.mc",
+                            "Armor_017.Armor_017_Head.bfres.mc",
+                            "Armor_017.Armor_017_Lower.bfres.mc",
+                            "Armor_017.Armor_017_RaulSkin_Upper.bfres.mc",
+                            "Armor_020.Armor_020_Head.bfres.mc",
+                            "Armor_020.Armor_020_Lower.bfres.mc",
+                            "Armor_020.Armor_020_RaulSkin_Upper.bfres.mc",
+                            "Armor_020.Armor_020_RaulSkin_Upper.mc",
+                            "Armor_024.Armor_024_Head.bfres.mc",
+                            "Armor_025.Armor_025_Head.bfres.mc",
+                            "Armor_026.Armor_026_Head.bfres.mc",
+                            "Armor_027.Armor_027_Head.bfres.mc",
+                            "Armor_028.Armor_028_Head.bfres.mc",
+                            "Armor_029.Armor_029_Head.bfres.mc",
+                            "Armor_030.Armor_030_Head.bfres.mc",
+                            "Armor_030.Armor_030_Lower.bfres.mc",
+                            "Armor_046.Armor_046_Head.bfres.mc",
+                            "Armor_046.Armor_046_Lower.bfres.mc",
+                            "Armor_046.Armor_046_RaulSkin_Upper.bfres.mc",
+                            "Armor_048.Armor_048_Lower.bfres.mc",
+                            "Armor_048.Armor_048_RaulSkin_Upper.bfres.mc",
+                            "Armor_049.Armor_049_Lower.bfres.mc",
+                            "Armor_1006.Armor_1006_Head.bfres.mc",
+                            "Armor_1006.Armor_1006_Lower.bfres.mc",
+                            "Armor_1006.Armor_1006_RaulSkin_Upper.bfres.mc",
+                            "Armor_1043.Armor_1043_Lower.bfres.mc",
+                            "Armor_1043.Armor_1043_RaulSkin_Upper.bfres.mc",
+                            "Armor_1044.Armor_1044_Lower.bfres.mc",
+                            "Armor_1046.Armor_1046_Head.bfres.mc",
+                            "Armor_1046.Armor_1046_Lower.bfres.mc",
+                            "Armor_1046.Armor_1046_RaulSkin_Upper.bfres.mc",
+                            "Armor_1051.Armor_1051_Head.bfres.mc",
+                            "Armor_1051.Armor_1051_RaulSkin_Upper.bfres.mc",
+                            "Armor_1061.Armor_1061_Head.bfres.mc",
+                            "Armor_1061.Armor_1061_Lower.bfres.mc",
+                            "Armor_1061.Armor_1061_RaulSkin_Upper.bfres.mc",
+                            "Armor_1066.Armor_1066_Head.bfres.mc",
+                            "Armor_1066.Armor_1066_Lower.bfres.mc",
+                            "Armor_1066.Armor_1066_RaulSkin_Upper.bfres.mc",
+                            "Armor_1071.Armor_1071_Head.bfres.mc",
+                            "Armor_1071.Armor_1071_Lower.bfres.mc",
+                            "Armor_1071.Armor_1071_RaulSkin_Upper.bfres.mc",
+                            "Armor_1076.Armor_1076_Head.bfres.mc",
+                            "Armor_1086.Armor_1086_Head.bfres.mc",
+                            "Armor_1086.Armor_1086_Lower.bfres.mc",
+                            "Armor_1086.Armor_1086_RaulSkin_Upper.bfresmc.mc",
+                            "Armor_1091.Armor_1091_Head.bfres.mc",
+                            "Armor_1091.Armor_1091_Lower.bfres.mc",
+                            "Armor_1091.Armor_1091_RaulSkin_Upper.bfres.mc",
+                            "Armor_1096.Armor_1096_Head.bfres.mc",
+                            "Armor_1106.Armor_1106_RaulSkin_Upper.bfres.mc",
+                            "Armor_1141.Armor_1141_Head.bfres.mc",
+                            "Armor_1141.Armor_1141_Lower.bfres.mc",
+                            "Armor_1141.Armor_1141_RaulSkin_Upper.bfres.mc",
+                            "Armor_115.Armor_115_Head.bfres.mc",
+                            "Armor_1152.Armor_1152_Head_A.bfres.mc",
+                            "Armor_1152.Armor_1152_Head_B.bfres.mc",
+                            "Armor_116.Armor_116_RaulSkin_Upper.bfres.mc",
+                            "Armor_1300.Armor_1300_Head.bfres.mc",
+                            "Armor_1300.Armor_1300_Lower.bfres.mc",
+                            "Armor_1300.Armor_1300_RaulSkin_Upper.bfres.mc",
+                            "Armor_141.Armor_141_Lower.bfres.mc",
+                            "Armor_1501.Armor_1501_RaulSkin_Upper.bfres.mc",
+                            "Armor_160.Armor_160_Head.bfres.mc",
+                            "Armor_160.Armor_160_Lower.bfres.mc",
+                            "Armor_160.Armor_160_RaulSkin_Upper.bfres.mc",
+                            "Armor_172.Armor_172_Head.bfres.mc",
+                            "Armor_173.Armor_173_Head.bfres.mc",
+                            "Armor_175.Armor_175_RaulSkin_Upper.bfres.mc",
+                            "Armor_176.Armor_176_Head.bfres.mc",
+                            "Armor_176_Head_Animation.anim.bfres.zs",
+                            "Armor_177.Armor_177_Head_A.bfres.mc",
+                            "Armor_177.Armor_177_Head_B.bfres.mc",
+                            "Armor_178.Armor_178_Head_A.bfres.mc",
+                            "Armor_178.Armor_178_Head_B.bfres.mc",
+                            "Armor_179.Armor_179_Head.bfres.mc",
+                            "Armor_179.Armor_179_Lower.bfres.mc",
+                            "Armor_179.Armor_179_RaulSkin_Upper.bfres.mc",
+                            "Armor_180.Armor_180_Lower.bfres.mc",
+                            "Armor_180.Armor_180_RaulSkin_Upper.bfres.mc",
+                            "Armor_181.Armor_181_Head.bfres.mc",
+                            "Armor_182.Armor_182_Head.bfres.mc",
+                            "Armor_183.Armor_183_Head.bfres.mc",
+                            "Armor_184.Armor_184_Head.bfres.mc",
+                            "Armor_200.Armor_200_Head.bfres.mc",
+                            "Armor_200.Armor_200_Lower.bfres.mc",
+                            "Armor_200.Armor_200_RaulSkin_Upper.bfres.mc",
+                            "Armor_205.Armor_205_Head.bfres.mc",
+                            "Armor_205.Armor_205_Lower.bfres.mc",
+                            "Armor_205.Armor_205_RaulSkin_Upper.bfres.mc",
+                            "Armor_210.Armor_210_Head.bfres.mc",
+                            "Armor_210.Armor_210_Lower.bfres.mc",
+                            "Armor_210.Armor_210_RaulSkin_Upper.bfres.mc",
+                            "Armor_215.Armor_215_Head.bfres.mc",
+                            "Armor_215.Armor_215_Lower.bfres.mc",
+                            "Armor_215.Armor_215_RaulSkin_Upper.bfres.mc",
+                            "Armor_225.Armor_225_Head.bfres.mc",
+                            "Armor_225.Armor_225_Lower.bfres.mc",
+                            "Armor_225.Armor_225_RaulSkin_Upper.bfres.mc",
+                            "Armor_230.Armor_230_Head.bfres.mc",
+                            "Armor_230.Armor_230_Lower.bfres.mc",
+                            "Armor_230.Armor_230_RaulSkin_Upper.bfres.mc",
+                            "Armor_999.Armor_999_Head.bfres.mc",
+                            "Armor_Default.Armor_Default_Extra_00.bfres.mc",
+                            "Armor_Default.Armor_Default_Extra_01.bfres.mc",
+                            "Armor_Default.Armor_Default_Head.bfres.mc",
+                            "Armor_Default.Armor_Default_RaulSkin_Upper.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_001_Lower.pack.zs",
+                                "Armor_002_Lower.pack.zs",
+                                "Armor_003_Lower.pack.zs",
+                                "Armor_004_Lower.pack.zs",
+                                "Armor_005_Lower.pack.zs",
+                                "Armor_005_Upper.pack.zs",
+                                "Armor_006_Lower.pack.zs",
+                                "Armor_006_Upper.pack.zs",
+                                "Armor_007_Lower.pack.zs",
+                                "Armor_007_Upper.pack.zs",
+                                "Armor_008_Lower.pack.zs",
+                                "Armor_009_Lower.pack.zs",
+                                "Armor_011_Lower.pack.zs",
+                                "Armor_011_Upper.pack.zs",
+                                "Armor_012_Lower.pack.zs",
+                                "Armor_014_Lower.pack.zs",
+                                "Armor_015_Lower.pack.zs",
+                                "Armor_017_Lower.pack.zs",
+                                "Armor_017_Upper.pack.zs",
+                                "Armor_020_Lower.pack.zs",
+                                "Armor_020_Upper.pack.zs",
+                                "Armor_035_Lower.pack.zs",
+                                "Armor_035_Upper.pack.zs",
+                                "Armor_036_Lower.pack.zs",
+                                "Armor_037_Lower.pack.zs",
+                                "Armor_037_Upper.pack.zs",
+                                "Armor_039_Lower.pack.zs",
+                                "Armor_039_Upper.pack.zs",
+                                "Armor_040_Lower.pack.zs",
+                                "Armor_042_Lower.pack.zs",
+                                "Armor_046_Lower.pack.zs",
+                                "Armor_046_Upper.pack.zs",
+                                "Armor_048_Lower.pack.zs",
+                                "Armor_049_Lower.pack.zs",
+                                "Armor_060_Lower.pack.zs",
+                                "Armor_060_Upper.pack.zs",
+                                "Armor_061_Lower.pack.zs",
+                                "Armor_061_Upper.pack.zs",
+                                "Armor_062_Lower.pack.zs",
+                                "Armor_062_Upper.pack.zs",
+                                "Armor_063_Lower.pack.zs",
+                                "Armor_063_Upper.pack.zs",
+                                "Armor_064_Lower.pack.zs",
+                                "Armor_064_Upper.pack.zs",
+                                "Armor_065_Lower.pack.zs",
+                                "Armor_066_Lower.pack.zs",
+                                "Armor_067_Lower.pack.zs",
+                                "Armor_071_Lower.pack.zs",
+                                "Armor_072_Lower.pack.zs",
+                                "Armor_073_Lower.pack.zs",
+                                "Armor_074_Lower.pack.zs",
+                                "Armor_074_Upper.pack.zs",
+                                "Armor_075_Lower.pack.zs",
+                                "Armor_075_Upper.pack.zs",
+                                "Armor_076_Lower.pack.zs",
+                                "Armor_076_Upper.pack.zs",
+                                "Armor_077_Lower.pack.zs",
+                                "Armor_078_Lower.pack.zs",
+                                "Armor_079_Lower.pack.zs",
+                                "Armor_083_Lower.pack.zs",
+                                "Armor_084_Lower.pack.zs",
+                                "Armor_085_Lower.pack.zs",
+                                "Armor_086_Lower.pack.zs",
+                                "Armor_087_Lower.pack.zs",
+                                "Armor_087_Upper.pack.zs",
+                                "Armor_088_Lower.pack.zs",
+                                "Armor_088_Upper.pack.zs",
+                                "Armor_089_Lower.pack.zs",
+                                "Armor_089_Upper.pack.zs",
+                                "Armor_090_Lower.pack.zs",
+                                "Armor_090_Upper.pack.zs",
+                                "Armor_095_Lower.pack.zs",
+                                "Armor_095_Upper.pack.zs",
+                                "Armor_096_Lower.pack.zs",
+                                "Armor_096_Upper.pack.zs",
+                                "Armor_097_Lower.pack.zs",
+                                "Armor_097_Upper.pack.zs",
+                                "Armor_098_Lower.pack.zs",
+                                "Armor_098_Upper.pack.zs",
+                                "Armor_1006_Lower.pack.zs",
+                                "Armor_1006_Upper.pack.zs",
+                                "Armor_1007_Lower.pack.zs",
+                                "Armor_1007_Upper.pack.zs",
+                                "Armor_1008_Lower.pack.zs",
+                                "Armor_1008_Upper.pack.zs",
+                                "Armor_1009_Lower.pack.zs",
+                                "Armor_1009_Upper.pack.zs",
+                                "Armor_1010_Lower.pack.zs",
+                                "Armor_1010_Upper.pack.zs",
+                                "Armor_103_Lower.pack.zs",
+                                "Armor_103_Upper.pack.zs",
+                                "Armor_1043_Lower.pack.zs",
+                                "Armor_1044_Lower.pack.zs",
+                                "Armor_1046_Lower.pack.zs",
+                                "Armor_1047_Lower.pack.zs",
+                                "Armor_1048_Lower.pack.zs",
+                                "Armor_1049_Lower.pack.zs",
+                                "Armor_104_Lower.pack.zs",
+                                "Armor_104_Upper.pack.zs",
+                                "Armor_1050_Lower.pack.zs",
+                                "Armor_105_Lower.pack.zs",
+                                "Armor_105_Upper.pack.zs",
+                                "Armor_1061_Lower.pack.zs",
+                                "Armor_1061_Upper.pack.zs",
+                                "Armor_1062_Lower.pack.zs",
+                                "Armor_1062_Upper.pack.zs",
+                                "Armor_1063_Lower.pack.zs",
+                                "Armor_1063_Upper.pack.zs",
+                                "Armor_1064_Lower.pack.zs",
+                                "Armor_1064_Upper.pack.zs",
+                                "Armor_1065_Lower.pack.zs",
+                                "Armor_1065_Upper.pack.zs",
+                                "Armor_1066_Upper.pack.zs",
+                                "Armor_1067_Upper.pack.zs",
+                                "Armor_1068_Upper.pack.zs",
+                                "Armor_1069_Upper.pack.zs",
+                                "Armor_106_Lower.pack.zs",
+                                "Armor_106_Upper.pack.zs",
+                                "Armor_1070_Upper.pack.zs",
+                                "Armor_1071_Lower.pack.zs",
+                                "Armor_1071_Upper.pack.zs",
+                                "Armor_1072_Lower.pack.zs",
+                                "Armor_1072_Upper.pack.zs",
+                                "Armor_1073_Lower.pack.zs",
+                                "Armor_1073_Upper.pack.zs",
+                                "Armor_1074_Lower.pack.zs",
+                                "Armor_1074_Upper.pack.zs",
+                                "Armor_1075_Lower.pack.zs",
+                                "Armor_1075_Upper.pack.zs",
+                                "Armor_1086_Lower.pack.zs",
+                                "Armor_1091_Lower.pack.zs",
+                                "Armor_1091_Upper.pack.zs",
+                                "Armor_1092_Lower.pack.zs",
+                                "Armor_1092_Upper.pack.zs",
+                                "Armor_1093_Lower.pack.zs",
+                                "Armor_1093_Upper.pack.zs",
+                                "Armor_1094_Lower.pack.zs",
+                                "Armor_1094_Upper.pack.zs",
+                                "Armor_1095_Lower.pack.zs",
+                                "Armor_1095_Upper.pack.zs",
+                                "Armor_1096_Head.pack.zs",
+                                "Armor_1096_Lower.pack.zs",
+                                "Armor_1096_Upper.pack.zs",
+                                "Armor_1097_Head.pack.zs",
+                                "Armor_1097_Lower.pack.zs",
+                                "Armor_1097_Upper.pack.zs",
+                                "Armor_1098_Head.pack.zs",
+                                "Armor_1098_Lower.pack.zs",
+                                "Armor_1098_Upper.pack.zs",
+                                "Armor_1099_Head.pack.zs",
+                                "Armor_1099_Lower.pack.zs",
+                                "Armor_1099_Upper.pack.zs",
+                                "Armor_1100_Head.pack.zs",
+                                "Armor_1100_Lower.pack.zs",
+                                "Armor_1100_Upper.pack.zs",
+                                "Armor_111_Lower.pack.zs",
+                                "Armor_112_Lower.pack.zs",
+                                "Armor_113_Lower.pack.zs",
+                                "Armor_1141_Lower.pack.zs",
+                                "Armor_1141_Upper.pack.zs",
+                                "Armor_1142_Lower.pack.zs",
+                                "Armor_1142_Upper.pack.zs",
+                                "Armor_1143_Lower.pack.zs",
+                                "Armor_1143_Upper.pack.zs",
+                                "Armor_1144_Lower.pack.zs",
+                                "Armor_1144_Upper.pack.zs",
+                                "Armor_1145_Lower.pack.zs",
+                                "Armor_1145_Upper.pack.zs",
+                                "Armor_1146_Lower.pack.zs",
+                                "Armor_1146_Upper.pack.zs",
+                                "Armor_1147_Lower.pack.zs",
+                                "Armor_1147_Upper.pack.zs",
+                                "Armor_1148_Lower.pack.zs",
+                                "Armor_1148_Upper.pack.zs",
+                                "Armor_1149_Lower.pack.zs",
+                                "Armor_1149_Upper.pack.zs",
+                                "Armor_114_Lower.pack.zs",
+                                "Armor_116_Upper.pack.zs",
+                                "Armor_1300_Lower.pack.zs",
+                                "Armor_1301_Lower.pack.zs",
+                                "Armor_1302_Lower.pack.zs",
+                                "Armor_1303_Lower.pack.zs",
+                                "Armor_1304_Lower.pack.zs",
+                                "Armor_141_Lower.pack.zs",
+                                "Armor_148_Upper.pack.zs",
+                                "Armor_149_Upper.pack.zs",
+                                "Armor_150_Upper.pack.zs",
+                                "Armor_151_Upper.pack.zs",
+                                "Armor_152_Lower.pack.zs",
+                                "Armor_153_Lower.pack.zs",
+                                "Armor_154_Lower.pack.zs",
+                                "Armor_155_Lower.pack.zs",
+                                "Armor_156_Lower.pack.zs",
+                                "Armor_157_Lower.pack.zs",
+                                "Armor_158_Lower.pack.zs",
+                                "Armor_159_Lower.pack.zs",
+                                "Armor_160_Head.pack.zs",
+                                "Armor_160_Lower.pack.zs",
+                                "Armor_160_Upper.pack.zs",
+                                "Armor_171_Head.pack.zs",
+                                "Armor_171_Upper.pack.zs",
+                                "Armor_174_Lower.pack.zs",
+                                "Armor_174_Upper.pack.zs",
+                                "Armor_175_Upper.pack.zs",
+                                "Armor_178_Head.pack.zs",
+                                "Armor_179_Lower.pack.zs",
+                                "Armor_179_Upper.pack.zs",
+                                "Armor_180_Lower.pack.zs",
+                                "Armor_180_Upper.pack.zs",
+                                "Armor_200_Lower.pack.zs",
+                                "Armor_201_Lower.pack.zs",
+                                "Armor_202_Lower.pack.zs",
+                                "Armor_203_Lower.pack.zs",
+                                "Armor_204_Lower.pack.zs",
+                                "Armor_205_Lower.pack.zs",
+                                "Armor_205_Upper.pack.zs",
+                                "Armor_206_Lower.pack.zs",
+                                "Armor_206_Upper.pack.zs",
+                                "Armor_207_Lower.pack.zs",
+                                "Armor_207_Upper.pack.zs",
+                                "Armor_208_Lower.pack.zs",
+                                "Armor_208_Upper.pack.zs",
+                                "Armor_209_Lower.pack.zs",
+                                "Armor_209_Upper.pack.zs",
+                                "Armor_210_Lower.pack.zs",
+                                "Armor_211_Lower.pack.zs",
+                                "Armor_212_Lower.pack.zs",
+                                "Armor_213_Lower.pack.zs",
+                                "Armor_214_Lower.pack.zs",
+                                "Armor_215_Lower.pack.zs",
+                                "Armor_216_Lower.pack.zs",
+                                "Armor_217_Lower.pack.zs",
+                                "Armor_218_Lower.pack.zs",
+                                "Armor_219_Lower.pack.zs",
+                                "Armor_225_Lower.pack.zs",
+                                "Armor_225_Upper.pack.zs",
+                                "Armor_226_Lower.pack.zs",
+                                "Armor_226_Upper.pack.zs",
+                                "Armor_227_Lower.pack.zs",
+                                "Armor_227_Upper.pack.zs",
+                                "Armor_228_Lower.pack.zs",
+                                "Armor_228_Upper.pack.zs",
+                                "Armor_229_Lower.pack.zs",
+                                "Armor_229_Upper.pack.zs",
+                                "Armor_230_Lower.pack.zs",
+                                "Armor_231_Lower.pack.zs",
+                                "Armor_232_Lower.pack.zs",
+                                "Armor_233_Lower.pack.zs",
+                                "Armor_234_Lower.pack.zs",
+                                "Armor_Default_Extra_00.pack.zs",
+                                "Armor_Default_Extra_01.pack.zs"
+                            ]
+                        },
+                        "System": {
+                            "Resource": [
+                                "ResourceSizeTable.Product.111.rsizetable.zs",
+                                "ResourceSizeTable.Product.112.rsizetable.zs",
+                                "ResourceSizeTable.Product.120.rsizetable.zs",
+                                "ResourceSizeTable.Product.121.rsizetable.zs",
+                                "ResourceSizeTable.Product.140.Nin_NX_NVN.rsizetable.zs",
+                                "ResourceSizeTable.Product.142.Nin_NX_NVN.rsizetable.zs"
+                            ]
+                        },
+                        "TexToGo": [
+                            "Armor_005_Head_Alb.0.txtg",
+                            "Armor_005_Head_Nrm.txtg",
+                            "Armor_017_Head_Alb.0_Wolf.txtg",
+                            "Armor_017_Head_Emm_Wolf.txtg",
+                            "Armor_017_Head_Nrm_Wolf.txtg",
+                            "Armor_017_Head_Spm_Wolf.txtg",
+                            "Armor_1066_Upper_R_Nrm.txtg",
+                            "Armor_1096_Head_Alb.txtg",
+                            "Armor_1096_Head_Nrm.txtg",
+                            "Armor_1096_Head_Spm.txtg",
+                            "Armor_160_Head_Alb.txtg",
+                            "Armor_160_Head_Nrm.txtg",
+                            "Armor_177_Head_Alb.txtg",
+                            "Armor_200_Head_Alb.txtg",
+                            "Armor_200_Head_Nrm.txtg",
+                            "Armor_205_Head_Alb.txtg",
+                            "Armor_205_Head_Nrm.txtg",
+                            "Armor_210_Head_Alb.txtg",
+                            "Armor_210_Head_Nrm.txtg",
+                            "Armor_215_Head_Alb.txtg",
+                            "Armor_215_Head_Nrm.txtg",
+                            "Armor_230_Head_Alb.txtg",
+                            "Armor_230_Head_Nrm.txtg",
+                            "Cmn_AO.txtg",
+                            "Cmn_Nrm.txtg",
+                            "Cmn_Red.txtg",
+                            "Cmn_Spm.txtg",
+                            "FootPrint_Nrm.txtg",
+                            "FootPrint_Water.txtg",
+                            "Link_RaulSkin_AO.txtg",
+                            "Link_RaulSkin_Alb.txtg",
+                            "Link_RaulSkin_Nrm.txtg",
+                            "Link_RaulSkin_Red_Alb.txtg",
+                            "Link_RaulSkin_Spm.txtg",
+                            "MarcWolf_BaseBody_AO.txtg",
+                            "MarcWolf_BaseBody_Nrm.txtg",
+                            "MarcWolf_BaseBody_Spm.txtg",
+                            "MarcWolf_Dark_BaseBody_Alb.txtg",
+                            "MarcWolf_Dark_Head_Alb.txtg",
+                            "MarcWolf_Dark_NeckFluff_Alb.txtg",
+                            "MarcWolf_Eyeball_Alb.txtg",
+                            "MarcWolf_Eyeball_Shadow_L_Alb.txtg",
+                            "MarcWolf_Eyeball_Shadow_R_Alb.txtg",
+                            "MarcWolf_Fulffy_Alb.txtg",
+                            "MarcWolf_Hair_Alb.txtg",
+                            "MarcWolf_Hair_Spm.txtg",
+                            "MarcWolf_Head_AO.txtg",
+                            "MarcWolf_Head_Alb.txtg",
+                            "MarcWolf_Head_Spm.txtg",
+                            "MarcWolf_NeckFluff_Alb.txtg",
+                            "MarcWolf_NeckFluff_Spm.txtg",
+                            "MarcWolf_UnderWear_Alb.txtg",
+                            "MarcWolf_UnderWear_Nrm.txtg"
+                        ],
+                        "UI": {
+                            "Tex": {
+                                "Icon": [
+                                    "Armor_1096_Head.bntx.zs"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u72fc\u6797\u514b\u4f46\u662f\u6ce2\u514b\u5e03\u6797\u514b": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_022.Armor_022_Head_A.bfres.mc",
+                            "Armor_022.Armor_022_Head_B.bfres.mc",
+                            "Armor_045.Armor_045_Head.bfres.mc",
+                            "Armor_055.Armor_055_Head.bfres.mc",
+                            "Armor_056.Armor_056_Head.bfres.mc",
+                            "Armor_1125.Armor_1125_Head_A.bfres.mc",
+                            "Armor_1125.Armor_1125_Head_B.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_022_Head.pack.zs",
+                                "Armor_022_Head_B.pack.zs",
+                                "Armor_045_Head.pack.zs",
+                                "Armor_055_Head.pack.zs",
+                                "Armor_056_Head.pack.zs",
+                                "Armor_1125_Head.pack.zs",
+                                "Armor_1125_Head_B.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u9690\u85cf\u7535\u6c60": {
+                    "romfs": {
+                        "Model": [
+                            "Item_Battery.Item_Battery.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u53ef\u9009\u529f\u80fd\u3011\u9690\u85cf\u7bad\u888b": {
+                    "romfs": {
+                        "Model": [
+                            "Weapon_Quiver_001.Weapon_Quiver_001.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e1\u3011\u8865\u4e01_\u5f00\u59cb\u65b0\u6e38\u620f\u65f6\u9700\u8981\u4f7f\u7528\u6b64\u8865\u4e01\uff0c\u4ee5\u786e\u4fdd\u5e8f\u7ae0\u4e2d\u5c3e\u5df4\u548c\u5934\u53d1\u6b63\u786e\u663e\u793a": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_999_Head.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e1\u3011\u8865\u4e01_\u83b7\u5f97\u8150\u673d\u7684\u5927\u5e08\u4e4b\u5251\u540e\u63a8\u8350\u5207\u6362\u5230\u6b64\u8865\u4e01\uff0c\u907f\u514d\u5934\u53d1\u548c\u5c3e\u5df4\u51fa\u73b0\u91cd\u5f71": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_999_Head.pack.zs",
+                                "Armor_Default_Lower.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e2\u3011\u8eab\u4f53\u6bdb\u8272_\u7eff": {
+                    "romfs": {
+                        "TexToGo": [
+                            "Armor_1036_Wolf_Skin_Alb.txtg",
+                            "MarcWolf_BaseBody_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e2\u3011\u8eab\u4f53\u6bdb\u8272_\u8910": {
+                    "romfs": {
+                        "TexToGo": [
+                            "Armor_1036_Wolf_Skin_Alb.txtg",
+                            "MarcWolf_BaseBody_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e3\u3011\u624b\u811a\u8089\u57ab\u7684\u989c\u8272_\u7c89": {
+                    "romfs": {
+                        "TexToGo": [
+                            "MarcWolf_Bean_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e3\u3011\u624b\u811a\u8089\u57ab\u7684\u989c\u8272_\u8910": {
+                    "romfs": {
+                        "TexToGo": [
+                            "MarcWolf_Bean_Alb.txtg"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u4e0d\u7a7f\u5185\u88e4_\u6807\u51c6": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u4e0d\u7a7f\u5185\u88e4_\u7fd8\u81c0": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e4\u3011\u7a7f\u5185\u88e4": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_008.Armor_008_Lower.bfres.mc",
+                            "Armor_1051.Armor_1051_Lower.bfres.mc",
+                            "Armor_Default.Armor_Default_Lower.bfres.mc",
+                            "Link.Link_RaulSkin.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u6807\u51c6\u7684\u8eab\u4f53\u7279\u6027": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u6807\u51c6\u7684\u8eab\u4f53\u7279\u6027+\u6c38\u4e45\u89c9\u9192\u7684\u5927\u5e08\u5251": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u72fc\u7684\u8eab\u4f53\u7279\u6027": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e5\u3011\u4f7f\u7528\u72fc\u7684\u8eab\u4f53\u7279\u6027+\u6c38\u4e45\u89c9\u9192\u7684\u5927\u5e08\u5251": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Player.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e6\u3011\u86ee\u65cf\u5934\u76d4_\u89d2\u6307\u5411\u524d\u65b9": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_048.Armor_048_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e6\u3011\u86ee\u65cf\u5934\u76d4_\u89d2\u6307\u5411\u540e\u65b9": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_048.Armor_048_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e7\u3011\u5f02\u6b21\u5143\u6076\u7075\u5934\u76d4_\u65e0\u9762\u5177": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_180.Armor_180_Head.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_180_Head.pack.zs"
+                            ]
+                        }
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e7\u3011\u5f02\u6b21\u5143\u6076\u7075\u5934\u76d4_\u6709\u9762\u5177": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_180.Armor_180_Head.bfres.mc"
+                        ]
+                    }
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e8\u3011\u4f7f\u7528\u5de6\u7eb3\u4e4c\u53e4\u4ee3\u52c7\u8005\u4e4b\u9b42\u5957\u88c5MOD": {
+                    "romfs": {
+                        "Pack": {
+                            "Actor": [
+                                "Armor_1036_Upper.pack.zs",
+                                "Armor_1037_Upper.pack.zs",
+                                "Armor_1038_Upper.pack.zs",
+                                "Armor_1039_Upper.pack.zs",
+                                "Armor_1040_Upper.pack.zs"
+                            ]
+                        }
+                    },
+                    "0": "\u8bf4\u660e.txt"
+                },
+                "KePa - WolfLink\u3010\u5fc5\u8981\u914d\u7f6e8\u3011\u4f7f\u7528\u6807\u51c6\u53e4\u4ee3\u52c7\u8005\u4e4b\u9b42\u5957\u88c5": {
+                    "romfs": {
+                        "Model": [
+                            "Armor_1036.Armor_1036_Head.bfres.mc",
+                            "Armor_1036.Armor_1036_Lower.bfres.mc",
+                            "Armor_1036.Armor_1036_RaulSkin_Upper.bfres.mc"
+                        ],
+                        "Pack": {
+                            "Actor": [
+                                "Armor_1036_Head.pack.zs",
+                                "Armor_1036_Lower.pack.zs",
+                                "Armor_1036_Upper.pack.zs",
+                                "Armor_1037_Head.pack.zs",
+                                "Armor_1037_Lower.pack.zs",
+                                "Armor_1037_Upper.pack.zs",
+                                "Armor_1038_Head.pack.zs",
+                                "Armor_1038_Lower.pack.zs",
+                                "Armor_1038_Upper.pack.zs",
+                                "Armor_1039_Head.pack.zs",
+                                "Armor_1039_Lower.pack.zs",
+                                "Armor_1039_Upper.pack.zs",
+                                "Armor_1040_Head.pack.zs",
+                                "Armor_1040_Lower.pack.zs",
+                                "Armor_1040_Upper.pack.zs"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

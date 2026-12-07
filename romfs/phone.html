@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<title>KaiMods</title>
+<style>
+:root { --bg:#171717; --card:#242424; --card2:#323232; --line:#464646; --text:#e2e2e2; --text2:#a6a6a6; --accent:#cecece; --ink:#161616; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f2f2f2; --card:#ffffff; --card2:#e6e6e6; --line:#cfcfcf; --text:#161616; --text2:#5c5c5c; --accent:#2a2a2a; --ink:#ffffff; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:20px 16px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font-size:24px; margin:4px 0 2px; }
+h2 { font-size:18px; margin:0 0 6px; }
+p { margin:6px 0; color:var(--text2); }
+.top { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.logo { width:40px; height:40px; border-radius:10px; background:var(--accent); color:var(--ink); display:grid; place-items:center; font-weight:700; font-size:20px; }
+.card { background:var(--card); border-radius:16px; padding:16px; margin:12px 0; }
+.btn { display:inline-block; border:0; border-radius:22px; padding:11px 20px; font-family:inherit; font-size:16px; font-weight:600; line-height:1; background:var(--accent); color:var(--ink); text-decoration:none; cursor:pointer; }
+.btn.soft { background:var(--card2); color:var(--text); }
+.btn:disabled { opacity:.5; }
+.bar { height:8px; background:var(--card2); border-radius:4px; overflow:hidden; margin:10px 0 4px; }
+.bar > div { height:100%; width:0; background:var(--accent); transition:width .2s; }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.sent { margin:8px 0 0; padding:0; list-style:none; }
+.sent li { padding:6px 0; border-top:1px solid var(--line); color:var(--text2); font-size:15px; word-break:break-word; }
+.sent b { color:var(--text); font-weight:600; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; margin-top:10px; }
+.tile { position:relative; background:var(--card2); border-radius:10px; overflow:hidden; aspect-ratio:16/9; }
+.tile img { width:100%; height:100%; object-fit:cover; display:block; }
+.tile .video { position:absolute; inset:0; display:grid; place-items:center; color:var(--text); font-size:14px; }
+.tile .save { position:absolute; right:6px; bottom:6px; padding:5px 10px; border-radius:14px; background:rgba(0,0,0,.65); color:#fff; font-size:13px; text-decoration:none; }
+.tile .when { position:absolute; left:6px; top:6px; padding:3px 7px; border-radius:10px; background:rgba(0,0,0,.55); color:#fff; font-size:11px; }
+.hidden { display:none; }
+input[type=file] { display:none; }
+.note { font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="logo">K</div><div><h1>KaiMods</h1><p style="margin:0">On your Switch, over your Wi-Fi</p></div></div>
+
+  <div class="card hidden" id="linkCard">
+    <h2>Open on Nexus Mods</h2>
+    <p>Your Switch shows <b id="linkTitle"></b>. Without Premium, download it on the website here, then send the file below.</p>
+    <div class="row"><a class="btn" id="linkOpen" href="#" target="_blank" rel="noreferrer noopener">Open its page</a></div>
+  </div>
+
+  <div class="card">
+    <h2>Send a mod to your Switch</h2>
+    <p>Pick the mod's file (a .zip, .7z or .rar). It goes to Downloads on the SD card, and KaiMods asks whether to install it.</p>
+    <div class="row">
+      <label class="btn" for="pick">Choose files</label>
+      <input type="file" id="pick" multiple>
+      <span id="status" class="note"></span>
+    </div>
+    <div class="bar hidden" id="bar"><div id="fill"></div></div>
+    <ul class="sent" id="sent"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Album</h2>
+    <p id="albumNote">Your Switch's screenshots and videos. Tap one to open it, or Save to keep it on this phone.</p>
+    <div class="grid" id="grid"></div>
+    <div class="row" style="margin-top:12px"><button class="btn soft hidden" id="more">Show more</button></div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const queue = [];
+let sending = false;
+
+function line(html) {
+  const li = document.createElement("li");
+  li.innerHTML = html;
+  $("sent").prepend(li);
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+function size(n) {
+  return n >= 1073741824 ? (n / 1073741824).toFixed(1) + " GB" : n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+}
+
+function next() {
+  if (sending || !queue.length) return;
+  sending = true;
+  const file = queue.shift();
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "upload?name=" + encodeURIComponent(file.name));
+  $("bar").classList.remove("hidden");
+  $("fill").style.width = "0";
+  $("status").textContent = "Sending " + file.name + "...";
+  xhr.upload.onprogress = (e) => {
+    if (e.lengthComputable) {
+      $("fill").style.width = (100 * e.loaded / e.total).toFixed(1) + "%";
+      $("status").textContent = "Sending " + file.name + ": " + Math.floor(100 * e.loaded / e.total) + "% of " + size(e.total);
+    }
+  };
+  const done = (ok, text) => {
+    line(ok ? "<b>" + esc(text) + "</b> is on your Switch, in Downloads. Install it there (KaiMods asks)."
+            : "<b>" + esc(file.name) + "</b> didn't arrive: " + esc(text));
+    sending = false;
+    if (!queue.length) {
+      $("bar").classList.add("hidden");
+      $("status").textContent = "";
+    }
+    next();
+  };
+  xhr.onload = () => {
+    let answer = null;
+    try { answer = JSON.parse(xhr.responseText); } catch (e) {}
+    if (xhr.status === 200 && answer && answer.ok) done(true, answer.name);
+    else done(false, answer && answer.error ? answer.error : "the Switch said " + xhr.status + ".");
+  };
+  xhr.onerror = () => done(false, "the connection was lost. Is KaiMods still open on the same Wi-Fi?");
+  xhr.send(file);
+}
+
+$("pick").addEventListener("change", () => {
+  for (const f of $("pick").files) queue.push(f);
+  $("pick").value = "";
+  next();
+});
+
+async function state() {
+  try {
+    const s = await (await fetch("state", {cache: "no-store"})).json();
+    const has = typeof s.link === "string" && s.link.startsWith("https://");
+    $("linkCard").classList.toggle("hidden", !has);
+    if (has) {
+      $("linkTitle").textContent = s.title || "a mod";
+      $("linkOpen").href = s.link;
+    }
+  } catch (e) {}
+}
+
+let items = [], shown = 0;
+function showMore() {
+  const grid = $("grid");
+  const end = Math.min(items.length, shown + 48);
+  for (; shown < end; shown++) {
+    const it = items[shown];
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    const open = document.createElement("a");
+    open.href = it.u;
+    open.target = "_blank";
+    open.rel = "noreferrer";
+    if (it.v) {
+      open.innerHTML = '<div class="video">&#9654; Video</div>';
+    } else {
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = it.n;
+      img.src = it.u;
+      open.appendChild(img);
+    }
+    tile.appendChild(open);
+    if (it.w) {
+      const when = document.createElement("span");
+      when.className = "when";
+      when.textContent = it.w;
+      tile.appendChild(when);
+    }
+    const save = document.createElement("a");
+    save.className = "save";
+    save.href = it.u + "?dl=1";
+    save.download = it.n;
+    save.textContent = "Save";
+    tile.appendChild(save);
+    grid.appendChild(tile);
+  }
+  $("more").classList.toggle("hidden", shown >= items.length);
+}
+$("more").addEventListener("click", showMore);
+
+async function album() {
+  try {
+    const a = await (await fetch("album", {cache: "no-store"})).json();
+    items = a.items || [];
+    if (!items.length) $("albumNote").textContent = "No screenshots or videos on your Switch yet.";
+    else if (a.total > items.length) $("albumNote").textContent = "The newest " + items.length + " of " + a.total + " screenshots and videos. Tap one to open it, or Save to keep it on this phone.";
+    showMore();
+  } catch (e) {
+    $("albumNote").textContent = "The Album couldn't be read.";
+  }
+}
+
+state();
+setInterval(state, 3000);
+album();
+</script>
+</body>
+</html>

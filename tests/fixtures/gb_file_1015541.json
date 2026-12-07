@@ -1,0 +1,411 @@
+{
+    "_idRow": 1015541,
+    "_sFile": "streamlined_selectable-modules-v3-2.7z",
+    "_nFilesize": 855125,
+    "_tsDateAdded": 1688834233,
+    "_nDownloadCount": 5085,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1015541",
+    "_sMd5Checksum": "1e424c957ca6e25b0ebdceab579c9b6e",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Version 3.2",
+    "_aArchiveFileTree": {
+        "@Streamlined-DragonTears-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DragonMemoryCommonFlow.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "@Streamlined-ItemGetWindow": {
+            "0": "IMPORTANT-README.txt",
+            "Streamlined-ItemGetWindow-V1": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "GetPouchContent.101.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        },
+        "0": "README.txt",
+        "Streamlined-Beedle-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "Npc_TripMaster_00.bfevfl.zs",
+                        "TripMaster_ExchangeInsect.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Bloodmoon-V2": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_WorldReset.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Chests-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_Treasurebox.110.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Cooking-V2": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_Cooking.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Dispensers-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_RecycleBox.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-DyeGuy-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_ClothColorChange.110.bfevfl.zs",
+                        "Dm_SY_0034.101.bfevfl.zs",
+                        "Npc_HatenoVillage001.110.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-GreatFairies-V4": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_FairyWorking.101.bfevfl.zs",
+                        "Npc_DressFairy_00.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-HomeStable-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "FldObj_LinkHouse_M_01.110.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Koroks-V3": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_HideCharaDiscovery.101.bfevfl.zs",
+                        "KorokCarryPassenger_Pair.101.bfevfl.zs",
+                        "KorokCarry_Destination.110.bfevfl.zs",
+                        "Npc_HiddenKorokGround.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Lightroots-V2": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_CheckPoint.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Pelison-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "Npc_Goron025.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Shops-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DisplayShop.bfevfl.zs",
+                        "Npc_AncientAssistant003.110.bfevfl.zs",
+                        "Npc_Goron005.bfevfl.zs",
+                        "Npc_Goron009.bfevfl.zs",
+                        "Npc_Goron010.bfevfl.zs",
+                        "Npc_Goron019.bfevfl.zs",
+                        "Npc_HatenoVillage002.bfevfl.zs",
+                        "Npc_HatenoVillage019.bfevfl.zs",
+                        "Npc_HatenoVillage019_SisterA.bfevfl.zs",
+                        "Npc_HatenoVillage025.bfevfl.zs",
+                        "Npc_HighMountain008.bfevfl.zs",
+                        "Npc_HighMountain010.bfevfl.zs",
+                        "Npc_HighMountain021.bfevfl.zs",
+                        "Npc_HighMountain034.bfevfl.zs",
+                        "Npc_HighMountain035.bfevfl.zs",
+                        "Npc_HorseBuyer.bfevfl.zs",
+                        "Npc_HorseBuyer_02.bfevfl.zs",
+                        "Npc_HorseBuyer_03.bfevfl.zs",
+                        "Npc_HorseBuyer_04.bfevfl.zs",
+                        "Npc_Kakariko010.bfevfl.zs",
+                        "Npc_Kakariko012.bfevfl.zs",
+                        "Npc_Kakariko014.bfevfl.zs",
+                        "Npc_Lanayru004.bfevfl.zs",
+                        "Npc_RoadShop_01.bfevfl.zs",
+                        "Npc_Road_015_Road.bfevfl.zs",
+                        "Npc_Road_027.bfevfl.zs",
+                        "Npc_Road_031.bfevfl.zs",
+                        "Npc_Road_046.bfevfl.zs",
+                        "Npc_SmallOasis009.bfevfl.zs",
+                        "Npc_SmallOasis010.bfevfl.zs",
+                        "Npc_SouthernVillage005.101.bfevfl.zs",
+                        "Npc_SouthernVillage014.bfevfl.zs",
+                        "Npc_Zora002.bfevfl.zs",
+                        "Npc_goron002.bfevfl.zs",
+                        "Npc_goron004.bfevfl.zs",
+                        "Npc_oasis002.bfevfl.zs",
+                        "Npc_oasis005.bfevfl.zs",
+                        "Npc_oasis012.bfevfl.zs",
+                        "Npc_oasis015.bfevfl.zs",
+                        "Npc_oasis043.bfevfl.zs",
+                        "Npc_oasis044.bfevfl.zs",
+                        "Npc_oasis045.bfevfl.zs",
+                        "Npc_oasis046.bfevfl.zs",
+                        "Yorozuya_Kaiwa.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Shrines-V6": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_SmallDungeon1Open.101.bfevfl.zs",
+                        "DmF_SY_SmallDungeon3Arrive.101.bfevfl.zs",
+                        "DmF_SY_SmallDungeonGoal.101.bfevfl.zs",
+                        "Dm_SY_0022.101.bfevfl.zs",
+                        "Dm_SY_0022.bfevfl.zs",
+                        "Dm_SY_0024.bfevfl.zs",
+                        "Dm_SY_0026.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Stables-V2": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "CallHorseMaster_GerudoCanyon.bfevfl.zs",
+                        "CallHorseMaster_NewMaritta.bfevfl.zs",
+                        "HorseInnMaster.101.bfevfl.zs",
+                        "HorseInnMaster_InnStart.110.bfevfl.zs",
+                        "HorseInn_Register.bfevfl.zs",
+                        "HorseInn_RewardItemPresent.bfevfl.zs",
+                        "Npc_DeathEastHatago_001.bfevfl.zs",
+                        "Npc_DeathWestHatago_002.bfevfl.zs",
+                        "Npc_FaronHatago_001.bfevfl.zs",
+                        "Npc_HutagoHatago_001.bfevfl.zs",
+                        "Npc_HyruleDepthHatago005.bfevfl.zs",
+                        "Npc_HyruleWestHatago005.bfevfl.zs",
+                        "Npc_LakeSideHatago004.bfevfl.zs",
+                        "Npc_NorthHatelHatago006.bfevfl.zs",
+                        "Npc_RiverSideHatago003.bfevfl.zs",
+                        "Npc_TabantaBridgeHatago006.bfevfl.zs",
+                        "Npc_TabantaHatago004.bfevfl.zs",
+                        "Npc_TamourHatago005.bfevfl.zs",
+                        "Npc_TamourPlainHatago_004.bfevfl.zs",
+                        "PhotoSpot_Challenge_02.101.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Statues-V1": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_StatueVenus.110.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-Teleporting-V2": {
+            "0": "Credit to nooky.txt",
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DmF_SY_WarpIn.110.bfevfl.zs",
+                        "DmF_SY_WarpOut.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "Streamlined-YigasInDisguise-V2": {
+            "romfs": {
+                "Event": {
+                    "EventFlow": [
+                        "DisguiseAssassin.101.bfevfl.zs",
+                        "Dm_SY_0004.bfevfl.zs",
+                        "Npc_Assassin_001.101.bfevfl.zs",
+                        "Npc_Assassin_002.101.bfevfl.zs",
+                        "Npc_Assassin_003.101.bfevfl.zs",
+                        "Npc_Assassin_004.101.bfevfl.zs",
+                        "Npc_Assassin_005.101.bfevfl.zs",
+                        "Npc_Assassin_006.bfevfl.zs",
+                        "Npc_Assassin_007.bfevfl.zs",
+                        "Npc_Assassin_008.101.bfevfl.zs",
+                        "Npc_Assassin_009.101.bfevfl.zs",
+                        "Npc_Assassin_010.101.bfevfl.zs",
+                        "Npc_Assassin_011.bfevfl.zs",
+                        "Npc_Assassin_012.bfevfl.zs",
+                        "Npc_Assassin_013.bfevfl.zs",
+                        "Npc_Assassin_014.bfevfl.zs",
+                        "Npc_Assassin_015.bfevfl.zs",
+                        "Npc_Assassin_016.bfevfl.zs",
+                        "Npc_Assassin_017.bfevfl.zs",
+                        "Npc_Assassin_018.bfevfl.zs",
+                        "Npc_Assassin_019.bfevfl.zs",
+                        "Npc_Assassin_020.bfevfl.zs",
+                        "Npc_Assassin_021.bfevfl.zs",
+                        "Npc_Assassin_022.bfevfl.zs",
+                        "Npc_Assassin_023.bfevfl.zs"
+                    ]
+                }
+            }
+        },
+        "\u1ecePTIONS-Streamlined-AddisonSignBuilder": {
+            "0": "README.txt",
+            "Streamlined-Addison-PurpleRupeeReward-V3": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "Npc_CraftSignboard001.101.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-Addison-SilverRupeeReward-V3": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "Npc_CraftSignboard001.101.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-Addison-StandardReward-V3": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "Npc_CraftSignboard001.101.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        },
+        "\u1ecePTIONS-Streamlined-BatteryUpgrades": {
+            "0": "README.txt",
+            "Streamlined-BatteryUpgrades-BackgroundAnim-V1": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "Npc_Zonau_Golem_Servant_FirstIsland_22.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-BatteryUpgrades-NoAnim-V1": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "Npc_Zonau_Golem_Servant_FirstIsland_22.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        },
+        "\u1ecePTIONS-Streamlined-CannonTower": {
+            "0": "README.txt",
+            "Streamlined-CannonTowerDivingEnd-V3": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "DmF_SY_Cannon.110.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-CannonTowerGliderEnd-V3": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "DmF_SY_Cannon.110.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        },
+        "\u1ecePTIONS-Streamlined-Hestu": {
+            "0": "README.txt",
+            "Streamlined-Hestu-Dance-V2": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "DmF_SY_PouchGain.110.bfevfl.zs",
+                            "Npc_OldKorok.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-Hestu-NoDance-V2": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "DmF_SY_PouchGain.110.bfevfl.zs",
+                            "Npc_OldKorok.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        },
+        "\u1ecePTIONS-Streamlined-Satori": {
+            "0": "README.txt",
+            "Streamlined-Satori-Instant-V1": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "CaveMasterShintoShrine.bfevfl.zs"
+                        ]
+                    }
+                }
+            },
+            "Streamlined-Satori-Shortened+FadeOuts&Ins-V2": {
+                "romfs": {
+                    "Event": {
+                        "EventFlow": [
+                            "CaveMasterShintoShrine.bfevfl.zs"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

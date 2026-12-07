@@ -1,0 +1,144 @@
+{
+    "_idRow": 999456,
+    "_sFile": "totk_save_files_daccd.zip",
+    "_nFilesize": 3126380,
+    "_tsDateAdded": 1686455278,
+    "_nDownloadCount": 24150,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/999456",
+    "_sMd5Checksum": "01543224aa1a066629f6f2129396ca59",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_aArchiveFileTree": {
+        "TOTK Save Files": {
+            "100% Save": {
+                "slot_00": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav"
+                ]
+            },
+            "After Intro": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_01": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            },
+            "Great Sky Island Itemless": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_00": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            },
+            "Paraglider": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_05": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            },
+            "Paraglider + All Towers": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_05": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav",
+                    "progress.sav.backup"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            },
+            "Rito Village Sage": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_01": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            },
+            "Rito Village Sage (No Towers)": {
+                "album": [
+                    "000_Photo.jpg",
+                    "000_Thumb.jpg",
+                    "001_Photo.jpg",
+                    "001_Thumb.jpg",
+                    "002_Photo.jpg",
+                    "002_Thumb.jpg"
+                ],
+                "slot_01": [
+                    "caption.sav",
+                    "direct_file_save_related.sav",
+                    "footprint.sav",
+                    "progress.sav",
+                    "progress.sav.backup"
+                ],
+                "storage": [
+                    "CacheStorageKey.dat"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "_idRow": 1581292,
+    "_sFile": "infinite_rocket_shield_efe82.7z",
+    "_nFilesize": 11715709,
+    "_tsDateAdded": 1765825170,
+    "_nDownloadCount": 597,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1581292",
+    "_sMd5Checksum": "90c89199951bfe12e6d67aa48b8b5140",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Infinite rocket all the time",
+    "_aArchiveFileTree": {
+        "Infinite Rocket Shield": {
+            "exefs": [
+                "100_InfiniteRocketShield.pchtxt",
+                "110_InfiniteRocketShield.pchtxt",
+                "111_InfiniteRocketShield.pchtxt",
+                "112_InfiniteRocketShield.pchtxt",
+                "120_InfiniteRocketShield.pchtxt",
+                "121_InfiniteRocketShield.pchtxt",
+                "142_InfiniteRocketShield.pchtxt"
+            ],
+            "romfs": {
+                "Pack": {
+                    "Actor": [
+                        "SpObj_Rocket_A_01.pack.zs"
+                    ]
+                },
+                "System": {
+                    "Resource": [
+                        "ResourceSizeTable.Product.110.rsizetable.zs",
+                        "ResourceSizeTable.Product.111.rsizetable.zs",
+                        "ResourceSizeTable.Product.112.rsizetable.zs",
+                        "ResourceSizeTable.Product.120.rsizetable.zs",
+                        "ResourceSizeTable.Product.121.rsizetable.zs",
+                        "ResourceSizeTable.Product.142.Nin_NX_NVN.rsizetable.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

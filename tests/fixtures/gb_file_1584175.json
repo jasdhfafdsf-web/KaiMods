@@ -1,0 +1,18 @@
+{
+    "_idRow": 1584175,
+    "_sFile": "tkmm_version_-_infinite_rocket_shield_tkcl.zip",
+    "_nFilesize": 631602,
+    "_tsDateAdded": 1766241688,
+    "_nDownloadCount": 1130,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1584175",
+    "_sMd5Checksum": "af792aa11589680355f435a745fc1bfd",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "nested_extraction_error",
+    "_sAnalysisResultVerbose": "Nested archive extraction failed (corrupt or password-protected)",
+    "_sAvState": "skipped",
+    "_sAvResult": "unknown",
+    "_bIsArchived": false,
+    "_bHasContents": false,
+    "_sDescription": "Use this for TKMM - includes both versions of the mod",
+    "_aArchiveFileTree": []
+}

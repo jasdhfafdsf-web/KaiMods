@@ -1,0 +1,26 @@
+{
+    "_idRow": 1018357,
+    "_sFile": "nolootboxes-v3_0_0.zip",
+    "_nFilesize": 64481,
+    "_tsDateAdded": 1689262589,
+    "_nDownloadCount": 11692,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1018357",
+    "_sMd5Checksum": "5f922a9d02e8f7518b0e1315a1d92eca",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "For TotK v1.2.x",
+    "_aArchiveFileTree": {
+        "NoLootBoxes": {
+            "romfs": {
+                "Pack": [
+                    "ResidentCommon.pack.zs"
+                ]
+            }
+        }
+    }
+}

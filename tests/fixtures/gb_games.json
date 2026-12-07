@@ -1,0 +1,470 @@
+{
+    "_aMetadata": {
+        "_nRecordCount": 928,
+        "_nPerpage": 15,
+        "_bIsComplete": false
+    },
+    "_aRecords": [
+        {
+            "_idRow": 7617,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "The Legend of Zelda: Tears of the Kingdom",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+            "_tsDateAdded": 1571437151,
+            "_tsDateModified": 1760906706,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/645bb233e16fe.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1595627,
+                "_sName": "CEObrainz",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1595627",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/608a69a18e3d9.png",
+                "_aClearanceLevels": [
+                    "TLoZ LA(S) Manager",
+                    "TOTK Manager"
+                ],
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/608a69789796a.png",
+                "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/5dff9e0d27db1.png"
+            },
+            "_sAbbreviation": "TOTK",
+            "_sHomepage": "https:\/\/zelda.com\/tears-of-the-kingdom\/",
+            "_dsReleaseDate": "2023-05-12",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 21450,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "MySims Kingdom",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/21450",
+            "_tsDateAdded": 1732121691,
+            "_tsDateModified": 1732121691,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/673e13f4b134c.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/_.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1578131,
+                "_sName": "j4cee",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1578131",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/673e0f4f4aadc.png"
+            },
+            "_sAbbreviation": "MSK",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 17047,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "The Legend of Spyro: Dawn of the Dragon",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/17047",
+            "_tsDateAdded": 1661079524,
+            "_tsDateModified": 1661088898,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/630233a836829.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/630233c96efc6.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 2231654,
+                "_sName": "Margot Wolf",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/2231654",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/63025001ede45.png"
+            },
+            "_sAbbreviation": "DotD",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 7697,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Mushroom Kingdom Fusion",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7697",
+            "_tsDateAdded": 1574539888,
+            "_tsDateModified": 1760906659,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/5dd9926f7fb4c.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/5ddf2fb441aea.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1622271,
+                "_sName": "No1129",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1622271",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/61a8354e61e87.png",
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/61a8351eeacb6.png"
+            },
+            "_sAbbreviation": "mkf",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 9219,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Kingdom Hearts III",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/9219",
+            "_tsDateAdded": 1614730044,
+            "_tsDateModified": 1617980538,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/603ed33748872.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/60706c787e14b.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1620342,
+                "_sName": "RubikDash",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1620342",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5a3eb7d1adc3d.jpg"
+            },
+            "_sAbbreviation": "KH3",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 14648,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Cookie Run: Kingdom",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/14648",
+            "_tsDateAdded": 1635692217,
+            "_tsDateModified": 1635946962,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/_.gif"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/_.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1785553,
+                "_sName": "Atesz Lean Lover",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1785553",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/69a6db564dcb3.png",
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/69a6db5956bfe.png",
+                "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/654907287eadb.png"
+            },
+            "_sAbbreviation": "CRK",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 15747,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Dokapon Kingdom (Wii)",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/15747",
+            "_tsDateAdded": 1644562571,
+            "_tsDateModified": 1731450995,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/62060888afd22.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/625e61d0e4ed7.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 2081399,
+                "_sName": "ChmtTnky",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/2081399",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/635af7dc08239.png",
+                "_aClearanceLevels": [
+                    "DK Manager",
+                    "DKC Manager"
+                ],
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/635af7e21e5c6.png"
+            },
+            "_sAbbreviation": "DK",
+            "_sHomepage": "",
+            "_dsReleaseDate": "2007-11-22",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 18603,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Kingdom Come: Deliverance",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/18603",
+            "_tsDateAdded": 1687335484,
+            "_tsDateModified": 1687335484,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6492b23ae5e3d.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/_.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1717684,
+                "_sName": "seedee",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1717684",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/644c5b96afcc1.gif",
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/644c5b455b893.gif",
+                "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/67c392fbb4b29.png"
+            },
+            "_sAbbreviation": "KCD",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 22595,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Super Fantasy Kingdom",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/22595",
+            "_tsDateAdded": 1748644847,
+            "_tsDateModified": 1748644847,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/_.gif"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/_.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 4365626,
+                "_sName": "Mindwarp575",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/4365626",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/static\/img\/defaults\/avatar.gif"
+            },
+            "_sAbbreviation": "SFK",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 22681,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "Kingdom Two Crowns",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/22681",
+            "_tsDateAdded": 1749114639,
+            "_tsDateModified": 1749114639,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/_.gif"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/_.gif"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 4365626,
+                "_sName": "Mindwarp575",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/4365626",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/static\/img\/defaults\/avatar.gif"
+            },
+            "_sAbbreviation": "KTC",
+            "_sHomepage": "",
+            "_dsReleaseDate": "0000-00-00",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 6386,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "The Legend of Zelda: Breath of the Wild (Switch)",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/6386",
+            "_tsDateAdded": 1523214052,
+            "_tsDateModified": 1793484704,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/5aca8b5f8f5d4.png"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/5acae349dd0d1.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1491583,
+                "_sName": "kalomaze",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1491583",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5f9ef7fb645e1.png",
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5f9ef800304de.png"
+            },
+            "_sAbbreviation": "BotW",
+            "_sHomepage": "",
+            "_dsReleaseDate": "2017-03-03",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 5866,
+            "_sModelName": "Game",
+            "_sSingularTitle": "Game",
+            "_sIconClasses": "SubmissionType Game",
+            "_sName": "The Legend of Zelda: Breath of the Wild (WiiU)",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/games\/5866",
+            "_tsDateAdded": 1495134798,
+            "_tsDateModified": 1793484962,
+            "_bHasFiles": false,
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "icon",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/591f162eaaccd.gif"
+                    },
+                    {
+                        "_sType": "banner",
+                        "_sUrl": "https:\/\/images.gamebanana.com\/img\/banners\/games\/6261a5084daac.jpg"
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1510477,
+                "_sName": "MeesterC",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1510477",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/59dbc00b5427e.png"
+            },
+            "_sAbbreviation": "BotW",
+            "_sHomepage": "https:\/\/www.zelda.com\/breath-of-the-wild\/",
+            "_dsReleaseDate": "2017-03-03",
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_bIsOwnedByAccessor": false
+        }
+    ]
+}

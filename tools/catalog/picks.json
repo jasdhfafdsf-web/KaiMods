@@ -1,0 +1,13 @@
+[
+ {"mod": 443760, "file": 1463517, "parts": "Zonai Devices Last Longer;Ridiculous Rocket",
+  "summary": "Zonai devices last a ridiculously long time (wings 2,250 -> 5.4 million), until your batteries run out. \"Ridiculous Rocket\" makes rockets burn about 1000x longer: the endless rocket."},
+ {"mod": 443924, "file": 1463510, "parts": "Unbreakable_Equipment;Champion_Equipment;Amiibo_Equipment",
+  "summary": "Swords, shields, spears, long swords and bows never break, including Champion and amiibo gear."},
+ {"mod": 446995, "file": 997373,
+  "summary": "Removes the game's heavy haze for clearer, more colorful views."},
+ {"mod": 443839, "file": 1000073,
+  "summary": "Sage abilities have no cooldown; sages join fights more often, reach further and hit harder."},
+ {"mod": 557157, "file": 1581292, "skip": "romfs/",
+  "why": "its rocket data is for 1.1.0 and newer (the author says it doesn't work on 1.0.0).",
+  "summary": "A rocket fused to a shield never runs out: fly up as long as you like. Its code patch for 1.0.0."}
+]

@@ -1,0 +1,726 @@
+{
+    "_aMetadata": {
+        "_nRecordCount": 9,
+        "_nPerpage": 15,
+        "_bIsComplete": true
+    },
+    "_aRecords": [
+        {
+            "_idRow": 505987,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Persistent Rocket ( Prevent destruction mostly )",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/505987",
+            "_tsDateAdded": 1712587125,
+            "_tsDateModified": 1712587352,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6614015d69397.jpg",
+                        "_sFile220": "220-90_6614015d69397.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_6614015d69397.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_6614015d69397.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6614015ee4de6.jpg",
+                        "_sFile100": "100-90_6614015ee4de6.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6614015ee15ae.jpg",
+                        "_sFile100": "100-90_6614015ee15ae.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 2578726,
+                "_sName": "SmexySkullZz",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/2578726",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/64342e6785ea9.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Gameplay",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png"
+            },
+            "_sVersion": "1.0",
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 3,
+            "_nPostCount": 10,
+            "_bWasFeatured": false,
+            "_nViewCount": 8964,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 656123,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "2X rocket durability",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/656123",
+            "_tsDateAdded": 1772085194,
+            "_tsDateModified": 1772085194,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "699fdf9789d38.jpg",
+                        "_sFile220": "220-90_699fdf9789d38.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_699fdf9789d38.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_699fdf9789d38.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100,
+                        "_sFile800": "800-90_699fdf9789d38.jpg",
+                        "_hFile800": 450,
+                        "_wFile800": 800
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "699fdf97d5cf4.jpg",
+                        "_sFile100": "100-90_699fdf97d5cf4.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 5260226,
+                "_sName": "ViViVuVu",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/5260226",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/static\/img\/defaults\/avatar.gif"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Other\/Misc",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/5138",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6468f17caa659.png"
+            },
+            "_sVersion": "",
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 3,
+            "_bWasFeatured": false,
+            "_nViewCount": 2939,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 557157,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Infinite Rocket Shield",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/557157",
+            "_tsDateAdded": 1732123630,
+            "_tsDateModified": 1766241709,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "673e1a3f273e4.jpg",
+                        "_sFile220": "220-90_673e1a3f273e4.jpg",
+                        "_hFile220": 110,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_673e1a3f273e4.jpg",
+                        "_hFile530": 265,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_673e1a3f273e4.jpg",
+                        "_hFile100": 50,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "673e1a9903887.jpg",
+                        "_sFile100": "100-90_673e1a9903887.jpg",
+                        "_hFile100": 50,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1630162,
+                "_sName": "Lord Bubbles",
+                "_bIsOnline": false,
+                "_bHasRipe": true,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1630162",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/665a4c9780ae2.png",
+                "_aClearanceLevels": [
+                    "TOTK Manager"
+                ],
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/66663d2a99e30.png",
+                "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/665a07eb3c95b.png",
+                "_aSubjectShaper": {
+                    "_sBorderStyle": "Drop Glow",
+                    "_sFont": "Lucida Console",
+                    "_sTextColor": "#009dff",
+                    "_sTextHoverColor": "#7300ff",
+                    "_sBorderColor": "#7300ff",
+                    "_sBorderHoverColor": "#009dff"
+                },
+                "_sSubjectShaperCssCode": "font-family:'Lucida Console';color:#009dff;"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Other\/Misc",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/5138",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6468f17caa659.png"
+            },
+            "_sVersion": "",
+            "_tsDateUpdated": 1765823843,
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 31,
+            "_nPostCount": 21,
+            "_bWasFeatured": false,
+            "_aStudio": {
+                "_sName": "BubbleLicious Studios",
+                "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/banners\/studios\/665ec13e1baa5.png",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/studios\/37311",
+                "_sFlagUrl": "https:\/\/images.gamebanana.com\/img\/flags\/studios\/665ec1d6dc124.png"
+            },
+            "_nViewCount": 20477,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 557699,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Zonai Devices with Infinite Life Time",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/557699",
+            "_tsDateAdded": 1732361326,
+            "_tsDateModified": 1732433932,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6741bc47aa691.jpg",
+                        "_sFile220": "220-90_6741bc47aa691.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_6741bc47aa691.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_6741bc47aa691.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100,
+                        "_sFile800": "800-90_6741bc47aa691.jpg",
+                        "_hFile800": 450,
+                        "_wFile800": 800
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6741bc4e8f302.jpg",
+                        "_sFile100": "100-90_6741bc4e8f302.jpg",
+                        "_hFile100": 70,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6741bc553cd85.jpg",
+                        "_sFile100": "100-90_6741bc553cd85.jpg",
+                        "_hFile100": 79,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 3200684,
+                "_sName": "LinlX",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/3200684",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/65cd1435eda88.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Item",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/23723",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/67fb24d625380.png"
+            },
+            "_sVersion": "1.0",
+            "_tsDateUpdated": 1732433996,
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 32,
+            "_nPostCount": 13,
+            "_bWasFeatured": false,
+            "_nViewCount": 26265,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 722145,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Drive-by",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/722145",
+            "_tsDateAdded": 1790670807,
+            "_tsDateModified": 1795234119,
+            "_bHasFiles": true,
+            "_aTags": [
+                "Game Version: Version 1.2.1"
+            ],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6ad31064a756d.jpg",
+                        "_sFile220": "220-90_6ad31064a756d.jpg",
+                        "_hFile220": 158,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_6ad31064a756d.jpg",
+                        "_hFile530": 380,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_6ad31064a756d.jpg",
+                        "_hFile100": 72,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 5535398,
+                "_sName": "HanSoloBlaster",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/5535398",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/6ad2ce2d48bb2.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Gameplay",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png"
+            },
+            "_sVersion": "v0.12.1",
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 7,
+            "_nPostCount": 9,
+            "_bWasFeatured": false,
+            "_nViewCount": 2480,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 572185,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Very FAST (infinite) Items\/Weapons Dupe",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/572185",
+            "_tsDateAdded": 1738155951,
+            "_tsDateModified": 1745783100,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a278302b6e.jpg",
+                        "_sFile220": "220-90_679a278302b6e.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_679a278302b6e.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_679a278302b6e.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a2787a7578.jpg",
+                        "_sFile100": "100-90_679a2787a7578.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a279021bb2.jpg",
+                        "_sFile100": "100-90_679a279021bb2.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a2790416e9.jpg",
+                        "_sFile100": "100-90_679a2790416e9.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a279042fcf.jpg",
+                        "_sFile100": "100-90_679a279042fcf.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "679a2790508bd.jpg",
+                        "_sFile100": "100-90_679a2790508bd.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "680e893736754.jpg",
+                        "_sFile100": "100-90_680e893736754.jpg",
+                        "_hFile100": 102,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 3200684,
+                "_sName": "LinlX",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/3200684",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/65cd1435eda88.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Item",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/23723",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/67fb24d625380.png"
+            },
+            "_sVersion": "1.0",
+            "_tsDateUpdated": 1739272190,
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 18,
+            "_nPostCount": 21,
+            "_bWasFeatured": false,
+            "_nViewCount": 39822,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 501573,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Unbrakable Zonai Devices",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/501573",
+            "_tsDateAdded": 1710709136,
+            "_tsDateModified": 1710715744,
+            "_bHasFiles": true,
+            "_aTags": [],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "65f758d49d0b4.jpg",
+                        "_sFile220": "220-90_65f758d49d0b4.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_65f758d49d0b4.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_65f758d49d0b4.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "65f758d6c23cf.jpg",
+                        "_sFile100": "100-90_65f758d6c23cf.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 3200684,
+                "_sName": "LinlX",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/3200684",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/65cd1435eda88.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Gameplay",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png"
+            },
+            "_sVersion": "",
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 10,
+            "_nPostCount": 12,
+            "_bWasFeatured": false,
+            "_nViewCount": 15587,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 443351,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "No Friction Shields (v1.2)",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/443351",
+            "_tsDateAdded": 1683988532,
+            "_tsDateModified": 1685414804,
+            "_bHasFiles": true,
+            "_aTags": [
+                "Game Version: Version 1.1.0",
+                "Game Version: Version 1.1.1"
+            ],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "6461ba0bc5888.jpg",
+                        "_sFile220": "220-90_6461ba0bc5888.jpg",
+                        "_hFile220": 124,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_6461ba0bc5888.jpg",
+                        "_hFile530": 298,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_6461ba0bc5888.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sFile": "645fab9818985.jpg",
+                        "_sFile100": "100-90_645fab9818985.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 1505299,
+                "_sName": "BruhLookAtThis",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1505299",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/68e4bd02aed7b.png",
+                "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/68e4bd1a18f73.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Effects",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22560",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6467714a12252.png"
+            },
+            "_aSubCategory": {
+                "_sName": "Weapons & Shields",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22669",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6467733742431.png"
+            },
+            "_sVersion": "Version 1.2",
+            "_tsDateUpdated": 1684126090,
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 50,
+            "_nPostCount": 68,
+            "_bWasFeatured": false,
+            "_nViewCount": 57404,
+            "_bIsOwnedByAccessor": false
+        },
+        {
+            "_idRow": 514343,
+            "_sModelName": "Mod",
+            "_sSingularTitle": "Mod",
+            "_sIconClasses": "SubmissionType Mod",
+            "_sName": "Vanilla+",
+            "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/514343",
+            "_tsDateAdded": 1716056499,
+            "_tsDateModified": 1719668226,
+            "_bHasFiles": true,
+            "_aTags": [
+                "Game Version: Version 1.1.1",
+                "Game Version: Version 1.1.2",
+                "Game Version: Version 1.2.0",
+                "Game Version: Version 1.2.1"
+            ],
+            "_aPreviewMedia": {
+                "_aImages": [
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sCaption": "Mod banner",
+                        "_sFile": "66579b89d7572.jpg",
+                        "_sFile220": "220-90_66579b89d7572.jpg",
+                        "_hFile220": 123,
+                        "_wFile220": 220,
+                        "_sFile530": "530-90_66579b89d7572.jpg",
+                        "_hFile530": 297,
+                        "_wFile530": 530,
+                        "_sFile100": "100-90_66579b89d7572.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sCaption": "Upgradeable Mystic Armor",
+                        "_sFile": "6648d1a05a150.jpg",
+                        "_sFile100": "100-90_6648d1a05a150.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sCaption": "Rupees drop from enemies",
+                        "_sFile": "6648d1a10d911.jpg",
+                        "_sFile100": "100-90_6648d1a10d911.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sCaption": "Awakened MS w\/ Ganon armor",
+                        "_sFile": "6648d1a3ee82c.jpg",
+                        "_sFile100": "100-90_6648d1a3ee82c.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    },
+                    {
+                        "_sType": "screenshot",
+                        "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                        "_sCaption": "Desperate Strength on Fierce Deity Sword",
+                        "_sFile": "66579a8a7b21e.jpg",
+                        "_sFile100": "100-90_66579a8a7b21e.jpg",
+                        "_hFile100": 56,
+                        "_wFile100": 100
+                    }
+                ]
+            },
+            "_aSubmitter": {
+                "_idRow": 3341406,
+                "_sName": "VyraNightingale",
+                "_bIsOnline": false,
+                "_bHasRipe": false,
+                "_sProfileUrl": "https:\/\/gamebanana.com\/members\/3341406",
+                "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/6649240621ebf.png"
+            },
+            "_aGame": {
+                "_idRow": 7617,
+                "_sName": "The Legend of Zelda: Tears of the Kingdom",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png"
+            },
+            "_aRootCategory": {
+                "_sName": "Gameplay",
+                "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+                "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png"
+            },
+            "_sVersion": "1.7",
+            "_tsDateUpdated": 1719502372,
+            "_bIsObsolete": false,
+            "_sInitialVisibility": "show",
+            "_bHasContentRatings": false,
+            "_nLikeCount": 37,
+            "_nPostCount": 20,
+            "_bWasFeatured": true,
+            "_nViewCount": 66584,
+            "_bIsOwnedByAccessor": false
+        }
+    ]
+}

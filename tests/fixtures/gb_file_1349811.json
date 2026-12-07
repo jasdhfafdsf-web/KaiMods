@@ -1,0 +1,30 @@
+{
+    "_idRow": 1349811,
+    "_sFile": "ultracam_261_beyond.zip",
+    "_nFilesize": 130298,
+    "_tsDateAdded": 1735223819,
+    "_nDownloadCount": 58744,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1349811",
+    "_sMd5Checksum": "1f660edd08fd3be3749c067a62e5f46b",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Version 2.6.1",
+    "_aArchiveFileTree": {
+        "UltraCam": {
+            "exefs": [
+                "main.npdm",
+                "subsdk3"
+            ],
+            "romfs": {
+                "UltraCam": [
+                    "maxlastbreath.ini"
+                ]
+            }
+        }
+    }
+}

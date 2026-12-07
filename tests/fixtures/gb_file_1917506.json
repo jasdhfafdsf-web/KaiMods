@@ -1,0 +1,20 @@
+{
+    "_idRow": 1917506,
+    "_sFile": "the_second_quest_110-121_fdf19.zip",
+    "_nFilesize": 58614436,
+    "_tsDateAdded": 1796335401,
+    "_nDownloadCount": 32,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1917506",
+    "_sMd5Checksum": "3d3eaafeeb8fff2bbc498647ae1d1419",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "[TKMM Only] TKCL for Game Versions 1.1.0-1.2.1 (Includes Mod Options)",
+    "_aArchiveFileTree": [
+        "The Second Quest 110-121.tkcl"
+    ]
+}

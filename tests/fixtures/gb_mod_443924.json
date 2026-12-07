@@ -1,0 +1,404 @@
+{
+    "_idRow": 443924,
+    "_nStatus": "0",
+    "_bIsPrivate": false,
+    "_bAccessorIsSubmitter": false,
+    "_bIsTrashed": false,
+    "_bIsWithheld": false,
+    "_sName": "Unbreakable Equipment",
+    "_sCommentsMode": "open",
+    "_tsDateModified": 1750603626,
+    "_tsDateAdded": 1684246488,
+    "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/443924",
+    "_aPreviewMedia": {
+        "_aImages": [
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sFile": "64638f4b47e5e.jpg",
+                "_sFile220": "220-90_64638f4b47e5e.jpg",
+                "_hFile220": 232,
+                "_wFile220": 220,
+                "_sFile530": "530-90_64638f4b47e5e.jpg",
+                "_hFile530": 558,
+                "_wFile530": 530,
+                "_sFile100": "100-90_64638f4b47e5e.jpg",
+                "_hFile100": 105,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sFile": "64638f4a939fa.jpg",
+                "_sFile100": "100-90_64638f4a939fa.jpg",
+                "_hFile100": 25,
+                "_wFile100": 100
+            }
+        ]
+    },
+    "_nUpdatesCount": 7,
+    "_bHasUpdates": true,
+    "_tsDateUpdated": 1750603214,
+    "_nAllTodosCount": 0,
+    "_bHasTodos": false,
+    "_nPostCount": 230,
+    "_aTags": [
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.0.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.1"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.2.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.2.1"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.4.1"
+        }
+    ],
+    "_bCreatedBySubmitter": true,
+    "_bIsPorted": false,
+    "_nThanksCount": 7,
+    "_sInitialVisibility": "show",
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/mods\/download\/443924",
+    "_nDownloadCount": 68635,
+    "_aFiles": [
+        {
+            "_idRow": 1463510,
+            "_sFile": "unbreakable_v100_c8a7c.7z",
+            "_nFilesize": 1350827,
+            "_tsDateAdded": 1750603584,
+            "_nDownloadCount": 2843,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463510",
+            "_sMd5Checksum": "2c3d4aa7c70b4c3c617dd636cc2807ef",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.0.0"
+        },
+        {
+            "_idRow": 1463512,
+            "_sFile": "unbreakable_v110_159a2.7z",
+            "_nFilesize": 1439429,
+            "_tsDateAdded": 1750603584,
+            "_nDownloadCount": 734,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463512",
+            "_sMd5Checksum": "a196160f7756da95db18ee19f09cf2a2",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.1.0"
+        },
+        {
+            "_idRow": 1463513,
+            "_sFile": "unbreakable_v111_00d8b.7z",
+            "_nFilesize": 1411770,
+            "_tsDateAdded": 1750603585,
+            "_nDownloadCount": 711,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463513",
+            "_sMd5Checksum": "50ed1cf466b3c432897a0a3147f19e51",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.1.1"
+        },
+        {
+            "_idRow": 1463511,
+            "_sFile": "unbreakable_v120_b3c94.7z",
+            "_nFilesize": 1411765,
+            "_tsDateAdded": 1750603585,
+            "_nDownloadCount": 969,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463511",
+            "_sMd5Checksum": "0c09769f68ba0307e796e34e0c40f033",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.2.0"
+        },
+        {
+            "_idRow": 1463508,
+            "_sFile": "unbreakable_v121_33b15.7z",
+            "_nFilesize": 1411739,
+            "_tsDateAdded": 1750603584,
+            "_nDownloadCount": 4585,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463508",
+            "_sMd5Checksum": "c9199b06c289ec6e24006243df111492",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.2.1"
+        },
+        {
+            "_idRow": 1463509,
+            "_sFile": "unbreakable_v141_ab914.7z",
+            "_nFilesize": 1411725,
+            "_tsDateAdded": 1750603584,
+            "_nDownloadCount": 6070,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463509",
+            "_sMd5Checksum": "3b4ce9fee6e7ed05ae108797e590cd69",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.4.1"
+        }
+    ],
+    "_nSubscriberCount": 142,
+    "_aContributingStudios": [],
+    "_sLicense": "<a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https:\/\/i.creativecommons.org\/l\/by-nc-nd\/4.0\/88x31.png\" \/><\/a><br \/>This work is licensed under a <a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\">Creative Commons Attribution-NonCommercial-NoDerivs 4.0 Unported License<\/a>.",
+    "_aLicenseChecklist": {
+        "yes": [
+            "Download and install this Mod"
+        ],
+        "ask": [
+            "Redistribute this Mod on other sites",
+            "Modify this Mod and distribute the modified Mod on GameBanana",
+            "Modify this Mod and distribute the modified Mod on another site",
+            "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+            "Use parts of this Mod in another Mod and distribute the Mod on another site",
+            "Use this Mod or components of this Mod in adult\/NSFW content"
+        ],
+        "no": [
+            "Use this Mod or components of this Mod commercially"
+        ]
+    },
+    "_sDescription": "Unlimited Cosmic Power!",
+    "_bGenerateTableOfContents": false,
+    "_sText": "All swords, shields, spears, long swords, and bows are unbreakable. (Customizable by removing files from archive. See below)\u00a0<br>Not dependent on Durability value. Affects all weapons that you get the files for, whether in inventory or freshly collected. Fusing an item to an unbreakable weapon doesn't affect the unbreakability. Everything you don't change with a weapon file works like normal.<br><br><del>Forgot to mod shield friction on my first run through the files, so now you have the option of making shields frictionless by using the other file and overwriting any from the main file that you want frictionless.<\/del> When I did the update, I got rid of the non-frictionless version. It was never really my intention to make it without frictionless, because that's how I prefer it.<del><br><\/del><br>Let me know if I missed anything. (If you ask nicely, I can also package a certain set of weapons together for you, like I did with the Master Sword and Hylian Shield)<br><br><span class=\"GreenColor\">Install Instructions:<\/span><br>Emulators: Right click TotK in the app and select the option to open the Mods folder\/directory and extract, from the zip, the folder that contains romfs (folder with the name of the mod) into the directory. Be wary about mods\/folders that contain the same files, as they will likely conflict.<br>Switch: Drop the romfs folder into your atmosphere\\contents\\0100F2C0115B6000 folder.<br><br><span class=\"GreenColor\">If you don't want EVERYTHING to be unbreakable, you can pick and choose.\u00a0<br>Click the link below.<\/span><br><a href=\"https:\/\/docs.google.com\/spreadsheets\/d\/e\/2PACX-1vSqlaIbD9EuHM_dz0m81AYSDldqBPXnGLqLXjnHPdfTdgdIlUC5Ost2CqWhJS6CaSLotLRD2xXHJp7y\/pubhtml\" target=\"_blank\">Equipment<\/a><br><br>Champion Equipment zip includes:\u00a0<span class=\"Spoiler\">Great Eagle Bow,\u00a0Boulder Breaker,\u00a0Daybreaker,\u00a0Lightscale Trident, and\u00a0Lightscale Trident.<\/span><br>Amiibo Equipment zip includes:\u00a0<span class=\"Spoiler\">Sea-Breeze Boomerang,\u00a0Sword of the Hero,\u00a0White Sword of the Sky,\u00a0Sea-Breeze Shield,\u00a0Fierce Deity Sword,\u00a0Dusk Claymore,\u00a0Biggoron's Sword, and\u00a0Dusk Bow.<\/span><br><br><span class=\"RedColor\">Method<\/span>: <span class=\"Spoiler\">In pack\\component\\lifeparam, insert: \"InitInvincibilityType: InvincibleNoDamageReaction, \" before LifeParameters<\/span><br>",
+    "_bIsObsolete": false,
+    "_nLikeCount": 133,
+    "_nViewCount": 218705,
+    "_sVersion": "1.4.1",
+    "_bAcceptsDonations": false,
+    "_bShowRipePromo": false,
+    "_aEmbeddables": {
+        "_sEmbeddableImageBaseUrl": "https:\/\/gamebanana.com\/mods\/embeddables\/443924",
+        "_aVariants": [
+            "small",
+            "small_square",
+            "medium",
+            "medium_square",
+            "medium_square_minimal",
+            "large",
+            "large_minimal",
+            "large_square",
+            "large_minimal_square",
+            "thumbnail"
+        ]
+    },
+    "_aSubmitter": {
+        "_idRow": 1637912,
+        "_sName": "HylianLZ",
+        "_sUserTitle": "The One True Hylian",
+        "_sHonoraryTitle": "",
+        "_tsJoinDate": 1520251130,
+        "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5cf07d0e6b27c.png",
+        "_sSigUrl": "",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1637912",
+        "_sPointsUrl": "https:\/\/gamebanana.com\/members\/logs\/pointslog\/1637912",
+        "_sMedalsUrl": "https:\/\/gamebanana.com\/members\/stats\/medals\/1637912",
+        "_bIsOnline": false,
+        "_sLocation": "<a href=\"https:\/\/gamebanana.com\">Home<\/a> > <a href=\"https:\/\/gamebanana.com\/games\/7617\"><img src=\"https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png\"\/><span>The Legend of Zelda: Tears of the Kingdom<\/span><\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/games\/7617\">Mods<\/a>",
+        "_sOnlineTitle": "",
+        "_sOfflineTitle": "",
+        "_nPoints": 14793,
+        "_nPointsRank": 2393,
+        "_aNormalMedals": [
+            [
+                "m_age_1.png",
+                "One month a member",
+                "normal",
+                204878
+            ],
+            [
+                "m_age_2.png",
+                "6 months a member",
+                "normal",
+                222240
+            ],
+            [
+                "returns_1.png",
+                "Returned 100 times",
+                "normal",
+                232922
+            ],
+            [
+                "m_cl_1.png",
+                "Unlocked Treehouse VIP clearance",
+                "normal",
+                239545
+            ],
+            [
+                "m_age_3.png",
+                "1 year a member",
+                "normal",
+                240414
+            ],
+            [
+                "subscribers_1.png",
+                "Reached 10 subscribers",
+                "normal",
+                297406
+            ],
+            [
+                "m_age_4.png",
+                "2 years a member",
+                "normal",
+                329968
+            ],
+            [
+                "m_age_5.png",
+                "4 years a member",
+                "normal",
+                1002375
+            ],
+            [
+                "m_pr_1.png",
+                "Reached 1,000 Points",
+                "normal",
+                1015375
+            ],
+            [
+                "features_1.png",
+                "Submission featured",
+                "normal",
+                1018069
+            ],
+            [
+                "thanks_recvd_1.png",
+                "Received thanks 5 times",
+                "normal",
+                1018880
+            ],
+            [
+                "m_pr_2.png",
+                "Reached 2,500 Points",
+                "normal",
+                1028461
+            ],
+            [
+                "m_pr_3.png",
+                "Reached 7,500 Points",
+                "normal",
+                3156832
+            ]
+        ],
+        "_aRareMedals": [
+            [
+                "m_age_6.png",
+                "6 years a member",
+                "rare",
+                1617924
+            ],
+            [
+                "subscribers_2.png",
+                "Reached 50 subscribers",
+                "rare",
+                2188630
+            ]
+        ],
+        "_aLegendaryMedals": [],
+        "_bHasRipe": false,
+        "_nBuddyCount": 0,
+        "_nSubscriberCount": 62,
+        "_aDonationMethods": [],
+        "_bAccessorIsBuddy": false,
+        "_bBuddyRequestExistsWithAccessor": false,
+        "_bAccessorIsSubscribed": false,
+        "_aDefaultLicenseChecklist": [
+            "yes",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "no",
+            "ask"
+        ],
+        "_sDefaultLicense": ""
+    },
+    "_bFollowLinks": true,
+    "_aGame": {
+        "_idRow": 7617,
+        "_sName": "The Legend of Zelda: Tears of the Kingdom",
+        "_sAbbreviation": "TOTK",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_nSubscriberCount": 10084,
+        "_bHasSubmissionQueue": false,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aCategory": {
+        "_idRow": 22669,
+        "_sName": "Weapons & Shields",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22669",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6467733742431.png",
+        "_bIsObsolete": false
+    },
+    "_aSuperCategory": {
+        "_idRow": 22560,
+        "_sName": "Effects",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22560",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6467714a12252.png"
+    },
+    "_aFeaturings": {
+        "yesterday": {
+            "_sFeatureGroup": "yesterday",
+            "_sTitle": "Best of Yesterday",
+            "_sIconClasses": "MiscIcon FeaturedYesterdayIcon",
+            "_tsDate": 1684418402
+        }
+    },
+    "_aCredits": [
+        {
+            "_sGroupName": "Original Authors",
+            "_aAuthors": [
+                {
+                    "_idRow": 1637912,
+                    "_sName": "HylianLZ",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1637912",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5cf07d0e6b27c.png",
+                    "_bIsOnline": false
+                }
+            ]
+        }
+    ]
+}

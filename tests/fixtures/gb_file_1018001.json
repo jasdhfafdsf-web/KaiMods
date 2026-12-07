@@ -1,0 +1,55 @@
+{
+    "_idRow": 1018001,
+    "_sFile": "yetanotherbettersagesmodv301.zip",
+    "_nFilesize": 6139775,
+    "_tsDateAdded": 1689199647,
+    "_nDownloadCount": 15572,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1018001",
+    "_sMd5Checksum": "1bb63acbceb148adc5e352811c54e0d8",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "v3.0.1",
+    "_aArchiveFileTree": {
+        "YetAnotherBetterSagesModv3.0.1": {
+            "romfs": {
+                "Model": [
+                    "Npc_Gerudo_Queen_Young.anim.bfres.zs",
+                    "Npc_Goron_HeroDescendants_Sage.anim.bfres.zs",
+                    "Npc_Rito_Moto_Young.Npc_Rito_Moto_Young_Reduction.bfres.mc",
+                    "Npc_Rito_Moto_Young.anim.bfres.zs",
+                    "Npc_Zora_Prince_Sage.anim.bfres.zs",
+                    "Weapon_Bow_028.anim.bfres.zs",
+                    "Weapon_Lsheath_054.anim.bfres.zs",
+                    "Weapon_Lsword_054.anim.bfres.zs",
+                    "Weapon_Sheath_152.anim.bfres.zs",
+                    "Weapon_Spear_150.anim.bfres.zs",
+                    "Weapon_Sword_052.anim.bfres.zs"
+                ],
+                "Pack": {
+                    "Actor": [
+                        "Dm_Sage_Soul_Gerudo.pack.zs",
+                        "Dm_Sage_Soul_Goron.pack.zs",
+                        "Dm_Sage_Soul_Rito.pack.zs",
+                        "Dm_Sage_Soul_Zora.pack.zs",
+                        "Sage_Soul_Gerudo.pack.zs",
+                        "Sage_Soul_Goron.pack.zs",
+                        "Sage_Soul_Rito.pack.zs",
+                        "Sage_Soul_Zora.pack.zs"
+                    ]
+                },
+                "System": {
+                    "Resource": [
+                        "ResourceSizeTable.Product.112.rsizetable.zs",
+                        "ResourceSizeTable.Product.120.rsizetable.zs",
+                        "YetAnotherBetterSages.rsizetable_patch.yaml"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,549 @@
+{
+    "_idRow": 443839,
+    "_nStatus": "0",
+    "_bIsPrivate": false,
+    "_bAccessorIsSubmitter": false,
+    "_bIsTrashed": false,
+    "_bIsWithheld": false,
+    "_sName": "Better Sages Mod (Now With Customization)",
+    "_sCommentsMode": "open",
+    "_tsDateModified": 1689104741,
+    "_tsDateAdded": 1684192481,
+    "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/443839",
+    "_aPreviewMedia": {
+        "_aImages": [
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Better Sages Mod",
+                "_sFile": "64692bba375bb.jpg",
+                "_sFile220": "220-90_64692bba375bb.jpg",
+                "_hFile220": 124,
+                "_wFile220": 220,
+                "_sFile530": "530-90_64692bba375bb.jpg",
+                "_hFile530": 298,
+                "_wFile530": 530,
+                "_sFile100": "100-90_64692bba375bb.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100,
+                "_sFile800": "800-90_64692bba375bb.jpg",
+                "_hFile800": 450,
+                "_wFile800": 800
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Better Sages Mod",
+                "_sFile": "6462bc2928a55.jpg",
+                "_sFile100": "100-90_6462bc2928a55.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Slightly More Damage",
+                "_sFile": "6462bc2929484.jpg",
+                "_sFile100": "100-90_6462bc2929484.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "No More Blue Color",
+                "_sFile": "6462bc291079f.jpg",
+                "_sFile100": "100-90_6462bc291079f.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "No Attack Delay",
+                "_sFile": "6462bc2923513.jpg",
+                "_sFile100": "100-90_6462bc2923513.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "No Ability Cooldown",
+                "_sFile": "6462bc290e2de.jpg",
+                "_sFile100": "100-90_6462bc290e2de.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "No More WeeWooooo",
+                "_sFile": "6462bc291b6c9.jpg",
+                "_sFile100": "100-90_6462bc291b6c9.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            }
+        ]
+    },
+    "_nUpdatesCount": 3,
+    "_bHasUpdates": true,
+    "_tsDateUpdated": 1686764755,
+    "_nAllTodosCount": 0,
+    "_bHasTodos": false,
+    "_nPostCount": 245,
+    "_aTags": [
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.0.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.1"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.2"
+        }
+    ],
+    "_bCreatedBySubmitter": true,
+    "_bIsPorted": false,
+    "_nThanksCount": 17,
+    "_sInitialVisibility": "show",
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/mods\/download\/443839",
+    "_nDownloadCount": 32598,
+    "_aFiles": [
+        {
+            "_idRow": 1001865,
+            "_sFile": "bettersagesmod_v112_rev2_d37aa.zip",
+            "_nFilesize": 11141933,
+            "_tsDateAdded": 1686809505,
+            "_nDownloadCount": 14603,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1001865",
+            "_sMd5Checksum": "82b062b0a6fbb423d78b04b4086894ba",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Same as below, but with the latest changes (see updates)"
+        },
+        {
+            "_idRow": 1000073,
+            "_sFile": "bettersagesmod_v112.zip",
+            "_nFilesize": 11356934,
+            "_tsDateAdded": 1686535941,
+            "_nDownloadCount": 3289,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1000073",
+            "_sMd5Checksum": "0f1a0b3a6fd319dc7d13e6ccf8029ce9",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Support for all versions 1.0.0 - v1.1.2"
+        },
+        {
+            "_idRow": 1002157,
+            "_sFile": "totkactorrepacker_v112_rev2_07aa9.zip",
+            "_nFilesize": 15571735,
+            "_tsDateAdded": 1686857026,
+            "_nDownloadCount": 1711,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1002157",
+            "_sMd5Checksum": "f5c982fe78ebb0133ce5744e421b37ab",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": " Mod customization tool",
+            "_aAnalysisWarnings": {
+                "contains_exe": [
+                    "Dependencies\/Compare_YABSMv3\/Sage_Soul_Gerudo_pack\/AI\/NpcGerudoSage.com",
+                    "Dependencies\/Compare_YABSMv3\/Sage_Soul_Rito_pack\/AI\/NpcSageTulin.action.Com",
+                    "Dependencies\/Compare_YABSMv3\/Sage_Soul_Rito_pack\/AI\/NpcSageTulin.interrupt.com",
+                    "TOTKActorRepacker.exe"
+                ]
+            }
+        }
+    ],
+    "_nSubscriberCount": 172,
+    "_aContributingStudios": [],
+    "_sLicense": "<a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https:\/\/i.creativecommons.org\/l\/by-nc-nd\/4.0\/88x31.png\" \/><\/a><br \/>This work is licensed under a <a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\">Creative Commons Attribution-NonCommercial-NoDerivs 4.0 Unported License<\/a>.",
+    "_aLicenseChecklist": {
+        "yes": [
+            "Download and install this Mod"
+        ],
+        "ask": [
+            "Redistribute this Mod on other sites",
+            "Modify this Mod and distribute the modified Mod on GameBanana",
+            "Modify this Mod and distribute the modified Mod on another site",
+            "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+            "Use parts of this Mod in another Mod and distribute the Mod on another site",
+            "Use this Mod or components of this Mod in adult\/NSFW content"
+        ],
+        "no": [
+            "Use this Mod or components of this Mod commercially"
+        ]
+    },
+    "_sDescription": "Enhance the Utility of your Sage Companions!",
+    "_bGenerateTableOfContents": false,
+    "_sText": "Explore Hyrule alongside your enhanced party members!<br><br>In Tears of the Kingdom, every dungeon you clear earns you the ability to summon the spirit of the corresponding Sage.<br>They help you fight, and you can use their special abilities. But here's a few ways this mod makes them even cooler:<br><ul><li>Summoned sages assume their regular appearance rather than using the blue \"spirit\" materials. <span class=\"RedColor\">(Requires Yet Another Better Sages Mod installed first)<\/span><\/li><li>Removes the cooldown from their abilities, so you can use them rapidly in succession.<\/li><li>Intervals for their combat patterns have been shortened, so they should engage in battle more frequently.<\/li><li>Range of abilities has been expanded, and they deal more damage in battle than before. They also time out less quickly.<\/li><li>Tulin's skill activation noise is silenced so it won't sound as repetitive to spam it. <br>(Delete the sound folder if you don't want this)<\/li><li><b><span class=\"GreenColor\">(NEW)<\/span><\/b> Tulin's skill now lasts longer and carries you farther without having to spam it. His wind is also slightly stronger.<\/li><li><span class=\"GreenColor\"><b>(NEW)<\/b><\/span> Yunobo's skill has a greater angle (bumped from 60 to 90 degrees) where you can be on an incline without it cancelling. This also applies to when the skill stops by hitting a wall, so it may rebound more.<\/li><li>These changes also apply to the regular Sages that fight alongside you in person throughout their area's dungeon.<\/li><\/ul>Altogether, these changes may make the game a little bit easier. It can be a little harder to differentiate the Sages from enemies when they're all fighting together at once without their usual blue materials.<br><br>When used together with the&nbsp;<a href=\"https:\/\/gamebanana.com\/mods\/445290\">Yet Another Better Sages Mod<\/a>, you can also...<br><ul><li>&nbsp;Have Sages with better materials (Tulin's head, the white parts of everyone's Secret Stone gear...)<\/li><li>Have Sages with voice clips and sound effects for running\/flying<\/li><\/ul>Just install that mod first and then overwrite with the files from this mod!<br><br>If you only want their updated appearance without any of these enhancements,<br>use the <a href=\"https:\/\/gamebanana.com\/mods\/445290\">Yet Another Better Sages Mod<\/a> by itself instead of this.<br><br>Also <a href=\"https:\/\/gamebanana.com\/mods\/449213\">check out this mod<\/a> to mostly remove the blue smoke effect from Sages!<br>And <a href=\"https:\/\/gamebanana.com\/mods\/447869\">this mod<\/a> to also add buffs to the 5th Sage!<br><br><b><u>INSTALLATION:<\/u><\/b><br>For&nbsp;<b>Switch<\/b>, make sure Atmosphere is updated to the latest version.<br>Copy the \"contents\" folder to your SD card's&nbsp;<code>atmosphere<\/code>&nbsp;folder and enjoy!<br><br>For<b>&nbsp;RyujiNX<\/b>, right click the game and place the&nbsp;<code>contents<\/code>&nbsp;folder in the game's&nbsp;<code>mods<\/code>&nbsp;folder.<br>For&nbsp;<b>Yuzu<\/b>, right click the game and place the&nbsp;<code>romfs<\/code>&nbsp;folder in the game's&nbsp;<code>load\\0100F2C0115B6000\\Better Sages\\<\/code>&nbsp;folder.<br><br><span class=\"RedColor\"><b><u>KNOWN ISSUES<\/u><\/b><\/span><ul><li>When activating Riju\u2019s skill, the yellow circle doesn't appear correctly due to the range being increased. Regardless, you can still fire a lightning bolt wherever your arrow lands as soon as the skill is activated. A small yellow circle might still appear under her if you wait long enough. I actually prefer it this way since it's less distracting, and you can still tell that the effect is active due to the lightning particles in the air.<br><br>You can actually fix this yourself by lowering the value to 999999 or lower, or if you want, toggle\/modify any other changed values in the mod by downloading my <a href=\"https:\/\/github.com\/ShrineFox\/TotKActorRepacker\/releases\" target=\"_blank\">TotKActorRepacker tool<\/a>!&nbsp;<\/li><li class=\"SelectedElement\">Even when disabling the footstep\/voice SFX, you can still hear their \"exhausted\" clips while running. The Tulin NPC also has a random, deep voice.<br><br>I'm not sure what causes this, but I think it has to do with changes from Yet Another Better Sages mod. In a future update I may silence those clips in the .bars file as a workaround.<\/li><li>For some reason, it breaks the sage's mask models when wearing their corresponding Divine Beast helm. Haven't figured out why yet since it doesn't happen with YABSM on its own and I tried not to change anything from that.<\/li><li>Tulin's wind power behaves strangely in low-gravity environments<\/li><\/ul><br><b><u><span class=\"GreenColor\">CUSTOMIZATION<\/span><\/u><\/b><br>A known bug with my tool is that you'll randomly get an error sometimes when building the mod. Just keep trying.&nbsp;<br><br>Also make sure you select your game version in the program's settings. You may need to provide your own ResourceTable file&nbsp;if the game has updated since the latest release of the mod. Just place it in the System\/Resource folder in the tool's \"OG\" folder.<br><br>If you're using other mods that require patching the ResourceTable, replace the ResourceTable file in the \"OG\" folder with the one you already have that's patched.<br>You may need to download and <a href=\"https:\/\/dotnet.microsoft.com\/en-us\/download\/dotnet\/thank-you\/runtime-desktop-7.0.5-windows-x64-installer\" target=\"_blank\">install the .NET 7 Desktop Runtime<\/a> first.<br><br><img src=\"https:\/\/i.imgur.com\/FRwtWrn.gif\"><br><br><b><u><span class=\"GreenColor\">UPDATING THE MOD MANUALLY<\/span><\/u><\/b><br>If future game updates cause incompatibility with this mod, dump the new RESTBL file from <code>System\/Resource<\/code> and place it in the<code> OG\/System\/Resource<\/code> folder next to the Actor Repacker exe. Then change the version number in the program's settings to the game's new version and rebuild the mod. You should end up with a working RESTBL file.",
+    "_bIsObsolete": false,
+    "_nLikeCount": 198,
+    "_nViewCount": 232290,
+    "_sVersion": "1.1.2.2",
+    "_bAcceptsDonations": true,
+    "_bShowRipePromo": true,
+    "_aEmbeddables": {
+        "_sEmbeddableImageBaseUrl": "https:\/\/gamebanana.com\/mods\/embeddables\/443839",
+        "_aVariants": [
+            "small",
+            "small_square",
+            "medium",
+            "medium_square",
+            "medium_square_minimal",
+            "large",
+            "large_minimal",
+            "large_square",
+            "large_minimal_square",
+            "thumbnail"
+        ]
+    },
+    "_aSubmitter": {
+        "_idRow": 1568750,
+        "_sName": "ShrineFox",
+        "_sUserTitle": "",
+        "_sHonoraryTitle": "",
+        "_tsJoinDate": 1494370908,
+        "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/60e19eebc9159.gif",
+        "_sSigUrl": "",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1568750",
+        "_sPointsUrl": "https:\/\/gamebanana.com\/members\/logs\/pointslog\/1568750",
+        "_sMedalsUrl": "https:\/\/gamebanana.com\/members\/stats\/medals\/1568750",
+        "_bIsOnline": false,
+        "_sLocation": "<a href=\"https:\/\/gamebanana.com\">Home<\/a> > <a href=\"https:\/\/gamebanana.com\/games\/16951\"><img src=\"https:\/\/images.gamebanana.com\/img\/ico\/games\/63a8d2a8d7a82.png\"\/><span>Persona 5 Royal (PC)<\/span><\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/games\/16951\">Mods<\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/cats\/20176\">Battles<\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/745735\">Skill Effect Override<\/a>",
+        "_sOnlineTitle": "",
+        "_sOfflineTitle": "",
+        "_nPoints": 5122,
+        "_nPointsRank": 9275,
+        "_aNormalMedals": [
+            [
+                "m_age_1.png",
+                "One month a member",
+                "normal",
+                137633
+            ],
+            [
+                "features_1.png",
+                "Submission featured",
+                "normal",
+                157440
+            ],
+            [
+                "m_age_2.png",
+                "6 months a member",
+                "normal",
+                160837
+            ],
+            [
+                "thanks_recvd_1.png",
+                "Received thanks 5 times",
+                "normal",
+                181290
+            ],
+            [
+                "m_age_3.png",
+                "1 year a member",
+                "normal",
+                207780
+            ],
+            [
+                "subscribers_1.png",
+                "Reached 10 subscribers",
+                "normal",
+                211610
+            ],
+            [
+                "returns_1.png",
+                "Returned 100 times",
+                "normal",
+                221573
+            ],
+            [
+                "m_age_4.png",
+                "2 years a member",
+                "normal",
+                256473
+            ],
+            [
+                "m_pr_1.png",
+                "Reached 1,000 Points",
+                "normal",
+                256476
+            ],
+            [
+                "thanks_sent_1.png",
+                "Thanked 5 submitters",
+                "normal",
+                267700
+            ],
+            [
+                "tools1.png",
+                "Submitted 1 Tool",
+                "normal",
+                309540
+            ],
+            [
+                "m_pr_2.png",
+                "Reached 2,500 Points",
+                "normal",
+                316720
+            ],
+            [
+                "m_pr_3.png",
+                "Reached 7,500 Points",
+                "normal",
+                331067
+            ],
+            [
+                "m_age_5.png",
+                "4 years a member",
+                "normal",
+                425328
+            ],
+            [
+                "mods1.png",
+                "Submitted 5 Mods",
+                "normal",
+                497964
+            ],
+            [
+                "mods2.png",
+                "Submitted 10 Mods",
+                "normal",
+                497965
+            ]
+        ],
+        "_aRareMedals": [
+            [
+                "features_2.png",
+                "10 submissions featured",
+                "rare",
+                322106
+            ],
+            [
+                "thanks_recvd_2.png",
+                "Received thanks 50 times",
+                "rare",
+                331068
+            ],
+            [
+                "subscribers_2.png",
+                "Reached 50 subscribers",
+                "rare",
+                336556
+            ],
+            [
+                "thanks_sent_2.png",
+                "Thanked 50 submitters",
+                "rare",
+                358615
+            ],
+            [
+                "mods3.png",
+                "Submitted 15 Mods",
+                "rare",
+                863266
+            ],
+            [
+                "m_age_6.png",
+                "6 years a member",
+                "rare",
+                1016065
+            ]
+        ],
+        "_aLegendaryMedals": [
+            [
+                "subscribers_3.png",
+                "Reached 100 subscribers",
+                "legendary",
+                1026691
+            ]
+        ],
+        "_bHasRipe": false,
+        "_nBuddyCount": 25,
+        "_nSubscriberCount": 162,
+        "_aDonationMethods": [
+            {
+                "_sTitle": "Paypal",
+                "_sValue": "https:\/\/paypal.me\/shrinefox",
+                "_sInputType": "text",
+                "_sInputPlaceholder": "Paypal Email...",
+                "_sIconClasses": "MiscIcon PaypalDonateIcon",
+                "_aValidator": {
+                    "_regexValidPattern": "@.*?\\.",
+                    "_sWarningMessage": "Email looks incorrect"
+                },
+                "_bIsUrl": true
+            },
+            {
+                "_sTitle": "Ko-fi Profile",
+                "_sValue": "https:\/\/ko-fi.com\/shrinefox",
+                "_sInputType": "text",
+                "_sInputPlaceholder": "Ko-fi Profile URL...",
+                "_sIconClasses": "MiscIcon KofiIcon",
+                "_aValidator": {
+                    "_regexValidPattern": "^https?\\:\\\/\\\/(www\\.)?ko\\-fi\\.com\\\/.+$",
+                    "_sWarningMessage": "URL looks incorrect - it should look like: https:\/\/ko-fi.com\/USERNAME"
+                },
+                "_sValueTemplate": "<a target=\"_blank\" href=\"%VALUE%\">Ko-fi Profile<\/a>",
+                "_bIsUrl": true,
+                "_sFormattedValue": "<a target=\"_blank\" href=\"https:\/\/ko-fi.com\/shrinefox\">Ko-fi Profile<\/a>"
+            }
+        ],
+        "_bAccessorIsBuddy": false,
+        "_bBuddyRequestExistsWithAccessor": false,
+        "_bAccessorIsSubscribed": false,
+        "_aCooltip": {
+            "_sBorderStyle": "none",
+            "_sFont": "Verdana",
+            "_sBoxBorderStyle": "solid",
+            "_sTextColor": "#ffffff",
+            "_sLinkColor": "#ff9500",
+            "_sLinkHoverColor": "#ffba24",
+            "_sBackgroundColor": "#002a57",
+            "_sBoxBorderSize": 5,
+            "_sBoxBorderColor": "#0055ff"
+        },
+        "_sCooltipCssCode": "font-family:Verdana;padding:5px;background-color:#002a57;",
+        "_aBio": [
+            {
+                "_sTitle": "Gender",
+                "_sValue": "Mod developer with a focus on custom content for Persona, ACNH, BotW\/TotK & EarthBound. Currently working on the P5R Vinesauce Mod."
+            },
+            {
+                "_sTitle": "First Language",
+                "_sValue": "C#"
+            }
+        ],
+        "_aDefaultLicenseChecklist": [
+            "yes",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "no",
+            "ask"
+        ],
+        "_sDefaultLicense": "",
+        "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/60e1a0e39c620.gif"
+    },
+    "_bFollowLinks": true,
+    "_aGame": {
+        "_idRow": 7617,
+        "_sName": "The Legend of Zelda: Tears of the Kingdom",
+        "_sAbbreviation": "TOTK",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_nSubscriberCount": 10084,
+        "_bHasSubmissionQueue": false,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aCategory": {
+        "_idRow": 22719,
+        "_sName": "Sages",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22719",
+        "_sIconUrl": "",
+        "_bIsObsolete": false
+    },
+    "_aSuperCategory": {
+        "_idRow": 22865,
+        "_sName": "Gameplay",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png"
+    },
+    "_aAlternateFileSources": [
+        {
+            "url": "https:\/\/github.com\/ShrineFox\/TOTKActorRepacker\/releases",
+            "description": "Customization tool source code + download"
+        }
+    ],
+    "_aFeaturings": {
+        "3day": {
+            "_sFeatureGroup": "3day",
+            "_sTitle": "Best of the Banana",
+            "_sIconClasses": "MiscIcon FeaturedBestOfTheBananaIcon",
+            "_tsDate": 1684440001
+        },
+        "yesterday": {
+            "_sFeatureGroup": "yesterday",
+            "_sTitle": "Best of Yesterday",
+            "_sIconClasses": "MiscIcon FeaturedYesterdayIcon",
+            "_tsDate": 1684364401
+        }
+    },
+    "_aCredits": [
+        {
+            "_sGroupName": "Authors",
+            "_aAuthors": [
+                {
+                    "_sRole": "BYML\/RSTB\/SFX Editing",
+                    "_idRow": 1568750,
+                    "_sName": "ShrineFox",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1568750",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/60e19eebc9159.gif",
+                    "_bIsOnline": false
+                },
+                {
+                    "_sRole": "Original BYML\/RSTB Files",
+                    "_sName": "Nintendo"
+                }
+            ]
+        },
+        {
+            "_sGroupName": "Tool Developers",
+            "_aAuthors": [
+                {
+                    "_sRole": "Creator of Yet Another Better Sages Mod",
+                    "_idRow": 1698465,
+                    "_sName": "Moonling",
+                    "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/5e5f6ca0e354f.png",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1698465",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5dcf22f0bbb6a.gif",
+                    "_bIsOnline": false
+                },
+                {
+                    "_sRole": "C# RESTBL & ZSTD Libraries",
+                    "_idRow": 1797815,
+                    "_sName": "Arch Leaders",
+                    "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/66a55d44ad934.png",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1797815",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/639a1d2b01a2f.png",
+                    "_bIsOnline": false
+                },
+                {
+                    "_sRole": "BARS Patcher",
+                    "_sName": "ic-scm"
+                }
+            ]
+        }
+    ],
+    "_aEmbeddedMedia": [
+        "https:\/\/www.youtube.com\/watch?v=w_oXrO2pAEE"
+    ]
+}

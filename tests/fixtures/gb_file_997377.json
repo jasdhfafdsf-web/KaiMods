@@ -1,0 +1,27 @@
+{
+    "_idRow": 997377,
+    "_sFile": "dark_title_screen_serfrosts_base_defogger_v2-4.zip",
+    "_nFilesize": 17299,
+    "_tsDateAdded": 1686167557,
+    "_nDownloadCount": 9419,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/997377",
+    "_sMd5Checksum": "d63b10b7d07fa5a5fab1c33330a684bf",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Dark Title Screen, Base Defogger, All Game Update Versions",
+    "_aArchiveFileTree": {
+        "Serfrosts Defogger": {
+            "romfs": {
+                "Pack": [
+                    "CavePalette.pack.zs",
+                    "EnvPalette.pack.zs"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,705 @@
+{
+    "_idRow": 446995,
+    "_nStatus": "0",
+    "_bIsPrivate": false,
+    "_bAccessorIsSubmitter": false,
+    "_bIsTrashed": false,
+    "_bIsWithheld": false,
+    "_sName": "Serfrost's Defogger (Native)",
+    "_sCommentsMode": "open",
+    "_tsDateModified": 1750791322,
+    "_tsDateAdded": 1685501488,
+    "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/446995",
+    "_aPreviewMedia": {
+        "_aImages": [
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Bonus Dark Title Screen variant.",
+                "_sFile": "6480e18e1737c.jpg",
+                "_sFile220": "220-90_6480e18e1737c.jpg",
+                "_hFile220": 124,
+                "_wFile220": 220,
+                "_sFile530": "530-90_6480e18e1737c.jpg",
+                "_hFile530": 298,
+                "_wFile530": 530,
+                "_sFile100": "100-90_6480e18e1737c.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Sunny, Vanilla",
+                "_sFile": "64793454e4f10.jpg",
+                "_sFile100": "100-90_64793454e4f10.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Sunny, Defogger",
+                "_sFile": "6479345b60e17.jpg",
+                "_sFile100": "100-90_6479345b60e17.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Cloudy, Vanilla",
+                "_sFile": "64793460f1bfe.jpg",
+                "_sFile100": "100-90_64793460f1bfe.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Cloudy, Defogger",
+                "_sFile": "6479346665165.jpg",
+                "_sFile100": "100-90_6479346665165.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Storming, Vanilla",
+                "_sFile": "6479347c8c5bf.jpg",
+                "_sFile100": "100-90_6479347c8c5bf.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Storming, Defogger",
+                "_sFile": "647934811c94d.jpg",
+                "_sFile100": "100-90_647934811c94d.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Sky Island, Vanilla",
+                "_sFile": "647934bd1802f.jpg",
+                "_sFile100": "100-90_647934bd1802f.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Sky Island, Defogger",
+                "_sFile": "647934c176991.jpg",
+                "_sFile100": "100-90_647934c176991.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Cave, Vanilla",
+                "_sFile": "647934d1e3899.jpg",
+                "_sFile100": "100-90_647934d1e3899.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Cave, Defogger",
+                "_sFile": "6479aed57b7d9.jpg",
+                "_sFile100": "100-90_6479aed57b7d9.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Shrine, Vanilla",
+                "_sFile": "647934e5b43db.jpg",
+                "_sFile100": "100-90_647934e5b43db.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Shrine, Defogger",
+                "_sFile": "6479aebda1601.jpg",
+                "_sFile100": "100-90_6479aebda1601.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Depths, Defogger",
+                "_sFile": "647934f27b624.jpg",
+                "_sFile100": "100-90_647934f27b624.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Faron Jungle, Vanilla",
+                "_sFile": "647934f6951a6.jpg",
+                "_sFile100": "100-90_647934f6951a6.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Faron Jungle, Defogger",
+                "_sFile": "647934fa8e070.jpg",
+                "_sFile100": "100-90_647934fa8e070.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Hebra, Vanilla",
+                "_sFile": "647934fe602b3.jpg",
+                "_sFile100": "100-90_647934fe602b3.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Hebra, Defogger",
+                "_sFile": "64793501c58e2.jpg",
+                "_sFile100": "100-90_64793501c58e2.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Desert Day, Vanilla",
+                "_sFile": "647935060b694.jpg",
+                "_sFile100": "100-90_647935060b694.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Desert Day, Defogger",
+                "_sFile": "6479350a2aa61.jpg",
+                "_sFile100": "100-90_6479350a2aa61.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Desert Night, Vanilla",
+                "_sFile": "6479350dd25d4.jpg",
+                "_sFile100": "100-90_6479350dd25d4.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Desert Night, Defogger",
+                "_sFile": "647935111a949.jpg",
+                "_sFile100": "100-90_647935111a949.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Domain, Vanilla",
+                "_sFile": "64793514a72f1.jpg",
+                "_sFile100": "100-90_64793514a72f1.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Domain, Defogger",
+                "_sFile": "647935182c9f5.jpg",
+                "_sFile100": "100-90_647935182c9f5.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Goron, Vanilla",
+                "_sFile": "6479351b5d409.jpg",
+                "_sFile100": "100-90_6479351b5d409.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Goron, Defogger",
+                "_sFile": "6479351ef3345.jpg",
+                "_sFile100": "100-90_6479351ef3345.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Forest, Vanilla",
+                "_sFile": "64793522673f8.jpg",
+                "_sFile100": "100-90_64793522673f8.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Forest, Defogger",
+                "_sFile": "64793525e16fc.jpg",
+                "_sFile100": "100-90_64793525e16fc.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Gerudo Story Area, Vanilla",
+                "_sFile": "647bd790ab82b.jpg",
+                "_sFile100": "100-90_647bd790ab82b.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Gerudo Story Area, Defogger",
+                "_sFile": "647bd796715be.jpg",
+                "_sFile100": "100-90_647bd796715be.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Castle Pit, Vanilla",
+                "_sFile": "6480dcc298d29.jpg",
+                "_sFile100": "100-90_6480dcc298d29.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Castle Pit, Defogger",
+                "_sFile": "6480dcc7359b6.jpg",
+                "_sFile100": "100-90_6480dcc7359b6.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Post-Intro Area, Vanilla",
+                "_sFile": "6480dccd2d688.jpg",
+                "_sFile100": "100-90_6480dccd2d688.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Restored Post-Intro Area, Defogger",
+                "_sFile": "6480dcd086a7e.jpg",
+                "_sFile100": "100-90_6480dcd086a7e.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Indoor Fog, Vanilla",
+                "_sFile": "6480dcd5bfa5d.jpg",
+                "_sFile100": "100-90_6480dcd5bfa5d.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Indoor Fog, Interior Add-on",
+                "_sFile": "6480dcd96140f.jpg",
+                "_sFile100": "100-90_6480dcd96140f.jpg",
+                "_hFile100": 56,
+                "_wFile100": 100
+            }
+        ]
+    },
+    "_nUpdatesCount": 2,
+    "_bHasUpdates": true,
+    "_tsDateUpdated": 1750707960,
+    "_nAllTodosCount": 0,
+    "_bHasTodos": false,
+    "_nPostCount": 164,
+    "_aTags": [
+        {
+            "_sValue": "\u2e24 Console and Emulators \u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.0.0 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.1.0 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.1.1 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.1.2 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.2.0 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.2.1 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.4.0 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u3000\u3000\u30001.4.1 [ \u2714 ]\u3000\u3000\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u30001.4.0 Add-on [ \ufffd ]\u3000\u2e23"
+        },
+        {
+            "_sValue": "\u2e24\u30001.4.1 Add-on [ \ufffd ]\u3000\u2e23"
+        }
+    ],
+    "_bCreatedBySubmitter": true,
+    "_bIsPorted": false,
+    "_nThanksCount": 29,
+    "_sInitialVisibility": "show",
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/mods\/download\/446995",
+    "_nDownloadCount": 84424,
+    "_aFiles": [
+        {
+            "_idRow": 997373,
+            "_sFile": "serfrosts_base_defogger_v2-4.zip",
+            "_nFilesize": 17303,
+            "_tsDateAdded": 1686166865,
+            "_nDownloadCount": 41263,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/997373",
+            "_sMd5Checksum": "da6587991253155fb3bf18f48a718c2b",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Base Defogger, All Game Update Versions"
+        },
+        {
+            "_idRow": 997377,
+            "_sFile": "dark_title_screen_serfrosts_base_defogger_v2-4.zip",
+            "_nFilesize": 17299,
+            "_tsDateAdded": 1686167557,
+            "_nDownloadCount": 9387,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/997377",
+            "_sMd5Checksum": "d63b10b7d07fa5a5fab1c33330a684bf",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Dark Title Screen, Base Defogger, All Game Update Versions"
+        },
+        {
+            "_idRow": 1464495,
+            "_sFile": "interior_addon.zip",
+            "_nFilesize": 1841893,
+            "_tsDateAdded": 1750713585,
+            "_nDownloadCount": 4275,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1464495",
+            "_sMd5Checksum": "99cd4ecc0b0f0442a2ef6bf49c9dbd61",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Only affects Interiors (Houses, Stables, etc.)"
+        }
+    ],
+    "_nSubscriberCount": 235,
+    "_aContributingStudios": [],
+    "_sLicense": "<a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https:\/\/i.creativecommons.org\/l\/by-nc-nd\/4.0\/88x31.png\" \/><\/a><br \/>This work is licensed under a <a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\">Creative Commons Attribution-NonCommercial-NoDerivs 4.0 Unported License<\/a>.",
+    "_aLicenseChecklist": {
+        "yes": [
+            "Download and install this Mod"
+        ],
+        "ask": [
+            "Redistribute this Mod on other sites",
+            "Modify this Mod and distribute the modified Mod on GameBanana",
+            "Modify this Mod and distribute the modified Mod on another site",
+            "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+            "Use parts of this Mod in another Mod and distribute the Mod on another site",
+            "Use this Mod or components of this Mod in adult\/NSFW content"
+        ],
+        "no": [
+            "Use this Mod or components of this Mod commercially"
+        ]
+    },
+    "_sDescription": "This edits the game\u2019s files directly to remove its persistent haze \u2014 no Reshade or third\u2011party tools. It works on Nintendo Switch too, providing Hyrule with clearer, more vibrant scenery.",
+    "_bGenerateTableOfContents": false,
+    "_sText": "<hr><br>Not a ReShade nor is it related to ReShade.<br><br>A native attempt at reducing the game's oppressive fog to aid with visibility and color.<br><br><span class=\"GreenColor\"><b>Does not require an RSTB Edit.<\/b><\/span><br><br><span class=\"RedColor\"><b>Not compatible with any mods that alter:<\/b><\/span><br><ul><li><span class=\"RedColor\">EnvPalette.pack.zs<\/span><\/li><li><span class=\"RedColor\">CavePalette.pack.zs<\/span> (removable if you want vanilla cave fog.)<br><\/li><li><span class=\"RedColor\">Bootup.Nin_NX_NVN.pack.zs<\/span> (if you're using the Interior Add-on.)<\/li><\/ul><br><i>I will not make custom version of this mod or troubleshoot issues you have with mods that conflict with the above files.<\/i><br><br><hr><br><h1><b><u>Image Slider Comparisons<\/u><\/b><\/h1><u><\/u><span class=\"GreenColor\">Comparisons of Vanilla against the Defogger<\/span><u><span class=\"RedColor\"><\/span><\/u><h3><b><u><span class=\"RedColor\"><\/span><\/u><\/b><\/h3><ul><li><a href=\"https:\/\/imgsli.com\/MTgzMzgx\" target=\"_blank\">Lookout Landing with various Weather<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzk1\" target=\"_blank\">Sky Islands<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzNDY2\" target=\"_blank\">Cave Example<\/a><br><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzNDY3\" target=\"_blank\">Shrines<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzky\" target=\"_blank\">Depths<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzkw\" target=\"_blank\">Faron Jungle<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzg2\" target=\"_blank\">Hebra Peaks<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzg0\" target=\"_blank\">Gerudo Desert, Day<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzg1\" target=\"_blank\">Gerudo Desert, Night<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzgz\" target=\"_blank\">Zora's Domain<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzg3\" target=\"_blank\">Goron City<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzMzg5\" target=\"_blank\">Forest<br><\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTgzODA1\" target=\"_blank\">Gerudo Story Area<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTg0NjA1\" target=\"_blank\">Castle Pit<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTg0NjA2\" target=\"_blank\">Restored Post-Intro Area<\/a><\/li><li><a href=\"https:\/\/imgsli.com\/MTg0NjA3\" target=\"_blank\">Optional Interior Add-on<\/a><\/li><\/ul><br><hr><br><h1><u>Overview:<\/u><\/h1><ul><li>Not removing all fog is intentional.<\/li><li>Increases visibility during all weather patterns.<br><\/li><li>Increases visibility in Shrines and Caves.<\/li><li>Restores the Post-Intro version of \"Beneath the Castle\"<\/li><li>Does not affect the Depths.<br><\/li><li>Does not affect Thunderhead Isles (game design reasons).<\/li><li>Does not affect distant mountain ranges, steep cliffs, etc.<\/li><li>Does not affect bloom, dust, clouds, or other particle effects.<\/li><li>Does not affect any Interiors unless you use the Interior Add-on.<br><\/li><li><span class=\"GreenColor\">Bonus: The Dark Title Screen variant hides the mural background.<\/span><br><\/li><\/ul><br><hr><br><h1><u>General:<\/u><\/h1>You need both the Base Defogger and the Interior Add-on <i><u>if you want the effect of both<\/u><\/i>. They are packaged separately because the Interior Add-on must be updated to work with game updates. <span class=\"GreenColor\">The Base Defogger works on all updates. <\/span><br><br>For the Interior Add-on <span class=\"RedColor\">you must<\/span> use the version that is meant for the Game Update you're currently playing on. Using the wrong version of the Interior Add-on will lead to complications. <span class=\"GreenColor\">Game Update 1.2.1, 1.4.0 (and newer) might still work with the 1.2.0 Interior Add-on. Give it a try.<\/span> <br><br><span class=\"RedColor\"><i>Please make sure no other mods alter <u>Bootup.Nin_NX_NVN.pack.zs<\/u> or the Interior Add-on will no longer work correctly or it may break your other mod that includes it.<\/i><\/span><br><br><hr><br><h1><u>Troubleshooting Issues:<\/u><\/h1><span class=\"RedColor\">Please disable all mods and ReShade if in use.<\/span> If there is a conflict with a mod or the coloration is off because of ReShade, or if there is a bug with the emulator you're using, these are things that I cannot fix for you.<br><br><span class=\"RedColor\">Users have been using this on their Switch successfully, if you get a fatal Atmosphere error, this isn't something I can diagnose or fix. You will need to try on your own.<\/span><br><br><hr><br><h1><u>Installation Steps for Base Defogger<\/u><\/h1><h3><span class=\"GreenColor\">Switch 1<\/span><\/h3><ol><li>You must be on Atmosphere 1.5.4 or newer.<\/li><li>Extract the <span class=\"GreenColor\">romfs<\/span> folder into ...<br><span class=\"GreenColor\">sd:\/\/atmosphere\/contents\/0100F2C0115B6000<\/span><br><br><span class=\"RedColor\">Create the 0100F2C0115B6000 folder if it doesn't exist.<\/span><br><\/li><\/ol><br><h3><span class=\"GreenColor\"><del><span class=\"RedColor\"><span class=\"GreenColor\">Switch 2<\/span><\/span><\/del><\/span><\/h3><ul><li><del><span class=\"RedColor\">TBD<\/span><\/del><\/li><\/ul><br><h3><span class=\"GreenColor\"><b>Ry*jinx \/ Ry*bing \/ Kenji-NX<\/b><\/span><\/h3><ol><li>Right-click the game in your game list and select ...<br>\u3000\u25cb\u00a0<span class=\"GreenColor SelectedElement\">Open Mods Directory<\/span><\/li><li>Unzip and then place the <span class=\"GreenColor\"><span class=\"GreenColor\">entire included<\/span><span class=\"GreenColor\"> folder<\/span><\/span> into this directory.<\/li><li>Mods located here are found and loaded automatically.<br><br>If\r\n you encounter any issues, try using 7zip to extract the \r\nmod. Otherwise, reconsider your \r\nemulator setup. Try disabling all other mods and check what's happening. Check for conflicts.<br><br>For <span class=\"GreenColor\">Ry*bing \/ Kenji-NX<\/span>, they might include a mod management section.<br>You will need to make sure the mod is enabled if so.<\/li><\/ol><br><h3><span class=\"GreenColor\">Y*zu \/ Eden<\/span><\/h3><ol><li>Right-click the game in your game list and select ...<br>\u3000\u25cb\u00a0<span class=\"GreenColor\">Mod Data Location<\/span><\/li><li>Unzip and then place the <span class=\"GreenColor\">entire included<\/span><span class=\"GreenColor\"> folder<\/span> into this directory.<\/li><li>Right-click the game \u25ba Properties menu, ensure the mod is enabled.<br><br>If\r\n you encounter any issues, try using 7zip to extract the \r\nmod. Otherwise, reconsider your \r\nemulator setup. Try disabling all other mods and check what's happening. Check for conflicts.<br><br>For <span class=\"GreenColor\">Eden<\/span>, they might change in the UI where mods are managed.<\/li><\/ol><br><b><span class=\"RedColor\">Interior Add-on Installation<\/span><\/b><br><ul><li>Same steps as the Base Defogger.<\/li><\/ul><br><hr><br>",
+    "_bIsObsolete": false,
+    "_nLikeCount": 224,
+    "_nViewCount": 244772,
+    "_sVersion": "\u221e",
+    "_bAcceptsDonations": true,
+    "_bShowRipePromo": false,
+    "_aEmbeddables": {
+        "_sEmbeddableImageBaseUrl": "https:\/\/gamebanana.com\/mods\/embeddables\/446995",
+        "_aVariants": [
+            "small",
+            "small_square",
+            "medium",
+            "medium_square",
+            "medium_square_minimal",
+            "large",
+            "large_minimal",
+            "large_square",
+            "large_minimal_square",
+            "thumbnail"
+        ]
+    },
+    "_aSubmitter": {
+        "_idRow": 1779527,
+        "_sName": "Serfrost",
+        "_sUserTitle": "",
+        "_sHonoraryTitle": "",
+        "_tsJoinDate": 1612273627,
+        "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/6019583df31e8.png",
+        "_sSigUrl": "",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1779527",
+        "_sPointsUrl": "https:\/\/gamebanana.com\/members\/logs\/pointslog\/1779527",
+        "_sMedalsUrl": "https:\/\/gamebanana.com\/members\/stats\/medals\/1779527",
+        "_bIsOnline": false,
+        "_sLocation": "<a href=\"https:\/\/gamebanana.com\">Home<\/a> > <a href=\"https:\/\/gamebanana.com\/games\/26242\"><img src=\"https:\/\/images.gamebanana.com\/img\/ico\/games\/6ae7c7a216ff1.png\"\/><span>The Legend of Zelda: Ocarina of Time (Switch 2)<\/span><\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/games\/26242\">Mods<\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/cats\/51331\">Gameplay<\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/740650\">Ragdoll Button<\/a>",
+        "_sOnlineTitle": "",
+        "_sOfflineTitle": "",
+        "_nPoints": 976,
+        "_nPointsRank": 109779,
+        "_aNormalMedals": [
+            [
+                "m_age_1.png",
+                "One month a member",
+                "normal",
+                560699
+            ],
+            [
+                "m_age_2.png",
+                "6 months a member",
+                "normal",
+                560700
+            ],
+            [
+                "returns_1.png",
+                "Returned 100 times",
+                "normal",
+                565026
+            ],
+            [
+                "m_age_3.png",
+                "1 year a member",
+                "normal",
+                565027
+            ],
+            [
+                "m_age_4.png",
+                "2 years a member",
+                "normal",
+                1017535
+            ],
+            [
+                "thanks_recvd_1.png",
+                "Received thanks 5 times",
+                "normal",
+                1044045
+            ],
+            [
+                "m_pr_1.png",
+                "Reached 1,000 Points",
+                "normal",
+                1045784
+            ],
+            [
+                "features_1.png",
+                "Submission featured",
+                "normal",
+                1045811
+            ],
+            [
+                "subscribers_1.png",
+                "Reached 10 subscribers",
+                "normal",
+                1050673
+            ],
+            [
+                "m_age_5.png",
+                "4 years a member",
+                "normal",
+                3173263
+            ],
+            [
+                "thanks_sent_1.png",
+                "Thanked 5 submitters",
+                "normal",
+                3555083
+            ],
+            [
+                "mods1.png",
+                "Submitted 5 Mods",
+                "normal",
+                5799265
+            ]
+        ],
+        "_aRareMedals": [
+            [
+                "game_moderator.png",
+                "Achieved Game Manager clearance",
+                "rare",
+                348337
+            ]
+        ],
+        "_aLegendaryMedals": [],
+        "_bHasRipe": false,
+        "_nBuddyCount": 0,
+        "_nSubscriberCount": 41,
+        "_aDonationMethods": [
+            {
+                "_sTitle": "Paypal",
+                "_sValue": "serfrost@outlook.com",
+                "_sInputType": "text",
+                "_sInputPlaceholder": "Paypal Email...",
+                "_sIconClasses": "MiscIcon PaypalDonateIcon",
+                "_aValidator": {
+                    "_regexValidPattern": "@.*?\\.",
+                    "_sWarningMessage": "Email looks incorrect"
+                },
+                "_bIsUrl": false
+            }
+        ],
+        "_bAccessorIsBuddy": false,
+        "_bBuddyRequestExistsWithAccessor": false,
+        "_bAccessorIsSubscribed": false,
+        "_aSubjectShaper": {
+            "_sBorderStyle": "Stroke",
+            "_sFont": "Arial Black",
+            "_sTextColor": "#40B886",
+            "_sTextHoverColor": "#267355",
+            "_sBorderColor": "#21727F",
+            "_sBorderHoverColor": "#37B0C2"
+        },
+        "_sSubjectShaperCssCode": "font-family:'Arial Black';color:#40B886;",
+        "_aCooltip": {
+            "_sBorderStyle": "Drop Shadow",
+            "_sFont": "Lucida Console Unicode",
+            "_sBoxBorderStyle": "double",
+            "_sTextColor": "#91d9f0",
+            "_sBoxBorderSize": 10,
+            "_sLinkColor": "#238df8",
+            "_sBorderColor": "#282828",
+            "_sBackgroundColor": "#233141",
+            "_sBoxBorderColor": "#151D23",
+            "_sLinkHoverColor": "#c3c3c3"
+        },
+        "_sCooltipCssCode": "font-family:Lucida Console Unicode;padding:5px;background-color:#233141;",
+        "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/64868c807b0af.png",
+        "_aDefaultLicenseChecklist": [
+            "yes",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "no",
+            "ask"
+        ],
+        "_sDefaultLicense": "",
+        "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/6859d312a2fa0.png"
+    },
+    "_bFollowLinks": true,
+    "_aGame": {
+        "_idRow": 7617,
+        "_sName": "The Legend of Zelda: Tears of the Kingdom",
+        "_sAbbreviation": "TOTK",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_nSubscriberCount": 10084,
+        "_bHasSubmissionQueue": false,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aCategory": {
+        "_idRow": 22760,
+        "_sName": "Visual Overhaul",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22760",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/646d39a892697.png",
+        "_bIsObsolete": false
+    },
+    "_aFeaturings": {
+        "3day": {
+            "_sFeatureGroup": "3day",
+            "_sTitle": "Best of the Banana",
+            "_sIconClasses": "MiscIcon FeaturedBestOfTheBananaIcon",
+            "_tsDate": 1685757601
+        },
+        "yesterday": {
+            "_sFeatureGroup": "yesterday",
+            "_sTitle": "Best of Yesterday",
+            "_sIconClasses": "MiscIcon FeaturedYesterdayIcon",
+            "_tsDate": 1685671201
+        }
+    },
+    "_aCredits": [
+        {
+            "_sGroupName": "Mod Author",
+            "_aAuthors": [
+                {
+                    "_idRow": 1779527,
+                    "_sName": "Serfrost",
+                    "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/64868c807b0af.png",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1779527",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/6019583df31e8.png",
+                    "_bIsOnline": false,
+                    "_sUrl": "https:\/\/www.paypal.com\/donate\/?hosted_button_id=H54CLQE5HRQ76"
+                }
+            ]
+        },
+        {
+            "_sGroupName": "File Ownership",
+            "_aAuthors": [
+                {
+                    "_sName": "Nintendo",
+                    "_sUrl": "https:\/\/www.nintendo.com\/"
+                }
+            ]
+        }
+    ]
+}

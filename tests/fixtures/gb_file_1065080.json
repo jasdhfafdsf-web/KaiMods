@@ -1,0 +1,23 @@
+{
+    "_idRow": 1065080,
+    "_sFile": "legendary_weapons_merging_txt_files_v3151.zip",
+    "_nFilesize": 10400,
+    "_tsDateAdded": 1696205385,
+    "_nDownloadCount": 2266,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1065080",
+    "_sMd5Checksum": "db33b73426478469abb22ce2210141e1",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Merging Txt Files",
+    "_aArchiveFileTree": {
+        "Legendary Weapons Merging Txt Files": [
+            "Mals.txt",
+            "RSDB Files.txt"
+        ]
+    }
+}

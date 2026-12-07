@@ -1,0 +1,16 @@
+{"folder": "0100f2c0115b6000", "version": "1.0.0", "checked": "2026-12-01", "note": "",
+ "mods": [
+  {"id": 443760, "name": "Zonai Devices Last Longer", "author": "HylianLZ", "summary": "Zonai devices last a ridiculously long time.",
+   "thumb": "https://images.gamebanana.com/img/ss/mods/220-90_6464b80185057.jpg", "image": "", "likes": 147, "downloads": 42709,
+   "updated": 1750604057, "pick": true,
+   "files": [{"id": 1463517, "name": "zonai_devices_v100.7z", "label": "v1.0.0", "size": 371780,
+              "parts": "Zonai Devices Last Longer;Ridiculous Rocket", "skip": "", "why": ""}]},
+  {"id": 446995, "name": "Serfrost's Defogger", "author": "Serfrost", "summary": "Removes the haze.", "thumb": "", "image": "",
+   "likes": 224, "downloads": 90000, "updated": 1700000000, "pick": false,
+   "files": [{"id": 997373, "name": "serfrosts_base_defogger_v2-4.zip", "label": "Base Defogger, All Game Update Versions", "size": 17303}]},
+  {"id": 999999, "name": "No files", "author": "x", "summary": "", "files": []},
+  {"id": 557157, "name": "Infinite Rocket Shield", "author": "dt12345", "summary": "Rocket shields never run out.", "likes": 31,
+   "downloads": 500, "updated": 1765825170, "pick": true,
+   "files": [{"id": 1581292, "name": "infinite_rocket_shield_efe82.7z", "label": "Infinite rocket all the time", "size": 11715709,
+              "skip": "romfs/", "why": "its rocket data is for 1.1.0 and newer."}]}
+ ]}

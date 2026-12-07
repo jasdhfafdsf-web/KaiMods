@@ -1,0 +1,413 @@
+{
+    "_idRow": 443760,
+    "_nStatus": "0",
+    "_bIsPrivate": false,
+    "_bAccessorIsSubmitter": false,
+    "_bIsTrashed": false,
+    "_bIsWithheld": false,
+    "_sName": "Zonai Devices Last Longer",
+    "_sCommentsMode": "open",
+    "_tsDateModified": 1750604821,
+    "_tsDateAdded": 1684160153,
+    "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/443760",
+    "_aPreviewMedia": {
+        "_aImages": [
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sFile": "6464b80185057.jpg",
+                "_sFile220": "220-90_6464b80185057.jpg",
+                "_hFile220": 111,
+                "_wFile220": 220,
+                "_sFile530": "530-90_6464b80185057.jpg",
+                "_hFile530": 268,
+                "_wFile530": 530,
+                "_sFile100": "100-90_6464b80185057.jpg",
+                "_hFile100": 51,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "Started under great plateau",
+                "_sFile": "64623e203380d.jpg",
+                "_sFile100": "100-90_64623e203380d.jpg",
+                "_hFile100": 62,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sCaption": "All the way to the desert",
+                "_sFile": "64623e2029865.jpg",
+                "_sFile100": "100-90_64623e2029865.jpg",
+                "_hFile100": 65,
+                "_wFile100": 100
+            }
+        ]
+    },
+    "_nUpdatesCount": 5,
+    "_bHasUpdates": true,
+    "_tsDateUpdated": 1750604057,
+    "_nAllTodosCount": 0,
+    "_bHasTodos": false,
+    "_nPostCount": 159,
+    "_aTags": [
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.0.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.1.1"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.2.0"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.2.1"
+        },
+        {
+            "_sTitle": "Game Version",
+            "_sValue": "Version 1.4.1"
+        }
+    ],
+    "_bCreatedBySubmitter": true,
+    "_bIsPorted": false,
+    "_nThanksCount": 8,
+    "_sInitialVisibility": "show",
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/mods\/download\/443760",
+    "_nDownloadCount": 42709,
+    "_aFiles": [
+        {
+            "_idRow": 1463517,
+            "_sFile": "zonai_devices_v100.7z",
+            "_nFilesize": 371780,
+            "_tsDateAdded": 1750603830,
+            "_nDownloadCount": 1185,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463517",
+            "_sMd5Checksum": "2f1d6d7102ddea4fd13f4854b46a5e6b",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.0.0 (Finally, right?)"
+        },
+        {
+            "_idRow": 1463519,
+            "_sFile": "zonai_devices_v110.7z",
+            "_nFilesize": 344538,
+            "_tsDateAdded": 1750603830,
+            "_nDownloadCount": 340,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463519",
+            "_sMd5Checksum": "0a43fff3979bf40bf8fc951ed9394944",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.1.0"
+        },
+        {
+            "_idRow": 1463518,
+            "_sFile": "zonai_devices_v111.7z",
+            "_nFilesize": 344572,
+            "_tsDateAdded": 1750603830,
+            "_nDownloadCount": 557,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463518",
+            "_sMd5Checksum": "6e2b8bcc2d5f777abd08a7dad661c741",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.1.1"
+        },
+        {
+            "_idRow": 1463515,
+            "_sFile": "zonai_devices_v120.7z",
+            "_nFilesize": 344564,
+            "_tsDateAdded": 1750603829,
+            "_nDownloadCount": 526,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463515",
+            "_sMd5Checksum": "b5ec9e048feb78966b33e83c1916bf89",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.2.0"
+        },
+        {
+            "_idRow": 1463516,
+            "_sFile": "zonai_devices_v121.7z",
+            "_nFilesize": 344563,
+            "_tsDateAdded": 1750603829,
+            "_nDownloadCount": 3051,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463516",
+            "_sMd5Checksum": "c856a3e7cdd65cfec144f06e200877ed",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.2.1"
+        },
+        {
+            "_idRow": 1463514,
+            "_sFile": "zonai_devices_v141.7z",
+            "_nFilesize": 344506,
+            "_tsDateAdded": 1750603829,
+            "_nDownloadCount": 2174,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463514",
+            "_sMd5Checksum": "a2b0fd425f16a95bc2e7a0e7f82cc3ac",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "v1.4.1"
+        }
+    ],
+    "_nSubscriberCount": 128,
+    "_aContributingStudios": [],
+    "_sLicense": "<a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https:\/\/i.creativecommons.org\/l\/by-nc-nd\/4.0\/88x31.png\" \/><\/a><br \/>This work is licensed under a <a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\">Creative Commons Attribution-NonCommercial-NoDerivs 4.0 Unported License<\/a>.",
+    "_aLicenseChecklist": {
+        "yes": [
+            "Download and install this Mod"
+        ],
+        "ask": [
+            "Redistribute this Mod on other sites",
+            "Modify this Mod and distribute the modified Mod on GameBanana",
+            "Modify this Mod and distribute the modified Mod on another site",
+            "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+            "Use parts of this Mod in another Mod and distribute the Mod on another site",
+            "Use this Mod or components of this Mod in adult\/NSFW content"
+        ],
+        "no": [
+            "Use this Mod or components of this Mod commercially"
+        ]
+    },
+    "_sDescription": "Fly free!",
+    "_bGenerateTableOfContents": false,
+    "_sText": "Modified all the zonai devices to last a ridiculously long time. For reference, default wing time was 2250. It's now 5.4 million, along with everything else besides rockets and bombs.<br><br>Take to the skies, my fellow Hylians.<br>Zonai Device Batteries are included. Link's batteries still work like normal.<br><br>Made rockets too. One doubled, and one for insanity. It doesn't last as long as the rest since it didn't like those values, but it's still a lot (90 vs 90000). Rockets don't last longer when attached to a shield. Sorry folks.<br><br>Removed the cooking pot from the main file. I forgot to remove it before I packaged it, and I was testing with the pot to see if I could make it stay after cooking, at least for 10 cooks, but no luck. That may have been the cause of some of the crashes. Luckily, someone else is working on that.<br><span class=\"RedColor\"><span class=\"RedColor\"><br><span class=\"GreenColor\"><br>Now compatible with 1.0.0 too<\/span><\/span><\/span><br><br>Let me know if there are any issues or if I missed anything.<br><br><span class=\"GreenColor\">Install Instructions:<\/span><br>Emulators: Right click TotK in the app and select the option to open the Mods folder\/directory and extract, from the zip, the folder that contains romfs (folder with the name of the mod) into the directory. Be wary about mods\/folders that contain the same files, as they will likely conflict.<br>Switch: Drop the romfs folder into your atmosphere\\contents\\0100F2C0115B6000 folder.<br>",
+    "_bIsObsolete": false,
+    "_nLikeCount": 147,
+    "_nViewCount": 179235,
+    "_sVersion": "1.4.1",
+    "_bAcceptsDonations": false,
+    "_bShowRipePromo": false,
+    "_aEmbeddables": {
+        "_sEmbeddableImageBaseUrl": "https:\/\/gamebanana.com\/mods\/embeddables\/443760",
+        "_aVariants": [
+            "small",
+            "small_square",
+            "medium",
+            "medium_square",
+            "medium_square_minimal",
+            "large",
+            "large_minimal",
+            "large_square",
+            "large_minimal_square",
+            "thumbnail"
+        ]
+    },
+    "_aSubmitter": {
+        "_idRow": 1637912,
+        "_sName": "HylianLZ",
+        "_sUserTitle": "The One True Hylian",
+        "_sHonoraryTitle": "",
+        "_tsJoinDate": 1520251130,
+        "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5cf07d0e6b27c.png",
+        "_sSigUrl": "",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1637912",
+        "_sPointsUrl": "https:\/\/gamebanana.com\/members\/logs\/pointslog\/1637912",
+        "_sMedalsUrl": "https:\/\/gamebanana.com\/members\/stats\/medals\/1637912",
+        "_bIsOnline": false,
+        "_sLocation": "<a href=\"https:\/\/gamebanana.com\">Home<\/a> > <a href=\"https:\/\/gamebanana.com\/games\/7617\"><img src=\"https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png\"\/><span>The Legend of Zelda: Tears of the Kingdom<\/span><\/a> > <a href=\"https:\/\/gamebanana.com\/mods\/games\/7617\">Mods<\/a>",
+        "_sOnlineTitle": "",
+        "_sOfflineTitle": "",
+        "_nPoints": 14793,
+        "_nPointsRank": 2393,
+        "_aNormalMedals": [
+            [
+                "m_age_1.png",
+                "One month a member",
+                "normal",
+                204878
+            ],
+            [
+                "m_age_2.png",
+                "6 months a member",
+                "normal",
+                222240
+            ],
+            [
+                "returns_1.png",
+                "Returned 100 times",
+                "normal",
+                232922
+            ],
+            [
+                "m_cl_1.png",
+                "Unlocked Treehouse VIP clearance",
+                "normal",
+                239545
+            ],
+            [
+                "m_age_3.png",
+                "1 year a member",
+                "normal",
+                240414
+            ],
+            [
+                "subscribers_1.png",
+                "Reached 10 subscribers",
+                "normal",
+                297406
+            ],
+            [
+                "m_age_4.png",
+                "2 years a member",
+                "normal",
+                329968
+            ],
+            [
+                "m_age_5.png",
+                "4 years a member",
+                "normal",
+                1002375
+            ],
+            [
+                "m_pr_1.png",
+                "Reached 1,000 Points",
+                "normal",
+                1015375
+            ],
+            [
+                "features_1.png",
+                "Submission featured",
+                "normal",
+                1018069
+            ],
+            [
+                "thanks_recvd_1.png",
+                "Received thanks 5 times",
+                "normal",
+                1018880
+            ],
+            [
+                "m_pr_2.png",
+                "Reached 2,500 Points",
+                "normal",
+                1028461
+            ],
+            [
+                "m_pr_3.png",
+                "Reached 7,500 Points",
+                "normal",
+                3156832
+            ]
+        ],
+        "_aRareMedals": [
+            [
+                "m_age_6.png",
+                "6 years a member",
+                "rare",
+                1617924
+            ],
+            [
+                "subscribers_2.png",
+                "Reached 50 subscribers",
+                "rare",
+                2188630
+            ]
+        ],
+        "_aLegendaryMedals": [],
+        "_bHasRipe": false,
+        "_nBuddyCount": 0,
+        "_nSubscriberCount": 62,
+        "_aDonationMethods": [],
+        "_bAccessorIsBuddy": false,
+        "_bBuddyRequestExistsWithAccessor": false,
+        "_bAccessorIsSubscribed": false,
+        "_aDefaultLicenseChecklist": [
+            "yes",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "no",
+            "ask"
+        ],
+        "_sDefaultLicense": ""
+    },
+    "_bFollowLinks": true,
+    "_aGame": {
+        "_idRow": 7617,
+        "_sName": "The Legend of Zelda: Tears of the Kingdom",
+        "_sAbbreviation": "TOTK",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_nSubscriberCount": 10084,
+        "_bHasSubmissionQueue": false,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aCategory": {
+        "_idRow": 22865,
+        "_sName": "Gameplay",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/22865",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/64682971f139e.png",
+        "_bIsObsolete": false
+    },
+    "_aFeaturings": {
+        "yesterday": {
+            "_sFeatureGroup": "yesterday",
+            "_sTitle": "Best of Yesterday",
+            "_sIconClasses": "MiscIcon FeaturedYesterdayIcon",
+            "_tsDate": 1684332001
+        },
+        "today": {
+            "_sFeatureGroup": "today",
+            "_sTitle": "Today's Pick",
+            "_sIconClasses": "MiscIcon FeaturedTodayIcon",
+            "_tsDate": 1684213201
+        }
+    },
+    "_aCredits": [
+        {
+            "_sGroupName": "Original Authors",
+            "_aAuthors": [
+                {
+                    "_idRow": 1637912,
+                    "_sName": "HylianLZ",
+                    "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1637912",
+                    "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/5cf07d0e6b27c.png",
+                    "_bIsOnline": false
+                }
+            ]
+        }
+    ]
+}

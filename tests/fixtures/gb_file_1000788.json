@@ -1,0 +1,34 @@
+{
+    "_idRow": 1000788,
+    "_sFile": "xbox_ui_v2_082.zip",
+    "_nFilesize": 43706213,
+    "_tsDateAdded": 1686646408,
+    "_nDownloadCount": 22266,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1000788",
+    "_sMd5Checksum": "672a15a05ddebacf11cd4f1a29c380fc",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "v0.8.2 standard layout",
+    "_aArchiveFileTree": {
+        "Xbox UI v2": {
+            "romfs": {
+                "Font": [
+                    "Font.Nin_NX_NVN.bfarc.zs",
+                    "Font_CNzh.Nin_NX_NVN.bfarc.zs",
+                    "Font_KRko.Nin_NX_NVN.bfarc.zs",
+                    "Font_TWzh.Nin_NX_NVN.bfarc.zs"
+                ],
+                "UI": {
+                    "LayoutArchive": [
+                        "Common.Product.110.Nin_NX_NVN.blarc.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

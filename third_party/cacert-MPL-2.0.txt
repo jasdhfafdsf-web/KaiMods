@@ -1,0 +1,7 @@
+romfs/cacert.pem: the root certificates KaiMods' own HTTPS client trusts.
+
+It is Mozilla's CA certificate list (the "ca-bundle.crt" that curl and most
+Linux systems ship), unchanged. Mozilla publishes it under the Mozilla Public
+License 2.0: https://www.mozilla.org/MPL/2.0/
+Source: https://hg.mozilla.org/mozilla-central/raw-file/default/security/nss/lib/ckfw/builtins/certdata.txt
+(as converted to PEM by curl: https://curl.se/docs/caextract.html)

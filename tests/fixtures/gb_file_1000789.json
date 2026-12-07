@@ -1,0 +1,34 @@
+{
+    "_idRow": 1000789,
+    "_sFile": "xbox_ui_v2_fpsfix_082.zip",
+    "_nFilesize": 43705925,
+    "_tsDateAdded": 1686646442,
+    "_nDownloadCount": 11621,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1000789",
+    "_sMd5Checksum": "0bfd1276d0a82c9673aa1600cfec569b",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "v0.8.2 standard layout + fpsfix",
+    "_aArchiveFileTree": {
+        "Xbox UI v2": {
+            "romfs": {
+                "Font": [
+                    "Font.Nin_NX_NVN.bfarc.zs",
+                    "Font_CNzh.Nin_NX_NVN.bfarc.zs",
+                    "Font_KRko.Nin_NX_NVN.bfarc.zs",
+                    "Font_TWzh.Nin_NX_NVN.bfarc.zs"
+                ],
+                "UI": {
+                    "LayoutArchive": [
+                        "Common.Product.110.Nin_NX_NVN.blarc.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

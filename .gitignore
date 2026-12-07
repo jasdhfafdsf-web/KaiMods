@@ -1,0 +1,17 @@
+# Build output
+build/
+*.nro
+*.nacp
+*.elf
+*.map
+*.zip
+
+# PC tests and previews
+tests/build/
+tests/preview_out/
+tools/gltest/build/
+__pycache__/
+
+# Never commit keys or personal files
+nexus_apikey.txt
+*.keys

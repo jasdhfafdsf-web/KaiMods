@@ -1,0 +1,88 @@
+{
+    "_idRow": 1463518,
+    "_sFile": "zonai_devices_v111.7z",
+    "_nFilesize": 344572,
+    "_tsDateAdded": 1750603830,
+    "_nDownloadCount": 559,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1463518",
+    "_sMd5Checksum": "6e2b8bcc2d5f777abd08a7dad661c741",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "v1.1.1",
+    "_aArchiveFileTree": {
+        "10x Rocket Duration": {
+            "romfs": {
+                "Pack": {
+                    "Actor": [
+                        "SpObj_Rocket_A_01.pack.zs"
+                    ]
+                }
+            }
+        },
+        "Double Rocket Duration": {
+            "romfs": {
+                "Pack": {
+                    "Actor": [
+                        "SpObj_Rocket_A_01.pack.zs"
+                    ]
+                }
+            }
+        },
+        "Ridiculous Rocket": {
+            "romfs": {
+                "Pack": {
+                    "Actor": [
+                        "SpObj_Rocket_A_01.pack.zs"
+                    ]
+                }
+            }
+        },
+        "Zonai Devices Last Longer": {
+            "romfs": {
+                "Pack": {
+                    "Actor": [
+                        "SpObj_BalloonEnvelope_A_01.pack.zs",
+                        "SpObj_BalloonEnvelope_A_06.pack.zs",
+                        "SpObj_Beamos_A_01.pack.zs",
+                        "SpObj_Cannon_A_01.pack.zs",
+                        "SpObj_Cart_A_01.pack.zs",
+                        "SpObj_Chaser_A_01.pack.zs",
+                        "SpObj_ControlStick_A_01.pack.zs",
+                        "SpObj_ControlStick_A_02.pack.zs",
+                        "SpObj_ControlStick_A_03.pack.zs",
+                        "SpObj_ElectricBoxGenerator.pack.zs",
+                        "SpObj_EnergyBank_A_01.pack.zs",
+                        "SpObj_EnergyBank_A_02.pack.zs",
+                        "SpObj_FastWheel_A_01.pack.zs",
+                        "SpObj_FastWheel_Merged_A_01.pack.zs",
+                        "SpObj_FastWheel_Merged_A_02.pack.zs",
+                        "SpObj_FastWheel_Merged_A_03.pack.zs",
+                        "SpObj_FastWheel_Merged_Base.pack.zs",
+                        "SpObj_FlameThrower_A_01.pack.zs",
+                        "SpObj_FlashLight_A_01.pack.zs",
+                        "SpObj_FlashLight_A_02.pack.zs",
+                        "SpObj_FloatingStone_A_01.pack.zs",
+                        "SpObj_GolemHead_A_01.pack.zs",
+                        "SpObj_LiftGeneratorWing_A_01.pack.zs",
+                        "SpObj_LiftGeneratorWing_A_01_MiniGame.pack.zs",
+                        "SpObj_LightMirror_A_01.pack.zs",
+                        "SpObj_Pile_A_01.pack.zs",
+                        "SpObj_SlipBoard_A_01.pack.zs",
+                        "SpObj_SnowMachine_A_01.pack.zs",
+                        "SpObj_SpringPiston_A_01.pack.zs",
+                        "SpObj_SwitchWheel_B_01.pack.zs",
+                        "SpObj_TiltingDoll_A_01.pack.zs",
+                        "SpObj_WaterPump_A_01.pack.zs",
+                        "SpObj_WindGenerator_A_01.pack.zs",
+                        "SpObj_WindGenerator_A_03.pack.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

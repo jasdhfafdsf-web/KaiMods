@@ -1,0 +1,4 @@
+KaiMods links libarchive (the devkit's portlib) to unpack .zip, .7z and .rar
+mod downloads. libarchive is under the BSD 2-clause license (some files under
+other BSD-style or public-domain terms); see
+https://github.com/libarchive/libarchive/blob/master/COPYING

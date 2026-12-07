@@ -1,0 +1,450 @@
+{
+    "_idRow": 1002157,
+    "_sFile": "totkactorrepacker_v112_rev2_07aa9.zip",
+    "_nFilesize": 15571735,
+    "_tsDateAdded": 1686857026,
+    "_nDownloadCount": 1713,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1002157",
+    "_sMd5Checksum": "f5c982fe78ebb0133ce5744e421b37ab",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": " Mod customization tool",
+    "_aAnalysisWarnings": {
+        "contains_exe": [
+            "Dependencies\/Compare_YABSMv3\/Sage_Soul_Gerudo_pack\/AI\/NpcGerudoSage.com",
+            "Dependencies\/Compare_YABSMv3\/Sage_Soul_Rito_pack\/AI\/NpcSageTulin.action.Com",
+            "Dependencies\/Compare_YABSMv3\/Sage_Soul_Rito_pack\/AI\/NpcSageTulin.interrupt.com",
+            "TOTKActorRepacker.exe"
+        ]
+    },
+    "_aArchiveFileTree": {
+        "0": "Cead.dll",
+        "1": "Cead.lib",
+        "2": "Cead.pdb",
+        "3": "CommunityToolkit.Mvvm.dll",
+        "4": "CsRestbl.Managed.dll",
+        "5": "CsRestbl.Managed.pdb",
+        "6": "DarkUI.dll",
+        "Dependencies": {
+            "Compare_YABSMv3": {
+                "Dm_Sage_Soul_Gerudo_pack": {
+                    "AI": [
+                        "Dm_Sage_Soul_Common.utility.root.ainb",
+                        "Npc_Gerudo_Queen_Young.event.root.ainb"
+                    ],
+                    "Actor": [
+                        "Dm_Sage_Soul_Gerudo.engine__actor__ActorParam.yml",
+                        "Sage_Soul_Gerudo.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "BrainVerbAttributesSetting": [
+                            "Default.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_oasis003.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Gerudo_Queen_Young.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Gerudo_Queen_Young.bphhb",
+                            "Npc_Gerudo_Queen_Young_Reduction.bphhb"
+                        ],
+                        "ShapeParam": [
+                            "RougeLightningArea.phive__ShapeParam.yml"
+                        ]
+                    }
+                },
+                "Dm_Sage_Soul_Goron_pack": {
+                    "Actor": [
+                        "Dm_Sage_Soul_Goron.engine__actor__ActorParam.yml",
+                        "Sage_Soul_Goron.engine__actor__ActorParam.yml"
+                    ],
+                    "Component": {
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_Goron020_2.game__component__VoiceParam.yml"
+                        ]
+                    }
+                },
+                "Dm_Sage_Soul_Rito_pack": {
+                    "AI": [
+                        "Dm_Sage_Soul_Common.utility.root.ainb",
+                        "SageTulin.event.root.ainb"
+                    ],
+                    "Actor": [
+                        "Dm_Sage_Soul_Rito.engine__actor__ActorParam.yml",
+                        "Sage_Soul_Rito.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "BrainVerbAttributesSetting": [
+                            "Default.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "Blackboard": {
+                            "BlackboardParamTable": [
+                                "SoundFlap.engine__component__BlackboardParamTable.yml"
+                            ]
+                        },
+                        "SLink": [
+                            "Npc_Tulin_Sage_Soul.engine__component__SLinkParam.yml"
+                        ],
+                        "SoundFlapParam": [
+                            "Default.game__component__SoundFlapParam.yml",
+                            "Npc_Rito.game__component__SoundFlapParam.yml"
+                        ],
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_Tulin_Sage.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Rito_Moto_Young.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Rito_Moto_Young.bphhb",
+                            "Npc_Rito_Moto_Young_Reduction.bphhb"
+                        ],
+                        "LookIK": [
+                            "Npc_ValleyVillage010_Default.phive__LookIKResourceVariationUnitParam.yml"
+                        ]
+                    }
+                },
+                "Dm_Sage_Soul_Zora_pack": {
+                    "AI": [
+                        "Dm_Sage_Soul_Common.utility.root.ainb"
+                    ],
+                    "Actor": [
+                        "Dm_Sage_Soul_Zora.engine__actor__ActorParam.yml",
+                        "Sage_Soul_Zora.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "BrainVerbAttributesSetting": [
+                            "Default.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "ZoraB001.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Zora_Prince_Sage.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Zora_Prince_Sage.bphhb",
+                            "Npc_Zora_Prince_Sage_Reduction.bphhb",
+                            "Npc_Zora_Prince_Sage_Reduction_Dm.bphhb"
+                        ],
+                        "LookIK": [
+                            "Npc_ZoraB001_Default.phive__LookIKResourceVariationUnitParam.yml"
+                        ],
+                        "ShapeParam": [
+                            "Npc_ZoraSage_DownDynamicCutting.phive__ShapeParam.yml"
+                        ]
+                    }
+                },
+                "Sage_Soul_Gerudo_pack": {
+                    "AI": [
+                        "NpcGerudoSage.action.Wait.module.ainb",
+                        "NpcGerudoSage.action.interruptsmalldamage_autobattle.module.ainb",
+                        "NpcGerudoSage.action.thundertutorial_wait.module.ainb",
+                        "NpcGerudoSage.actionseq_follow.module.ainb",
+                        "NpcGerudoSage.brain.FollowMode.module.ainb",
+                        "NpcGerudoSage.brain.doSageSkill.module.ainb",
+                        "NpcGerudoSage.brain.normal.module.ainb",
+                        "NpcGerudoSage.changeform.brain.module.ainb",
+                        "NpcGerudoSage.common.SelectSageSkillWait.module.ainb",
+                        "NpcGerudoSage.utility.SageSkillManage.module.ainb",
+                        "NpcGerudoSageLandBattle.actionseq.root.ainb",
+                        "NpcGerudoSage_Follow.actionseq.root.ainb",
+                        "NpcGerudoSage_FollowWait.actionseq.root.ainb",
+                        "NpcGerudoSage_SageSkill.actionseq.root.ainb",
+                        "NpcGerudpSage.brain.recastsageskill.module.ainb",
+                        "NpcSage.calcsidewalktargetpos.module.ainb",
+                        "NpcSageCommon_Warp.actionseq.root.ainb",
+                        "Npc_Gerudo_Queen.interruptseq.root.ainb",
+                        "Npc_Gerudo_Queen_ThunderTutorial.actionseq.root.ainb",
+                        "Npc_Gerudo_Queen_Young.event.root.ainb"
+                    ],
+                    "Actor": [
+                        "Sage_Soul_Gerudo.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "ActionVerbAttributesSetting": [
+                            "SageCommon.game__bsa__ActionVerbAttributesSetting.yml"
+                        ],
+                        "BrainVerbAttributesSetting": [
+                            "SageCommon.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "SLink": [
+                            "Npc_Gerudo_Queen_Young_Soul.engine__component__SLinkParam.yml"
+                        ],
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_oasis003.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Gerudo_Queen_Young.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Gerudo_Queen_Young.bphhb",
+                            "Npc_Gerudo_Queen_Young_Reduction.bphhb"
+                        ],
+                        "ShapeParam": [
+                            "RougeLightningArea.phive__ShapeParam.yml"
+                        ]
+                    }
+                },
+                "Sage_Soul_Goron_pack": {
+                    "Actor": [
+                        "Sage_Soul_Goron.engine__actor__ActorParam.yml"
+                    ],
+                    "Component": {
+                        "SLink": [
+                            "Npc_Goron020_Soul.engine__component__SLinkParam.yml"
+                        ],
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_Goron020_2.game__component__VoiceParam.yml"
+                        ]
+                    }
+                },
+                "Sage_Soul_Rito_pack": {
+                    "AI": [
+                        "AISchedule.brain.FlyMoveToAnchor.module.ainb",
+                        "NPCFlyMove.action.Wait.module.ainb",
+                        "NPCFlyMove.action.Walk.module.ainb",
+                        "NpcFlyMove.action.root.ainb",
+                        "NpcFlyMove.brain.module.ainb",
+                        "NpcSage.Tulin.setmovetarget.module.ainb",
+                        "NpcSageCommon_Warp.actionseq.root.ainb",
+                        "NpcSageTulin.action.AIScheduleBehavior.module.ainb",
+                        "NpcSageTulin.action.CommonJumpSupeEnd.module.ainb",
+                        "NpcSageTulin.action.CommonJumpSuper.module.ainb",
+                        "NpcSageTulin.action.ConsecutiveAttack.module.ainb",
+                        "NpcSageTulin.action.FollowSpecial.module.ainb",
+                        "NpcSageTulin.action.Landing.module.ainb",
+                        "NpcSageTulin.action.SageSkillAwake.module.ainb",
+                        "NpcSageTulin.action.SageSkillUse.module.ainb",
+                        "NpcSageTulin.action.TakeOff.module.ainb",
+                        "NpcSageTulin.action.Wait.module.ainb",
+                        "NpcSageTulin.action.appear.module.ainb",
+                        "NpcSageTulin.action.followmove.module.ainb",
+                        "NpcSageTulin.action.interruptfall.module.ainb",
+                        "NpcSageTulin.action.prepareweapon.module.ainb",
+                        "NpcSageTulin.action.rangedattack.module.ainb",
+                        "NpcSageTulin.interrupt.common.module.ainb",
+                        "NpcSageTulinFlyMove.module.ainb",
+                        "NpcSageTulin_BattleMove.actionseq.root.ainb",
+                        "NpcSageTulin_GroundOrAir.actionseq.root.module.ainb",
+                        "NpcSageTulin_Warp.actionseq.root.ainb",
+                        "NpcTulin.action.Stop.module.ainb",
+                        "NpcTulinSage_RangedAttack.actionseq.root.ainb",
+                        "NpcTulinSage_SageSkill.actionseq.root.ainb",
+                        "NpcTulinSage_SageSkillEnd.actionseq.root.ainb",
+                        "NpcTulin_AIScheduleMoveToDefault.actionseq.root.ainb",
+                        "Npc_Tulin_Sage.interruptseq.root.ainb",
+                        "SageTulin.action.WalkBackwards.module.ainb",
+                        "SageTulin.event.root.ainb",
+                        "SageTulinNoPathToTargetInBattle.actionseq.root.ainb",
+                        "_LocalModule_02e5f311bbc4.module.ainb",
+                        "_LocalModule_03f8cf03bbe1.module.ainb",
+                        "_LocalModule_10bd4330fc39.module.ainb",
+                        "_LocalModule_2c683fe25fe2.module.ainb",
+                        "_LocalModule_30b4e0330e42.module.ainb",
+                        "_LocalModule_3ff60a6166ad.module.ainb",
+                        "_LocalModule_402c3406fa64.module.ainb",
+                        "_LocalModule_5171625c7b22.module.ainb",
+                        "_LocalModule_57e2a8c98b6f.module.ainb",
+                        "_LocalModule_60db8126313b.module.ainb",
+                        "_LocalModule_700a8eccc93c.module.ainb",
+                        "_LocalModule_8ab97d8542e1.module.ainb",
+                        "_LocalModule_91598c3bef07.module.ainb",
+                        "_LocalModule_a6ed992a1be8.module.ainb",
+                        "_LocalModule_b6f5b3b43b45.module.ainb",
+                        "_LocalModule_c0d54c17ab27.module.ainb",
+                        "_LocalModule_c4e67a38bd81.module.ainb"
+                    ],
+                    "Actor": [
+                        "Sage_Soul_Rito.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "ActionVerbAttributesSetting": [
+                            "SageTulin.game__bsa__ActionVerbAttributesSetting.yml"
+                        ],
+                        "BrainVerbAttributesSetting": [
+                            "SageCommon.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "Blackboard": {
+                            "BlackboardParamTable": [
+                                "SoundFlap.engine__component__BlackboardParamTable.yml"
+                            ]
+                        },
+                        "SLink": [
+                            "Npc_Tulin_Sage_Soul.engine__component__SLinkParam.yml"
+                        ],
+                        "SoundFlapParam": [
+                            "Default.game__component__SoundFlapParam.yml",
+                            "Npc_Rito.game__component__SoundFlapParam.yml"
+                        ],
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "Npc_Tulin_Sage.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Rito_Moto_Young.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Rito_Moto_Young.bphhb",
+                            "Npc_Rito_Moto_Young_Reduction.bphhb"
+                        ],
+                        "LookIK": [
+                            "Npc_ValleyVillage010_Default.phive__LookIKResourceVariationUnitParam.yml"
+                        ]
+                    }
+                },
+                "Sage_Soul_Zora_pack": {
+                    "AI": [
+                        "NpcSage.calcsidewalktargetpos.module.ainb",
+                        "NpcSageCommon_Warp.actionseq.root.ainb",
+                        "NpcZoraSage.brain.FollowMode.module.ainb",
+                        "NpcZoraSage.utility.root.ainb",
+                        "NpcZoraSageNearLandBattle.actionseq.root.ainb",
+                        "NpcZoraSage_CreateWater.actionseq.root.ainb"
+                    ],
+                    "Actor": [
+                        "Sage_Soul_Zora.engine__actor__ActorParam.yml"
+                    ],
+                    "BSA": {
+                        "ActionVerbAttributesSetting": [
+                            "SageCommon.game__bsa__ActionVerbAttributesSetting.yml"
+                        ],
+                        "BrainVerbAttributesSetting": [
+                            "SageCommon.game__bsa__BrainVerbAttributesSetting.yml"
+                        ]
+                    },
+                    "Component": {
+                        "SLink": [
+                            "Npc_ZoraB001_Soul.engine__component__SLinkParam.yml"
+                        ],
+                        "SoundFootStepParam": [
+                            "Sage.game__component__SoundFootStepParam.yml"
+                        ],
+                        "VoiceParam": [
+                            "ZoraB001.game__component__VoiceParam.yml"
+                        ]
+                    },
+                    "Phive": {
+                        "Cloth": [
+                            "Npc_Zora_Prince_Sage.bphcl"
+                        ],
+                        "HelperBone": [
+                            "Npc_Zora_Prince_Sage.bphhb",
+                            "Npc_Zora_Prince_Sage_Reduction.bphhb"
+                        ],
+                        "LookIK": [
+                            "Npc_ZoraB001_Default.phive__LookIKResourceVariationUnitParam.yml"
+                        ],
+                        "ShapeParam": [
+                            "Npc_ZoraSage_DownDynamicCutting.phive__ShapeParam.yml"
+                        ]
+                    }
+                }
+            },
+            "0": "bettersagesmod.json"
+        },
+        "7": "Dotnetrix.TabControl.dll",
+        "8": "MetroSet UI.dll",
+        "9": "Microsoft.WindowsAPICodePack.Core.dll",
+        "10": "Microsoft.WindowsAPICodePack.ExtendedLinguisticServices.dll",
+        "11": "Microsoft.WindowsAPICodePack.Sensors.dll",
+        "12": "Microsoft.WindowsAPICodePack.Shell.dll",
+        "13": "Microsoft.WindowsAPICodePack.ShellExtensions.dll",
+        "14": "Newtonsoft.Json.dll",
+        "OG": {
+            "Pack": {
+                "Actor": [
+                    "Dm_Sage_Soul_Gerudo.pack.zs",
+                    "Dm_Sage_Soul_Goron.pack.zs",
+                    "Dm_Sage_Soul_Rito.pack.zs",
+                    "Dm_Sage_Soul_Zora.pack.zs",
+                    "Npc_Gerudo_Queen_Young.pack.zs",
+                    "Npc_Goron_Yunbo_Sage.pack.zs",
+                    "Npc_Tulin_Sage.pack.zs",
+                    "Npc_Zora_Prince_Sage.pack.zs",
+                    "Sage_Soul_Gerudo.pack.zs",
+                    "Sage_Soul_Goron.pack.zs",
+                    "Sage_Soul_Rito.pack.zs",
+                    "Sage_Soul_Zora.pack.zs"
+                ],
+                "0": "ZsDic.pack.zs"
+            },
+            "System": {
+                "Resource": [
+                    "ResourceSizeTable.Product.100.rsizetable.zs",
+                    "ResourceSizeTable.Product.110.rsizetable.zs",
+                    "ResourceSizeTable.Product.111.rsizetable.zs",
+                    "ResourceSizeTable.Product.112.rsizetable.zs"
+                ]
+            }
+        },
+        "15": "ObjectsComparer.dll",
+        "16": "RSTB.txt",
+        "17": "ShrineFox.IO.dll",
+        "18": "ShrineFox.IO.pdb",
+        "19": "Soft160.Data.Cryptography.dll",
+        "20": "TOTKActorRepacker.deps.json",
+        "21": "TOTKActorRepacker.dll",
+        "22": "TOTKActorRepacker.exe",
+        "23": "TOTKActorRepacker.pdb",
+        "24": "TOTKActorRepacker.runtimeconfig.json",
+        "25": "YamlDotNet.NetCore.dll",
+        "26": "Zstandard.Net.dll",
+        "27": "ZstdNet.dll",
+        "28": "ZstdSharp.dll",
+        "29": "formsettings.json",
+        "x64": [
+            "libzstd.dll"
+        ],
+        "x86": [
+            "libzstd.dll"
+        ]
+    }
+}

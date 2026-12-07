@@ -1,0 +1,464 @@
+{
+    "_idRow": 557157,
+    "_nStatus": "0",
+    "_bIsPrivate": false,
+    "_bAccessorIsSubmitter": false,
+    "_bIsTrashed": false,
+    "_bIsWithheld": false,
+    "_sName": "Infinite Rocket Shield",
+    "_sCommentsMode": "open",
+    "_tsDateModified": 1766241709,
+    "_tsDateAdded": 1732123630,
+    "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/557157",
+    "_aPreviewMedia": {
+        "_aImages": [
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sFile": "673e1a3f273e4.jpg",
+                "_sFile220": "220-90_673e1a3f273e4.jpg",
+                "_hFile220": 110,
+                "_wFile220": 220,
+                "_sFile530": "530-90_673e1a3f273e4.jpg",
+                "_hFile530": 265,
+                "_wFile530": 530,
+                "_sFile100": "100-90_673e1a3f273e4.jpg",
+                "_hFile100": 50,
+                "_wFile100": 100
+            },
+            {
+                "_sType": "screenshot",
+                "_sBaseUrl": "https:\/\/images.gamebanana.com\/img\/ss\/mods",
+                "_sFile": "673e1a9903887.jpg",
+                "_sFile100": "100-90_673e1a9903887.jpg",
+                "_hFile100": 50,
+                "_wFile100": 100
+            }
+        ]
+    },
+    "_nUpdatesCount": 1,
+    "_bHasUpdates": true,
+    "_tsDateUpdated": 1765823843,
+    "_nAllTodosCount": 0,
+    "_bHasTodos": false,
+    "_nPostCount": 21,
+    "_aTags": [],
+    "_bCreatedBySubmitter": false,
+    "_bIsPorted": false,
+    "_nThanksCount": 3,
+    "_sInitialVisibility": "show",
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/mods\/download\/557157",
+    "_nDownloadCount": 4611,
+    "_aFiles": [
+        {
+            "_idRow": 1584175,
+            "_sFile": "tkmm_version_-_infinite_rocket_shield_tkcl.zip",
+            "_nFilesize": 631602,
+            "_tsDateAdded": 1766241688,
+            "_nDownloadCount": 1128,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1584175",
+            "_sMd5Checksum": "af792aa11589680355f435a745fc1bfd",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "nested_extraction_error",
+            "_sAnalysisResultVerbose": "Nested archive extraction failed (corrupt or password-protected)",
+            "_sAvState": "skipped",
+            "_sAvResult": "unknown",
+            "_bIsArchived": false,
+            "_bHasContents": false,
+            "_sDescription": "Use this for TKMM - includes both versions of the mod"
+        },
+        {
+            "_idRow": 1581292,
+            "_sFile": "infinite_rocket_shield_efe82.7z",
+            "_nFilesize": 11715709,
+            "_tsDateAdded": 1765825170,
+            "_nDownloadCount": 596,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1581292",
+            "_sMd5Checksum": "90c89199951bfe12e6d67aa48b8b5140",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Infinite rocket all the time"
+        },
+        {
+            "_idRow": 1581293,
+            "_sFile": "infinite_rocket_shield_-_only_when_fused_to_a_shield.7z",
+            "_nFilesize": 14486607,
+            "_tsDateAdded": 1765825171,
+            "_nDownloadCount": 631,
+            "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1581293",
+            "_sMd5Checksum": "69fcee6915cdee7bad924cbc5ea525f7",
+            "_sAnalysisState": "done",
+            "_sAnalysisResult": "ok",
+            "_sAnalysisResultVerbose": "File passed preliminary analysis",
+            "_sAvState": "done",
+            "_sAvResult": "clean",
+            "_bIsArchived": false,
+            "_bHasContents": true,
+            "_sDescription": "Only infinite when fused to a shield"
+        }
+    ],
+    "_nSubscriberCount": 8,
+    "_aStudio": {
+        "_idRow": 37311,
+        "_sName": "BubbleLicious Studios",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/studios\/37311",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/banners\/studios\/665ec13e1baa5.png",
+        "_nSubscriberCount": 147,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aContributingStudios": [],
+    "_sLicense": "<a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https:\/\/i.creativecommons.org\/l\/by-nc-nd\/4.0\/88x31.png\" \/><\/a><br \/>This work is licensed under a <a rel=\"license\" href=\"http:\/\/creativecommons.org\/licenses\/by-nc-nd\/4.0\/\">Creative Commons Attribution-NonCommercial-NoDerivs 4.0 Unported License<\/a>.",
+    "_aLicenseChecklist": {
+        "yes": [
+            "Download and install this Mod"
+        ],
+        "ask": [
+            "Redistribute this Mod on other sites",
+            "Modify this Mod and distribute the modified Mod on GameBanana",
+            "Modify this Mod and distribute the modified Mod on another site",
+            "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+            "Use parts of this Mod in another Mod and distribute the Mod on another site",
+            "Use this Mod or components of this Mod in adult\/NSFW content"
+        ],
+        "no": [
+            "Use this Mod or components of this Mod commercially"
+        ]
+    },
+    "_sDescription": "Welcome to the TotK Space Program",
+    "_bGenerateTableOfContents": false,
+    "_sText": "Welcome, dear new esteemed member of the TotK Space Program!<br><br>This is an exefs mod made by dt12345<br><br>All thanks to dt, you can now climb to the heavens for free!<br><br><iframe width=\"560\" height=\"315\" src=\"https:\/\/www.youtube.com\/embed\/mfWYYDasDFw\" frameborder=\"0\" allowfullscreen=\"\"><\/iframe><br><br>the romfs edits don't work with 1.0.0 since the actor pack was changed post 1.0.0<br><br><div class=\"SelectedElement\">the ascent is also a bit jittery bc the animation doesn't loop properly<\/div><br>also on switch, make sure to convert the .pchtxt files to .ips files using ipswitch and place them in <code>atmosphere\/exefs_patches\/InfiniteRocketShield<\/code> so they take effect (if using TKMM, this is automatically handled, you don't have to do anything specific)<br><br>Also, here's a fun video from <a href=\"https:\/\/gamebanana.com\/members\/1782454\">Aster<\/a>! :D<br><br><iframe width=\"560\" height=\"315\" src=\"https:\/\/www.youtube.com\/embed\/ZY499IGlPAs\" frameborder=\"0\" allowfullscreen=\"\"><\/iframe><br><br>Mod is compatible with the following versions:<br>- 1.1.0<br><br>- 1.1.1<br><br>- 1.1.2<br><br>- 1.2.0<br><br>- 1.2.1<br><br>- 1.4.2<br><br>",
+    "_bIsObsolete": false,
+    "_nLikeCount": 31,
+    "_nViewCount": 20477,
+    "_sVersion": "",
+    "_bAcceptsDonations": true,
+    "_bShowRipePromo": false,
+    "_aEmbeddables": {
+        "_sEmbeddableImageBaseUrl": "https:\/\/gamebanana.com\/mods\/embeddables\/557157",
+        "_aVariants": [
+            "small",
+            "small_square",
+            "medium",
+            "medium_square",
+            "medium_square_minimal",
+            "large",
+            "large_minimal",
+            "large_square",
+            "large_minimal_square",
+            "thumbnail"
+        ]
+    },
+    "_aSubmitter": {
+        "_idRow": 1630162,
+        "_sName": "Lord Bubbles",
+        "_sUserTitle": "Bananite",
+        "_sHonoraryTitle": "",
+        "_tsJoinDate": 1517315254,
+        "_sAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/665a4c9780ae2.png",
+        "_sSigUrl": "",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/members\/1630162",
+        "_sPointsUrl": "https:\/\/gamebanana.com\/members\/logs\/pointslog\/1630162",
+        "_sMedalsUrl": "https:\/\/gamebanana.com\/members\/stats\/medals\/1630162",
+        "_bIsOnline": false,
+        "_sLocation": "[location redacted]",
+        "_sOnlineTitle": "Where am I?",
+        "_sOfflineTitle": "",
+        "_nPoints": 34595,
+        "_nPointsRank": 822,
+        "_aNormalMedals": [
+            [
+                "m_age_1.png",
+                "One month a member",
+                "normal",
+                1029216
+            ],
+            [
+                "m_age_2.png",
+                "6 months a member",
+                "normal",
+                1029217
+            ],
+            [
+                "m_age_3.png",
+                "1 year a member",
+                "normal",
+                1029218
+            ],
+            [
+                "m_age_4.png",
+                "2 years a member",
+                "normal",
+                1029219
+            ],
+            [
+                "m_age_5.png",
+                "4 years a member",
+                "normal",
+                1029220
+            ],
+            [
+                "m_cl_1.png",
+                "Unlocked Treehouse VIP clearance",
+                "normal",
+                1029221
+            ],
+            [
+                "mods1.png",
+                "Submitted 5 Mods",
+                "normal",
+                1097912
+            ],
+            [
+                "features_1.png",
+                "Submission featured",
+                "normal",
+                1098365
+            ],
+            [
+                "m_pr_1.png",
+                "Reached 1,000 Points",
+                "normal",
+                1100046
+            ],
+            [
+                "thanks_recvd_1.png",
+                "Received thanks 5 times",
+                "normal",
+                1102324
+            ],
+            [
+                "subscribers_1.png",
+                "Reached 10 subscribers",
+                "normal",
+                1134214
+            ],
+            [
+                "m_pr_2.png",
+                "Reached 2,500 Points",
+                "normal",
+                1220628
+            ],
+            [
+                "mods2.png",
+                "Submitted 10 Mods",
+                "normal",
+                1280223
+            ],
+            [
+                "studio_leader.gif",
+                "Became a Studio Leader",
+                "normal",
+                1296467
+            ],
+            [
+                "tools1.png",
+                "Submitted 1 Tool",
+                "normal",
+                1300423
+            ],
+            [
+                "m_pr_3.png",
+                "Reached 7,500 Points",
+                "normal",
+                1616779
+            ],
+            [
+                "thanks_sent_1.png",
+                "Thanked 5 submitters",
+                "normal",
+                1791809
+            ],
+            [
+                "club_leader.gif",
+                "Became a Club Leader",
+                "normal",
+                2504470
+            ],
+            [
+                "returns_1.png",
+                "Returned 100 times",
+                "normal",
+                3221101
+            ],
+            [
+                "m_pr_4.png",
+                "Reached 25,000 Points",
+                "normal",
+                3872327
+            ],
+            [
+                "tutorials1.png",
+                "Submitted 5 Tutorials",
+                "normal",
+                5742563
+            ]
+        ],
+        "_aRareMedals": [
+            [
+                "m_age_6.png",
+                "6 years a member",
+                "rare",
+                1534906
+            ],
+            [
+                "mods3.png",
+                "Submitted 15 Mods",
+                "rare",
+                1819191
+            ],
+            [
+                "subscribers_2.png",
+                "Reached 50 subscribers",
+                "rare",
+                2170147
+            ],
+            [
+                "mods4.png",
+                "Submitted 20 Mods",
+                "rare",
+                2684354
+            ],
+            [
+                "thanks_recvd_2.png",
+                "Received thanks 50 times",
+                "rare",
+                2687181
+            ],
+            [
+                "tools2.png",
+                "Submitted 5 Tools",
+                "rare",
+                2831841
+            ],
+            [
+                "game_moderator.png",
+                "Achieved Game Manager clearance",
+                "rare",
+                2951489
+            ],
+            [
+                "features_2.png",
+                "10 submissions featured",
+                "rare",
+                5745427
+            ]
+        ],
+        "_aLegendaryMedals": [
+            [
+                "ripe_subscriber.png",
+                "Became a Ripe Supporter",
+                "legendary",
+                1864406
+            ],
+            [
+                "tools3.png",
+                "Submitted 15 Tools",
+                "legendary",
+                2831842
+            ],
+            [
+                "subscribers_3.png",
+                "Reached 100 subscribers",
+                "legendary",
+                5794049
+            ]
+        ],
+        "_bHasRipe": true,
+        "_aAffiliatedStudio": {
+            "_sProfileUrl": "https:\/\/gamebanana.com\/studios\/37311",
+            "_sName": "BubbleLicious Studios",
+            "_sFlagUrl": "https:\/\/images.gamebanana.com\/img\/flags\/studios\/665ec1d6dc124.png",
+            "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/banners\/studios\/665ec13e1baa5.png"
+        },
+        "_nBuddyCount": 31,
+        "_nSubscriberCount": 102,
+        "_aDonationMethods": [
+            {
+                "_sTitle": "Ko-fi Profile",
+                "_sValue": "https:\/\/ko-fi.com\/lordbubbles",
+                "_sInputType": "text",
+                "_sInputPlaceholder": "Ko-fi Profile URL...",
+                "_sIconClasses": "MiscIcon KofiIcon",
+                "_aValidator": {
+                    "_regexValidPattern": "^https?\\:\\\/\\\/(www\\.)?ko\\-fi\\.com\\\/.+$",
+                    "_sWarningMessage": "URL looks incorrect - it should look like: https:\/\/ko-fi.com\/USERNAME"
+                },
+                "_sValueTemplate": "<a target=\"_blank\" href=\"%VALUE%\">Ko-fi Profile<\/a>",
+                "_bIsUrl": true,
+                "_sFormattedValue": "<a target=\"_blank\" href=\"https:\/\/ko-fi.com\/lordbubbles\">Ko-fi Profile<\/a>"
+            }
+        ],
+        "_bAccessorIsBuddy": false,
+        "_bBuddyRequestExistsWithAccessor": false,
+        "_bAccessorIsSubscribed": false,
+        "_aSubjectShaper": {
+            "_sBorderStyle": "Drop Glow",
+            "_sFont": "Lucida Console",
+            "_sTextColor": "#009dff",
+            "_sTextHoverColor": "#7300ff",
+            "_sBorderColor": "#7300ff",
+            "_sBorderHoverColor": "#009dff"
+        },
+        "_sSubjectShaperCssCode": "font-family:'Lucida Console';color:#009dff;",
+        "_aCooltip": {
+            "_sBorderStyle": "Drop Shadow",
+            "_sFont": "Lucida Console",
+            "_sBoxBorderStyle": "none"
+        },
+        "_sCooltipCssCode": "font-family:Lucida Console;",
+        "_sUpicUrl": "https:\/\/images.gamebanana.com\/img\/upic\/665a07eb3c95b.png",
+        "_sGlobalSubmissionAnnouncement": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https:\/\/ko-fi.com\/lordbubbles\"><img src=\"https:\/\/files.gamebanana.com\/bitpit\/lordbubbles-sharable-profile_-horiz.jpg\"><\/a><\/p>",
+        "_sGsa": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https:\/\/ko-fi.com\/lordbubbles\"><img src=\"https:\/\/files.gamebanana.com\/bitpit\/lordbubbles-sharable-profile_-horiz.jpg\"><\/a><\/p>",
+        "_aDefaultLicenseChecklist": [
+            "yes",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "ask",
+            "no",
+            "ask"
+        ],
+        "_sDefaultLicense": "",
+        "_aClearanceLevels": [
+            "TOTK Manager"
+        ],
+        "_sHdAvatarUrl": "https:\/\/images.gamebanana.com\/img\/av\/66663d2a99e30.png"
+    },
+    "_bFollowLinks": true,
+    "_aGame": {
+        "_idRow": 7617,
+        "_sName": "The Legend of Zelda: Tears of the Kingdom",
+        "_sAbbreviation": "TOTK",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/games\/7617",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_sBannerUrl": "https:\/\/images.gamebanana.com\/img\/ico\/games\/6320d0fcae0d2.png",
+        "_nSubscriberCount": 10084,
+        "_bHasSubmissionQueue": false,
+        "_bAccessorIsSubscribed": false
+    },
+    "_aCategory": {
+        "_idRow": 5138,
+        "_sName": "Other\/Misc",
+        "_sModelName": "ModCategory",
+        "_sProfileUrl": "https:\/\/gamebanana.com\/mods\/cats\/5138",
+        "_sIconUrl": "https:\/\/images.gamebanana.com\/img\/ico\/ModCategory\/6468f17caa659.png",
+        "_bIsObsolete": false
+    },
+    "_aCredits": [
+        {
+            "_sGroupName": "Developer",
+            "_aAuthors": [
+                {
+                    "_sName": "dt12345",
+                    "_sUrl": "https:\/\/github.com\/dt-12345"
+                }
+            ]
+        }
+    ]
+}

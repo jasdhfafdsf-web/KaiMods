@@ -1,0 +1,20 @@
+{
+    "_idRow": 1917505,
+    "_sFile": "the_second_quest_140-143_4b483.zip",
+    "_nFilesize": 59101231,
+    "_tsDateAdded": 1796335356,
+    "_nDownloadCount": 89,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1917505",
+    "_sMd5Checksum": "b747443803baecb2b5382fe5a05e815c",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "[TKMM Only] TKCL for Game Versions 1.4.0-1.4.3 (Includes Mod Options)",
+    "_aArchiveFileTree": [
+        "The Second Quest 140-143.tkcl"
+    ]
+}

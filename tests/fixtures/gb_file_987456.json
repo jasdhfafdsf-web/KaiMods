@@ -1,0 +1,34 @@
+{
+    "_idRow": 987456,
+    "_sFile": "xbox_ui_v2_western_fpsfix_081.zip",
+    "_nFilesize": 43700493,
+    "_tsDateAdded": 1684882032,
+    "_nDownloadCount": 7296,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/987456",
+    "_sMd5Checksum": "0726fd9af18522aa18385b7903f46cb7",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "v0.8.1 western layout + fpsfix",
+    "_aArchiveFileTree": {
+        "Xbox UI v2 western": {
+            "romfs": {
+                "Font": [
+                    "Font.Nin_NX_NVN.bfarc.zs",
+                    "Font_CNzh.Nin_NX_NVN.bfarc.zs",
+                    "Font_KRko.Nin_NX_NVN.bfarc.zs",
+                    "Font_TWzh.Nin_NX_NVN.bfarc.zs"
+                ],
+                "UI": {
+                    "LayoutArchive": [
+                        "Common.Product.110.Nin_NX_NVN.blarc.zs"
+                    ]
+                }
+            }
+        }
+    }
+}

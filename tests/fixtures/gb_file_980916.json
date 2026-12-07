@@ -1,0 +1,23 @@
+{
+    "_idRow": 980916,
+    "_sFile": "visualfixes.7z",
+    "_nFilesize": 1011,
+    "_tsDateAdded": 1683857122,
+    "_nDownloadCount": 27676,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/980916",
+    "_sMd5Checksum": "c4c008b78168221c6a999c76ec0ebe2e",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_aArchiveFileTree": {
+        "VisualFixes": {
+            "exefs": [
+                "1.1.0.pchtxt"
+            ]
+        }
+    }
+}

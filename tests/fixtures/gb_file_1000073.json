@@ -1,0 +1,59 @@
+{
+    "_idRow": 1000073,
+    "_sFile": "bettersagesmod_v112.zip",
+    "_nFilesize": 11356934,
+    "_tsDateAdded": 1686535941,
+    "_nDownloadCount": 3301,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1000073",
+    "_sMd5Checksum": "0f1a0b3a6fd319dc7d13e6ccf8029ce9",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_sDescription": "Support for all versions 1.0.0 - v1.1.2",
+    "_aArchiveFileTree": {
+        "0": "README.txt",
+        "contents": {
+            "0100f2c0115b6000": {
+                "romfs": {
+                    "Pack": {
+                        "Actor": [
+                            "Dm_Sage_Soul_Gerudo.pack.zs",
+                            "Dm_Sage_Soul_Goron.pack.zs",
+                            "Dm_Sage_Soul_Rito.pack.zs",
+                            "Dm_Sage_Soul_Zora.pack.zs",
+                            "Npc_Gerudo_Queen_Young.pack.zs",
+                            "Npc_Goron_Yunbo_Sage.pack.zs",
+                            "Npc_Tulin_Sage.pack.zs",
+                            "Npc_Zora_Prince_Sage.pack.zs",
+                            "Sage_Soul_Gerudo.pack.zs",
+                            "Sage_Soul_Goron.pack.zs",
+                            "Sage_Soul_Rito.pack.zs",
+                            "Sage_Soul_Zonau.pack.zs",
+                            "Sage_Soul_Zora.pack.zs"
+                        ]
+                    },
+                    "Sound": {
+                        "Resource": {
+                            "0": "Npc_Tulin_Sage.bars.zs",
+                            "Stream": [
+                                "Npc_Sage_Tulin_SageSkillUse_Mix.bwav"
+                            ]
+                        }
+                    },
+                    "System": {
+                        "Resource": [
+                            "ResourceSizeTable.Product.100.rsizetable.zs",
+                            "ResourceSizeTable.Product.110.rsizetable.zs",
+                            "ResourceSizeTable.Product.111.rsizetable.zs",
+                            "ResourceSizeTable.Product.112.rsizetable.zs"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

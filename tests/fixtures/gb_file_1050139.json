@@ -1,0 +1,27 @@
+{
+    "_idRow": 1050139,
+    "_sFile": "no_glass_mirror_shields.zip",
+    "_nFilesize": 45277,
+    "_tsDateAdded": 1693845055,
+    "_nDownloadCount": 445,
+    "_sDownloadUrl": "https:\/\/gamebanana.com\/dl\/1050139",
+    "_sMd5Checksum": "7e48ba83ff63030ba4a37001424514eb",
+    "_sAnalysisState": "done",
+    "_sAnalysisResult": "ok",
+    "_sAnalysisResultVerbose": "File passed preliminary analysis",
+    "_sAvState": "done",
+    "_sAvResult": "clean",
+    "_bIsArchived": false,
+    "_bHasContents": true,
+    "_aArchiveFileTree": {
+        "No Glass Mirror Shields": {
+            "romfs": {
+                "Model": [
+                    "Weapon_Shield_MMMS.Weapon_Shield_MMMS.bfres.mc",
+                    "Weapon_Shield_OoTCMS.Weapon_Shield_OoTCMS.bfres.mc",
+                    "Weapon_Shield_OoTMS.Weapon_Shield_OoTMS.bfres.mc"
+                ]
+            }
+        }
+    }
+}
