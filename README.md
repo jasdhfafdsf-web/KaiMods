@@ -53,7 +53,8 @@ download is the same file.
 
 You need a Switch 2 with kaiHEN and hbmenu.
 
-1. Download `KaiMods-1.0.zip` from the Releases page.
+1. Download the newest release's zip (for example `KaiMods-1.0.1.zip`) from
+   the Releases page.
 2. Copy the `switch` folder from it onto the top level of the SD card,
    merging it with the one there. The app ends up at
    `sdmc:/switch/kaimods/KaiMods.nro`.
