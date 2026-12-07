@@ -11,7 +11,20 @@ checks mods against your own copy's files, so what it offers fits the version
 you have. Dumping first helps but isn't needed (see **Dump for modding**
 below).
 
-![Get mods: GameBanana, sorted by what works with kaiHEN](screenshots/12b-gamebanana.png)
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/01-games.png" alt="Your games"><br><b>Your games</b>: what's dumped, DLC and mods at a glance</td>
+    <td width="50%"><img src="screenshots/12b-gamebanana.png" alt="Get mods"><br><b>Get mods</b>: GameBanana and Nexus Mods, sorted by what works with kaiHEN</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/02-game-page.png" alt="A game's page"><br><b>A game's page</b>: turn mods on and off with one press</td>
+    <td width="50%"><img src="screenshots/07-mod-page.png" alt="A mod's page"><br><b>A mod's page</b>: every file checked, with clear install steps</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/16-files.png" alt="Files"><br><b>Files</b>: SD card, USB drives, your PC and your phone</td>
+    <td width="50%"><img src="screenshots/18d-games-light.png" alt="Light mode"><br><b>Dark or light</b>, a picture as the background, and touch everywhere</td>
+  </tr>
+</table>
 
 ## What it does to your console
 
