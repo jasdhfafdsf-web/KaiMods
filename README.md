@@ -53,7 +53,7 @@ download is the same file.
 
 You need a Switch 2 with kaiHEN and hbmenu.
 
-1. Download the newest release's zip (for example `KaiMods-1.0.1.zip`) from
+1. Download the newest release's zip (for example `KaiMods-1.0.2.zip`) from
    the Releases page.
 2. Copy the `switch` folder from it onto the top level of the SD card,
    merging it with the one there. The app ends up at
@@ -459,14 +459,13 @@ Prefer no sliding? **Settings, Mode and background, Motion: Reduced**.
 
 ## Smooth
 
-KaiMods draws with the console's GPU and asks for a frame as often as the
-screen shows one: up to 120 a second on a 120 Hz screen. It keeps doing so
-while it's open and in front, even when nothing moves, for 5 minutes after
+KaiMods draws with the console's GPU at 60 frames a second. It keeps doing
+so while it's open and in front, even when nothing moves, for 5 minutes after
 the last change: a resting screen took a tenth of a second to wake up, so a
 page slid a little, stopped, then jumped. The log says how many frames a
-second it got (for example `frames: 120 a second`), so you can see whether
-the console gave it 120. Where the GPU can't start, it draws on the CPU
-instead, looking the same, and only while something moves.
+second it got (for example `frames: 60 a second`). Where the GPU can't start,
+it draws on the CPU instead, looking the same, and only while something
+moves.
 
 ## If the console turns off during an install
 

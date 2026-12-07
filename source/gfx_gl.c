@@ -825,6 +825,7 @@ bool gfxGlSetup(void)
 
 void gfxGlTeardown(void)
 {
+    glFinish();  // Nothing still being drawn with what goes now.
     for (int i = 0; i < GFX_SNAPS; i++)
         snapFree(&g_snaps[i]);
     for (int i = 0; i < TEXTURES; i++) {

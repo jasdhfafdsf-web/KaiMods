@@ -21,10 +21,7 @@ bool gfxInit(void)
         framebufferClose(&g_fb);
         return false;
     }
-#ifdef __SWITCH2__
-    nwindowSetFrameRates(nwindowGetDefault(), 0, 0, true);  // Every refresh: 120 Hz where the screen can.
-#endif
-    return true;
+    return true;  // 60 frames a second, as on the GPU (gfx_gl_switch.c).
 }
 
 void gfxExit(void)

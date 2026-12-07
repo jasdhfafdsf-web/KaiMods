@@ -12,7 +12,7 @@ CC      := gcc
 SRC     := ../source
 OUT     := build
 CFLAGS  := -std=gnu11 -O1 -g -Wall -Wextra -Werror -Wno-format-truncation -I$(SRC) -I../third_party -I$(OUT) \
-           -DKAIMODS_VERSION=\"1.0.1\" -DKAIMODS_WEBP
+           -DKAIMODS_VERSION=\"1.0.2\" -DKAIMODS_WEBP
 SAN     := -fsanitize=address,undefined -fno-omit-frame-pointer
 NORAND  := $(shell setarch $$(uname -m) -R true 2>/dev/null && echo setarch $$(uname -m) -R)
 

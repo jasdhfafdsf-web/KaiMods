@@ -1,8 +1,9 @@
 // The console side of the GPU backend: OpenGL ES 3 through EGL on libnx's
 // default window (OunceVK), at the console's resolution: 1920x1080 handheld,
 // the TV's docked. gfx_gl.c draws the 1920x1080 framebuffer space scaled to it.
-// From KaiPlayer (MIT); KaiMods asks for every refresh of the screen (120 Hz
-// handheld, where the system allows it).
+// From KaiPlayer (MIT), and like it, 60 frames a second: KaiMods asked for
+// 120 Hz before, and quitting with + then crashed on the way back to the
+// homebrew menu.
 #define GFX_AS_GL
 #if (defined(KAIPLAYER_GPU) || defined(KAIMODS_GPU)) && defined(__SWITCH__)
 
@@ -11,16 +12,6 @@
 
 #include "gfx.h"
 #include "gfx_gl.h"
-
-// Every refresh, at the screen's highest rate. EGL's swap interval asks for
-// every 60th of a second (and takes back the 120 Hz request), so this comes
-// after it, each time the surface is made.
-static void everyRefresh(void)
-{
-#ifdef __SWITCH2__
-    nwindowSetFrameRates(nwindowGetDefault(), 0, 0, true);
-#endif
-}
 
 static EGLDisplay g_display = EGL_NO_DISPLAY;
 static EGLContext g_context = EGL_NO_CONTEXT;
@@ -47,7 +38,6 @@ bool gfxInit(void)
         !eglMakeCurrent(g_display, g_surface, g_surface, g_context))
         goto fail;
     eglSwapInterval(g_display, 1);
-    everyRefresh();
     if (gfxGlSetup())
         return true;
 fail:
@@ -55,6 +45,9 @@ fail:
     return false;
 }
 
+// gfxGlTeardown waits for the GPU first: frames go out all the time, so some
+// are still being drawn when + is pressed. The thread's EGL state goes last.
+// The window's display layer is left to libounce's exit, after its GPU driver.
 void gfxExit(void)
 {
     if (g_display == EGL_NO_DISPLAY)
@@ -66,6 +59,7 @@ void gfxExit(void)
     if (g_surface != EGL_NO_SURFACE)
         eglDestroySurface(g_display, g_surface);
     eglTerminate(g_display);
+    eglReleaseThread();
     g_display = EGL_NO_DISPLAY;
     g_context = EGL_NO_CONTEXT;
     g_surface = EGL_NO_SURFACE;
@@ -93,7 +87,6 @@ void gfxEnd(void)
         eglChooseConfig(g_display, attributes, &config, 1, &count);
         g_surface = count ? eglCreateWindowSurface(g_display, config, nwindowGetDefault(), NULL) : EGL_NO_SURFACE;
         eglMakeCurrent(g_display, g_surface, g_surface, g_context);
-        everyRefresh();
     }
 }
 

@@ -3,6 +3,19 @@
 Newest first. Each release has its version and date, then what was added,
 changed and fixed. The version is `APP_VERSION` in the `Makefile`.
 
+## 1.0.2 (2026-12-07)
+
+### Changed
+
+- KaiMods draws at 60 frames a second (it asked for 120 before).
+
+### Fixed
+
+- Pressing **+** goes back to the homebrew menu from every tab. 1.0.1 still
+  crashed on the way back, most often from Files or Settings. KaiMods now
+  waits for the GPU to finish drawing before it closes the screen, and leaves
+  the rest of the screen's shutdown to the system in its usual order.
+
 ## 1.0.1 (2026-12-07)
 
 ### Fixed

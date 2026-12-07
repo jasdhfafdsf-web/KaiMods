@@ -87,9 +87,9 @@ static uint64_t readKeys(void)
 }
 
 // How many frames a second go out (while something moves, and on the GPU
-// while the screen is kept awake): logged a few times, to see whether the
-// 120 Hz screen is used. The screen's own interval isn't asked for: asking
-// opens a display event that libounce closes only at exit, after the GPU.
+// while the screen is kept awake): logged a few times. The screen's own
+// interval isn't asked for: asking opens a display event that libounce
+// closes only at exit, after the GPU.
 static void frameRate(void)
 {
     static uint64_t first, last;
@@ -137,25 +137,6 @@ static bool keepScreenAwake(uint64_t still_ns)
 #else
     (void)still_ns;
     return false;
-#endif
-}
-
-// Quitting closes the screen in an order that leaves nothing for libounce's
-// own exit, which runs after the GPU driver has shut down: KaiMods crashed
-// instead of going back to the homebrew menu while its window still asked
-// for 120 Hz then. The request is taken back while the GPU still draws, and
-// once drawing has stopped, the window's display layer is closed (as
-// libounce's notes say to before the GPU is opened again: the homebrew menu
-// opens it next). The result is logged.
-static void screenExit(void)
-{
-#ifdef __SWITCH2__
-    nwindowSetSwapInterval(nwindowGetDefault(), 1);  // Every 60th of a second: the 120 Hz request goes.
-#endif
-    gfxExit();
-#ifdef __SWITCH2__
-    Result rc = nwindowReleaseVi2Layer(nwindowGetDefault());
-    logLine("exit: screen closed (0x%X)", rc);
 #endif
 }
 
@@ -248,7 +229,8 @@ int main(int argc, char **argv)
     dumpExit();
     galleryUnmount();
     fontExit();
-    screenExit();
+    gfxExit();  // The window's display layer is closed by libounce's exit, after its GPU driver.
+    logLine("exit: screen closed");
     if (net)
         netExit();
     logLine("bye");
