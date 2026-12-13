@@ -12,13 +12,15 @@ CC      := gcc
 SRC     := ../source
 OUT     := build
 CFLAGS  := -std=gnu11 -O1 -g -Wall -Wextra -Werror -Wno-format-truncation -I$(SRC) -I../third_party -I$(OUT) \
-           -DKAIMODS_VERSION=\"1.0.2\" -DKAIMODS_WEBP
+           -DKAIMODS_VERSION=\"1.0.3\" -DKAIMODS_WEBP
 SAN     := -fsanitize=address,undefined -fno-omit-frame-pointer
+# Without sanitizers (MSYS2 on Windows has none): make SAN= UBSAN= NORAND=
+UBSAN   := -fsanitize=undefined
 NORAND  := $(shell setarch $$(uname -m) -R true 2>/dev/null && echo setarch $$(uname -m) -R)
 
-CORE    := util.c ini.c log.c mods.c convert.c unpack.c db.c json.c gallery.c image.c image_impl.c gamefiles.c dumpinfo.c dumpkit.c nexus.c compat.c checker.c files.c touch.c phone.c qr.c select.c
+CORE    := util.c cores.c ini.c log.c mods.c convert.c unpack.c db.c json.c gallery.c image.c image_impl.c gamefiles.c dumpinfo.c dumpkit.c nexus.c compat.c checker.c files.c touch.c phone.c qr.c select.c xferlog.c
 TLSLIBS := -lmbedtls -lmbedx509 -lmbedcrypto
-UI      := app.c ui.c gfx.c font.c loader.c ftpd.c
+UI      := app.c ui.c gfx.c font.c loader.c ftpd.c buildstamp.c
 
 .PHONY: all test preview real live tlslive clean
 
@@ -27,10 +29,10 @@ all: test preview
 $(OUT):
 	mkdir -p $(OUT)
 
-$(OUT)/test_core: test_core.c test_net.c test_gallery.c test_tls.c test_dumpkit.c test_nexus.c test_compat.c test_files.c test_phone.c check.h \
+$(OUT)/test_core: test_core.c test_net.c test_gallery.c test_tls.c test_dumpkit.c test_nexus.c test_compat.c test_files.c test_phone.c test_xferlog.c check.h \
                   $(addprefix $(SRC)/,$(CORE) tls.c loader.c) | $(OUT)
 	$(CC) $(CFLAGS) $(SAN) -DKAIMODS_NO_NET test_core.c test_net.c test_gallery.c test_tls.c test_dumpkit.c \
-	    test_nexus.c test_compat.c test_files.c test_phone.c $(addprefix $(SRC)/,$(CORE) tls.c loader.c) -larchive $(TLSLIBS) -lwebp -lm -lpthread -o $@
+	    test_nexus.c test_compat.c test_files.c test_phone.c test_xferlog.c $(addprefix $(SRC)/,$(CORE) tls.c loader.c) -larchive $(TLSLIBS) -lwebp -lm -lpthread -o $@
 
 test: $(OUT)/test_core
 	$(NORAND) ./$(OUT)/test_core
@@ -43,7 +45,7 @@ $(OUT)/font_bold_ttf.c: ../data/font_bold.ttf tools.py | $(OUT)
 
 $(OUT)/preview: preview.c preview_platform.c $(addprefix $(SRC)/,$(CORE) $(UI)) $(OUT)/font_regular_ttf.c \
                 $(OUT)/font_bold_ttf.c | $(OUT)
-	$(CC) $(CFLAGS) -fsanitize=undefined -DKAIMODS_PREVIEW -DKAIMODS_NO_NET preview.c preview_platform.c \
+	$(CC) $(CFLAGS) $(UBSAN) -DKAIMODS_PREVIEW -DKAIMODS_NO_NET preview.c preview_platform.c \
 	    $(addprefix $(SRC)/,$(CORE) $(UI)) $(OUT)/font_regular_ttf.c $(OUT)/font_bold_ttf.c \
 	    -larchive -lwebp -lm -lpthread -o $@
 
@@ -67,7 +69,7 @@ real: $(OUT)/realmods
 LIVECHECK := db.c json.c util.c log.c convert.c mods.c ini.c gamefiles.c
 
 $(OUT)/livecheck: livecheck.c $(addprefix $(SRC)/,$(LIVECHECK)) | $(OUT)
-	$(CC) $(CFLAGS) -fsanitize=undefined -DKAIMODS_NO_NET livecheck.c $(addprefix $(SRC)/,$(LIVECHECK)) -lm -o $@
+	$(CC) $(CFLAGS) $(UBSAN) -DKAIMODS_NO_NET livecheck.c $(addprefix $(SRC)/,$(LIVECHECK)) -lm -o $@
 
 live: $(OUT)/livecheck
 	./$(OUT)/livecheck parse $(LIVE)
@@ -83,7 +85,7 @@ tlslive: $(OUT)/tlslive
 
 # KaiMods' catalog: GameBanana files checked with the converter (tools/catalog/README.md).
 $(OUT)/catalog: catalog.c $(addprefix $(SRC)/,$(REAL)) | $(OUT)
-	$(CC) $(CFLAGS) -fsanitize=undefined -DKAIMODS_NO_NET catalog.c $(addprefix $(SRC)/,$(REAL)) -larchive -lm \
+	$(CC) $(CFLAGS) $(UBSAN) -DKAIMODS_NO_NET catalog.c $(addprefix $(SRC)/,$(REAL)) -larchive -lm \
 	    -lpthread -o $@
 
 clean:

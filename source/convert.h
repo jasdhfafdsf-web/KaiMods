@@ -28,7 +28,7 @@ typedef struct {
     char folder[17];       // kaiHEN folder ID of the game ("0100f2c0115b6000").
     char version[24];      // The game's version ("1.0.0"), "" if unknown.
     char build_id[65];     // Its main code's build ID in hex, "" if unknown.
-    const GameFiles *files;  // The game's own data files (a DumpTruck dump of this version), or NULL:
+    const GameFiles *files;  // The game's own data files (a dump of this version), or NULL:
                              // mods are then checked against them (compatOfPaths).
 } ConvGame;
 
@@ -53,6 +53,7 @@ typedef struct {
     int file_count, file_cap;
     int skipped_pc;        // .dll, .exe, .asi: PC programs
     int skipped_tkcl;      // TotK Mod Manager packages
+    int skipped_wiiu;      // Wii U (Cemu) files: content/ or aoc/ before the game's data folders
     int skipped_cheats;
     int skipped_npdm;
     bool pc_regulation;    // An Elden Ring regulation.bin (PC balance data)
@@ -78,7 +79,7 @@ bool convOptionsOverlap(const ConvPlan *plan, int a, int b);
 // changes if the list names none of the plan's options.
 void convPickParts(ConvPlan *plan, const char *parts);
 // How a plan's data files (the selected parts) compare with the game's own
-// files, from a DumpTruck dump.
+// files, from a KaiMods dump.
 typedef struct {
     int files;        // Data files checked.
     int replaces;     // The game has a file at that path.

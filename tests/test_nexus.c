@@ -29,21 +29,32 @@ static bool isJson(const char *text)
 static void testRequests(void)
 {
     char body[4096];
-    CHECK(nxModsBody(body, sizeof(body), "legendofzeldatearsofthekingdom", "", NX_SORT_ENDORSED, 0, 20, false));
+    CHECK(nxModsBody(body, sizeof(body), "legendofzeldatearsofthekingdom", "", NX_SORT_ENDORSED, 0, 20, false, NULL));
     CHECK(isJson(body));
     CHECK(strstr(body, "\"gameDomainName\":[{\"value\":\"legendofzeldatearsofthekingdom\",\"op\":\"EQUALS\"}]"));
     CHECK(strstr(body, "{\"endorsements\":{\"direction\":\"DESC\"}}"));
     CHECK(strstr(body, "\"adultContent\":[{\"value\":false"));
     CHECK(!strstr(body, "\"name\":[{"));  // No search: no name filter.
     // A search: quotes and backslashes escaped, ordered by relevance.
-    CHECK(nxModsBody(body, sizeof(body), "skyrim", "sw\"ord\\ 60", NX_SORT_DOWNLOADS, 40, 20, true));
+    CHECK(nxModsBody(body, sizeof(body), "skyrim", "sw\"ord\\ 60", NX_SORT_DOWNLOADS, 40, 20, true, NULL));
     CHECK(isJson(body));
     CHECK(strstr(body, "\"value\":\"sw\\\"ord\\\\ 60\",\"op\":\"WILDCARD\""));
     CHECK(strstr(body, "relevance") && !strstr(body, "adultContent\":["));
     CHECK(strstr(body, "\"o\":40,\"c\":20"));
-    CHECK(nxModsBody(body, sizeof(body), "x", NULL, NX_SORT_UPDATED, 0, 20, false) && strstr(body, "updatedAt"));
-    CHECK(nxModsBody(body, sizeof(body), "x", NULL, NX_SORT_NEWEST, 0, 20, false) && strstr(body, "createdAt"));
-    CHECK(!nxModsBody(body, 50, "x", NULL, 0, 0, 20, false));  // Too small: refused, not cut.
+    CHECK(nxModsBody(body, sizeof(body), "x", NULL, NX_SORT_UPDATED, 0, 20, false, NULL) && strstr(body, "updatedAt"));
+    CHECK(nxModsBody(body, sizeof(body), "x", NULL, NX_SORT_NEWEST, 0, 20, false, NULL) && strstr(body, "createdAt"));
+    CHECK(!nxModsBody(body, 50, "x", NULL, 0, 0, 20, false, NULL));  // Too small: refused, not cut.
+    // One category: by its name, as Nexus' filter takes it; every mod's category is asked for.
+    CHECK(nxModsBody(body, sizeof(body), "eldenring", "", NX_SORT_ENDORSED, 0, 20, false, "User \"Interface\""));
+    CHECK(isJson(body) && strstr(body, "\"categoryName\":[{\"value\":\"User \\\"Interface\\\"\",\"op\":\"EQUALS\"}]"));
+    CHECK(strstr(body, "modCategory { name }"));
+    CHECK(nxModsBody(body, sizeof(body), "eldenring", "", NX_SORT_ENDORSED, 0, 20, false, "") &&
+          !strstr(body, "categoryName"));
+    // The game's categories: its mods' facets (adult mods left out, as the lists leave them out).
+    CHECK(nxCategoriesBody(body, sizeof(body), "eldenring") && isJson(body));
+    CHECK(strstr(body, "facets: {categoryName: []}") && strstr(body, "\"value\":\"eldenring\"") &&
+          strstr(body, "\"adultContent\":[{\"value\":false"));
+    CHECK(!nxCategoriesBody(body, 40, "eldenring"));
     CHECK(nxModBody(body, sizeof(body), 5363, 3) && isJson(body));
     CHECK(strstr(body, "\"m\":\"3\",\"g\":\"5363\""));
     CHECK(nxGamesBody(body, sizeof(body), "Tears of the Kingdom") && isJson(body));
@@ -123,6 +134,32 @@ static void testAnswers(void)
     CHECK(strstr(p->text, ">>_CHANGELOG") != NULL);
     CHECK(strstr(p->text, "atmosphere\\contents\\0100F2C0115B6000") != NULL);
     CHECK(strstr(p->text, "\xE2\x80\xA2 Initial release.") != NULL);
+    free(json);
+
+    // Categories (saved answers): Elden Ring's ten biggest, the most mods first; Tears of the Kingdom's one.
+    json = nxFixture("nx_cats_er.json", &size);
+    DbCategory cats[DB_CATEGORIES_MAX];
+    CHECK(nxParseCategories(json, size, cats, DB_CATEGORIES_MAX, &count) && count == 10);
+    CHECK_STR(cats[0].name, "Armour");
+    CHECK(cats[0].count == 2046 && cats[0].id == 0);
+    CHECK_STR(cats[1].name, "Gameplay");
+    CHECK_STR(cats[9].name, "Magic");
+    for (int i = 1; i < count; i++)
+        CHECK(cats[i - 1].count >= cats[i].count);
+    CHECK(nxParseCategories(json, size, cats, 3, &count) && count == 3);
+    free(json);
+    json = nxFixture("nx_cats.json", &size);
+    CHECK(nxParseCategories(json, size, cats, DB_CATEGORIES_MAX, &count) && count == 1);
+    CHECK_STR(cats[0].name, "Miscellaneous");
+    free(json);
+    CHECK(!nxParseCategories("{\"data\":null}", 13, cats, DB_CATEGORIES_MAX, &count) && count == 0);
+    // A list asked for one category: each mod's category comes with it.
+    json = nxFixture("nx_mods_gameplay.json", &size);
+    DbMod *some = calloc(20, sizeof(DbMod));
+    CHECK(some && nxParseMods(json, size, some, 20, &count, &total) && count == 5 && total == 1686);
+    for (int i = 0; some && i < count; i++)
+        CHECK_STR(some[i].category, "Gameplay");
+    free(some);
     free(json);
 
     // A mod that isn't there: errors and no data.

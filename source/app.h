@@ -26,8 +26,11 @@ enum {
     K_DOWN = 1 << 11,
     K_LEFT = 1 << 12,
     K_RIGHT = 1 << 13,
+    K_RUP = 1 << 14,    // The right stick pushed up or down: scrolls lists and pages.
+    K_RDOWN = 1 << 15,
     K_QUIT = 1 << 30,  // The system asks the app to close.
 };
+#define K_RSTICK (K_RUP | K_RDOWN)
 
 typedef struct App App;
 

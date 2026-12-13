@@ -35,8 +35,11 @@ void nxHeaders(char *out, size_t size, const char *api_key);
 
 // GraphQL bodies (JSON) for netFetchTextEx's post_json.
 bool nxGamesBody(char *out, size_t size, const char *name);
+// category: one of the game's categories by name (nxCategoriesBody), or NULL/"" for every one.
 bool nxModsBody(char *out, size_t size, const char *domain, const char *query, int sort, int offset, int count,
-                bool adult);
+                bool adult, const char *category);
+// The game's categories and how many mods each has (its mods' facets).
+bool nxCategoriesBody(char *out, size_t size, const char *domain);
 bool nxModBody(char *out, size_t size, int game_id, int mod_id);
 // v1 addresses.
 void nxDownloadLinkUrl(char *out, size_t size, const char *domain, int mod_id, int file_id);
@@ -47,6 +50,8 @@ void nxModPageUrl(char *out, size_t size, const char *domain, int mod_id);
 // Answers. False if it isn't one (or the server sent errors).
 bool nxParseGames(const char *json, size_t size, NxGame *out, int max, int *count);
 bool nxParseMods(const char *json, size_t size, DbMod *out, int max, int *count, int *total);
+// nxCategoriesBody's answer: the most mods first (at most max).
+bool nxParseCategories(const char *json, size_t size, DbCategory *out, int max, int *count);
 // A mod and its files. Files are ordered main files first, newest first,
 // old and archived ones last; each one's fit is worked out for game_version.
 bool nxParseProfile(const char *json, size_t size, const char *domain, const char *game_version, DbProfile *out);

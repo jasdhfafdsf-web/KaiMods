@@ -505,7 +505,8 @@ void netAddress(char *out, size_t size)
     out[0] = '\0';
 #ifdef __SWITCH__
     struct in_addr ip = {.s_addr = (in_addr_t)gethostid()};
-    if (ip.s_addr && ip.s_addr != htonl(INADDR_LOOPBACK))
+    // No network: 0, or the loopback address (seen in either byte order).
+    if (ip.s_addr && ip.s_addr != htonl(INADDR_LOOPBACK) && ip.s_addr != INADDR_LOOPBACK)
         snprintf(out, size, "%s", inet_ntoa(ip));
 #else
     snprintf(out, size, "127.0.0.1");

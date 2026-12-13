@@ -31,5 +31,42 @@ void selectParseWant(const char* text, WantList* out);
 
 bool selectWanted(const WantList* want, const char* path);
 
+// What someone typed on the console as patterns, added to out (not cleared;
+// one already there isn't added again): several separated by ',' or ';'.
+// With a '/', a path from the RomFS root ("Pack/Actor/" is a folder); without
+// one, found anywhere in a file's path: a word alone ("zonai") is any path
+// holding it, and '*' or '?' keep their meaning ("*.bfres"). Every pattern
+// starts with '/', as selectParseWant reads it back. Returns how many were added.
+int selectFromInput(const char* input, WantList* out);
+
+// How many files of a romfs_list.txt ("size<TAB>path" lines, '#' comments)
+// the list matches; *bytes (may be NULL) gets their size together.
+int selectCountList(const WantList* want, const char* list_text, long long* bytes);
+
 // path starts with '/'.
 bool selectDefault(const char* path, int64_t size);
+
+// What's right inside one folder of a romfs_list.txt, for picking files from
+// a list: a folder (with the files below it) or a file.
+#define SELECT_NAME_SIZE 256
+typedef struct {
+    char name[SELECT_NAME_SIZE];
+    bool folder;
+    int files;        // A folder: the files anywhere below it. A file: 1.
+    long long bytes;  // Their size together.
+} SelectEntry;
+
+// The folders and files right inside folder ("/" or "/Pack/Actor/", ending in
+// '/') of a romfs_list.txt text: folders first, then files, each by name (case
+// ignored). Returns how many went into out (at most max); *total (may be NULL)
+// gets how many there are.
+int selectListFolder(const char* list_text, const char* folder, SelectEntry* out, int max, int* total);
+
+// Picks a file ("/Pack/a.zs") or a whole folder ("/Pack/", ending in '/'), or
+// unpicks it if it's picked. A folder picked takes the place of the picks
+// inside it. Returns true if it's picked now (false: unpicked, or no room).
+bool selectToggle(WantList* want, const char* path);
+
+// 2: path is picked; 1: a folder it's in is; 0: neither. Typed patterns
+// (selectFromInput) aren't matched here: selectWanted says what they copy.
+int selectPicked(const WantList* want, const char* path);

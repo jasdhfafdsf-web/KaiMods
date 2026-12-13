@@ -18,6 +18,7 @@ enum {
     K_IPS,         // inner: the .ips/.ips32's name
     K_ROMFS_BIN,
     K_EXEFS_NSP,
+    K_NRO,         // inner: an nro_patches .ips/.ips32's name (named by the NRO's build ID)
 };
 
 struct ConvFile {
@@ -179,6 +180,7 @@ static const char *optionDisplayName(const Parts *prefix, char *title_hint)
             continue;
         }
         if (!strcasecmp(c, "atmosphere") || !strcasecmp(c, "contents") || !strcasecmp(c, "exefs_patches") ||
+            !strcasecmp(c, "nro_patches") ||
             !strcasecmp(c, "sd") || !strcasecmp(c, "sdcard") || !strcasecmp(c, "sd card") ||
             !strcasecmp(c, "kaihen") || !strcasecmp(c, "titles") || !strcasecmp(c, "mods") || !strcasecmp(c, "mod") ||
             !strcasecmp(c, "game"))
@@ -243,6 +245,7 @@ static bool addFile(ConvPlan *plan, const char *rel, const char *prefix, const c
     o->bytes += size;
     o->kinds |= kind == K_ROMFS || kind == K_ROMFS_BIN ? MOD_KIND_ROMFS
               : kind == K_EXEFS || kind == K_EXEFS_NSP ? MOD_KIND_EXEFS
+              : kind == K_NRO                          ? MOD_KIND_NRO_IPS
                                                       : MOD_KIND_IPS;
     return true;
 }
@@ -329,6 +332,14 @@ static bool analyzeOne(const char *full, const char *rel, long long size, void *
             plan->skipped_cheats++;
             return true;
         }
+        // NRO patches (nro_patches/<name>/<BUILD ID>.ips, or straight in nro_patches/): kaiHEN
+        // applies them to the game's NRO with that build ID, not to its code.
+        if (!strcasecmp(p.part[i], "nro_patches") && (i + 1 == p.count - 1 || i + 2 == p.count - 1) &&
+            (strEndsWithCase(name, ".ips") || strEndsWithCase(name, ".ips32"))) {
+            joinPrefix(&p, p.count - 1, prefix, sizeof(prefix));
+            c->ok = addFile(plan, rel, prefix, name, K_NRO, size);
+            return c->ok;
+        }
         if (!strcasecmp(p.part[i], "exefs_patches") && i + 2 == p.count - 1 &&
             (strEndsWithCase(name, ".ips") || strEndsWithCase(name, ".ips32"))) {
             joinPrefix(&p, i + 2, prefix, sizeof(prefix));
@@ -345,6 +356,19 @@ static bool analyzeOne(const char *full, const char *rel, long long size, void *
         joinPrefix(&p, p.count - 1, prefix, sizeof(prefix));
         c->ok = addFile(plan, rel, prefix, name, name[0] == 'r' ? K_ROMFS_BIN : K_EXEFS_NSP, size);
         return c->ok;
+    }
+    // The Wii U game's layout (Cemu, BCML .bnp for Wii U): content/Pack/..., aoc/0010/...
+    // Its files are big-endian: the Switch game can't read them.
+    // Also any folder named after a Wii U title ID (00050000...).
+    for (int i = 0; i < p.count - 1; i++) {
+        bool wiiu_id = strlen(p.part[i]) == 16 && !strncmp(p.part[i], "00050000", 8);
+        bool data = i > 0 && isRomfsDir(p.part[i]);
+        bool after_content = data && (!strcasecmp(p.part[i - 1], "content") || !strcasecmp(p.part[i - 1], "aoc") ||
+                                      (i > 1 && !strcasecmp(p.part[i - 2], "aoc") && strlen(p.part[i - 1]) == 4));
+        if (wiiu_id || after_content) {
+            plan->skipped_wiiu++;
+            return true;
+        }
     }
     // A bare romfs: the first folder that is one of the game's data folders.
     for (int i = 0; i < p.count - 1; i++) {
@@ -378,6 +402,7 @@ static void destOf(const ConvFile *f, char *out, size_t size)
     case K_EXEFS: snprintf(out, size, "exefs/%s", f->inner); break;
     case K_PCHTXT:
     case K_IPS: snprintf(out, size, "exefs_patches/%s", f->inner); break;
+    case K_NRO: snprintf(out, size, "nro_patches/%s", f->inner); break;
     case K_ROMFS_BIN: snprintf(out, size, "romfs.bin"); break;
     default: snprintf(out, size, "exefs.nsp"); break;
     }
@@ -556,7 +581,8 @@ bool convUsable(const ConvPlan *plan, char *why, size_t why_size)
     why[0] = '\0';
     if (!plan->option_count) {
         snprintf(why, why_size, "%s",
-                 plan->skipped_tkcl ? "needs a PC tool (TotK Mod Manager)"
+                 plan->skipped_wiiu ? "made for Wii U (Cemu), not Switch"
+                 : plan->skipped_tkcl ? "needs a PC tool (TotK Mod Manager)"
                  : plan->skipped_pc ? "a PC mod"
                                     : "nothing the Switch can load");
         return false;
@@ -596,13 +622,17 @@ static void skippedText(const ConvPlan *plan, bool regulation, char *out, size_t
     } while (0)
     if (plan->skipped_pc)
         ADD("%sLeft out %d PC file%s.", at ? " " : "", plan->skipped_pc, plan->skipped_pc == 1 ? "" : "s");
+    if (plan->skipped_wiiu)
+        ADD("%sLeft out %d Wii U (Cemu) file%s: the Switch game can't read them.", at ? " " : "", plan->skipped_wiiu,
+            plan->skipped_wiiu == 1 ? "" : "s");
     if (plan->skipped_tkcl)
         ADD("%sLeft out a TotK Mod Manager file (it needs a PC). Pick the manual-install file instead.",
             at ? " " : "");
     if (plan->skipped_cheats)
         ADD("%sLeft out cheats (not supported).", at ? " " : "");
     if (plan->pc_regulation && regulation)
-        ADD("%sLeft out a PC regulation.bin (it would break the Switch game).", at ? " " : "");
+        ADD("%sLeaves out regulation.bin (the game keeps a copy in the save: it needs a ready mod folder with an "
+            "undo copy).", at ? " " : "");
 #undef ADD
 }
 
@@ -976,7 +1006,16 @@ bool convBuild(const char *root, const ConvPlan *plan, const ConvGame *game, con
                 snprintf(msg, msg_size, "Writing a patch to the SD card failed");
             continue;
         }
-        if (f->kind == K_IPS) {
+        if (f->kind == K_NRO) {  // Kept as it is: its build ID is the NRO's, not the game's code's.
+            size_t size = 0;
+            char *data = fileRead(src, IPS_MAX, &size);
+            bool valid = data && ((size >= 8 && !memcmp(data, "PATCH", 5)) || (size >= 9 && !memcmp(data, "IPS32", 5)));
+            free(data);
+            if (!valid) {
+                NOTE("%s isn't an IPS patch and was left out.", f->inner);
+                continue;
+            }
+        } else if (f->kind == K_IPS) {
             char id[80];
             strCopy(id, sizeof(id), f->inner);
             char *dot = strchr(id, '.');
@@ -1082,7 +1121,9 @@ bool convBuild(const char *root, const ConvPlan *plan, const ConvGame *game, con
         NOTE("%d file%s left out: %s", left_out_skip, left_out_skip == 1 ? "" : "s",
              info->skip_why && info->skip_why[0] ? info->skip_why : "they don't fit your game version.");
     if (left_out_reg)
-        NOTE("A PC regulation.bin was left out: Switch 2 Elden Ring has its own version of it.");
+        NOTE("regulation.bin was left out. A PC one breaks the Switch game, and the game keeps a copy of any "
+             "one in your save, so a mod installed this way couldn't be taken out again. One made from your own "
+             "game's file goes in a ready mod folder with an undo copy (docs/MAKING_MODS_WITH_AI.md, route B).");
     if (replaced)
         NOTE("%d file%s appeared in more than one chosen part: the later one was used.", replaced,
              replaced == 1 ? "" : "s");

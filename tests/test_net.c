@@ -95,7 +95,39 @@ static void testLists(void)
     CHECK(mods[0].id == 480138);
     CHECK(strstr(mods[0].thumb_url, "images.gamebanana.com") != NULL);
     CHECK(mods[0].likes > 0 && mods[0].category[0]);
+    CHECK_STR(mods[0].category, "Visual Overhaul");  // Its top category (GameBanana's _aRootCategory).
     free(json);
+    // The game's top categories (a saved answer): those with mods, the most first.
+    json = fixture("gb_cats.json", &size);
+    DbCategory cats[DB_CATEGORIES_MAX];
+    int cat_count = 0;
+    CHECK(gbParseCategories(json, size, cats, DB_CATEGORIES_MAX, &cat_count) && cat_count == 11);
+    CHECK_STR(cats[0].name, "Models");
+    CHECK(cats[0].id == 22388 && cats[0].count == 727);
+    CHECK_STR(cats[1].name, "Effects");
+    bool gameplay = false;
+    for (int i = 0; i < cat_count; i++) {
+        gameplay |= !strcmp(cats[i].name, "Gameplay") && cats[i].id == 22865 && cats[i].count == 153;
+        if (i)
+            CHECK(cats[i - 1].count >= cats[i].count);
+    }
+    CHECK(gameplay);
+    CHECK(gbParseCategories(json, size, cats, 4, &cat_count) && cat_count == 4);
+    free(json);
+    const char *odd = "[{\"_idRow\":1,\"_sName\":\"Empty\",\"_nItemCount\":0},"
+                      "{\"_idRow\":2,\"_sName\":\"Old\",\"_nItemCount\":9,\"_bIsObsolete\":true},"
+                      "{\"_idRow\":3,\"_sName\":\"Kept\",\"_nItemCount\":\"4\"}]";
+    CHECK(gbParseCategories(odd, strlen(odd), cats, DB_CATEGORIES_MAX, &cat_count) && cat_count == 1);
+    CHECK(cats[0].id == 3 && cats[0].count == 4);
+    CHECK(!gbParseCategories("{}", 2, cats, DB_CATEGORIES_MAX, &cat_count) && cat_count == 0);
+    char list_url[DB_URL_MAX];
+    gbCategoriesUrl(list_url, sizeof(list_url), 7617);
+    CHECK_STR(list_url, "https://gamebanana.com/apiv11/Mod/Categories?_idGameRow=7617&_sSort=a_to_z&_bShowEmpty=true");
+    gbListUrl(list_url, sizeof(list_url), 7617, "Generic_MostDownloaded", 2, 20, 22865);
+    CHECK_STR(list_url, "https://gamebanana.com/apiv11/Mod/Index?_nPage=2&_nPerpage=20&_aFilters%5BGeneric_Game%5D=7617"
+                        "&_sSort=Generic_MostDownloaded&_aFilters%5BGeneric_Category%5D=22865");
+    gbListUrl(list_url, sizeof(list_url), 7617, "Generic_MostDownloaded", 1, 20, 0);
+    CHECK(!strstr(list_url, "Generic_Category"));
     json = fixture("gb_search.json", &size);
     CHECK(gbParseList(json, size, mods, 60, &count, &total));
     CHECK(count >= 5);
@@ -219,6 +251,21 @@ static void testCatalog(void)
     CHECK(dbCatalogLoad("fixtures/catalog", "0400f5802371e000", "1.0.1", &c));
     CHECK(c.count == 0 && strstr(c.note, "PC mods"));
     dbCatalogFree(&c);
+    // A catalog checked for several versions: each gets only its own files.
+    CHECK(dbCatalogLoad("fixtures/catalog_versions", "0100f2c0115b6000", "1.2.0", &c));
+    CHECK(c.count == 3);  // The mod with a file for 1.0.0 only isn't listed.
+    CHECK_STR(c.version, "1.2.0");
+    CHECK(c.mods[0].file_count == 1 && c.mods[0].files[0].id == 1463515 && c.mods[0].pick);
+    CHECK(c.mods[1].file_count == 1 && c.mods[1].files[0].id == 997373);
+    CHECK(c.mods[2].file_count == 1 && c.mods[2].files[0].id == 1581292 && !c.mods[2].files[0].skip[0]);
+    dbCatalogFree(&c);
+    CHECK(dbCatalogLoad("fixtures/catalog_versions", "0100f2c0115b6000", "1.0.0", &c));
+    CHECK(c.count == 4 && c.mods[0].files[0].id == 1463517);
+    CHECK_STR(c.mods[2].files[0].skip, "romfs/");
+    CHECK(c.mods[3].file_count == 1 && c.mods[3].files[0].id == 1239006);
+    dbCatalogFree(&c);
+    // A version it wasn't checked for: no catalog (the live lists are used).
+    CHECK(!dbCatalogLoad("fixtures/catalog_versions", "0100f2c0115b6000", "1.1.0", &c) && c.count == 0);
     CHECK(dbGameBananaId("0100f2c0115b6000") == 7617);
 }
 

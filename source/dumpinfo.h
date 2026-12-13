@@ -1,12 +1,15 @@
-// What has been dumped of a game: DumpTruck writes it, KaiMods reads it to
-// check mods against the player's own version of the game. It lives next to
-// the dump: sdmc:/kaihen-dump/<PROGRAM ID>/dumptruck.ini. Dumps made before
-// DumpTruck (GameDump, KaiMods 1.0's dumper) are read from their info.txt.
+// What has been dumped of a game: KaiMods' dumper writes it, and KaiMods
+// reads it to check mods against the player's own version of the game. It
+// lives next to the dump: sdmc:/kaihen-dump/<PROGRAM ID>/kaimods-dump.ini.
+// Older dumps are read too: their dumptruck.ini (the name before 1.1), or
+// before that (GameDump, KaiMods 1.0's dumper) their info.txt.
 #pragma once
 
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+
+#include "select.h"
 
 #define DUMP_ROOT "kaihen-dump"
 
@@ -31,3 +34,8 @@ bool dumpInfoLoad(uint64_t program_id, DumpInfo *out);
 bool dumpInfoSave(uint64_t program_id, const DumpInfo *in);
 // The data file list (romfs_list.txt) if it was made for this version.
 bool dumpInfoListFor(uint64_t program_id, const char *version, char *out, size_t size);
+// Adds patterns to the game's want.txt next to its dump (the dumper copies the
+// files they match), each once: what's there already stays, as a want.txt
+// made by hand does (want.txt.txt when that's the one there, as Windows names
+// it). *added gets how many were new. False if it couldn't be written.
+bool dumpWantAdd(uint64_t program_id, const WantList *add, int *added);

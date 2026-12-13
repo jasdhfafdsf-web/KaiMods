@@ -37,6 +37,9 @@
 #include "ui.h"
 #include "unpack.h"
 #include "util.h"
+#include "xferlog.h"
+#include "buildstamp.h"
+#include "cores.h"
 
 #ifndef KAIMODS_VERSION
 #define KAIMODS_VERSION "dev"
@@ -88,6 +91,11 @@ typedef struct {
     char error[300];
     int sort;
     char query[100];
+    DbCategory cats[DB_CATEGORIES_MAX];  // The site's categories for the game (asked with the first page).
+    int cat_count;
+    bool cats_known;
+    int cat;         // The filter's category: 0 every one, else 1 + its index in cats.
+    int cat_listed;  // The category the list was asked for.
 } Feed;
 
 // A line of the Get mods list: an area's heading, or a mod.
@@ -108,6 +116,8 @@ typedef enum {
     MODAL_DETAILS,
     MODAL_MENU,    // A list of choices (items).
     MODAL_FILTER,  // Rows of choices, each picked from its drop-down list (filter).
+    MODAL_QR,      // A mod page's address as a QR code (text: the address).
+    MODAL_CHECKS,  // A list to tick, several at a time (check_row, check_keys).
 } ModalKind;
 #define MENU_MAX 10
 #define FILTER_ROWS_MAX 8
@@ -168,13 +178,23 @@ typedef struct {
     int under_count;
 } Slide;
 
+// MODAL_CHECKS: a row of the list, as drawn.
+typedef struct {
+    const char *label;
+    char sub[120];
+    int state;          // 0 not ticked, 1 ticked with the folder it's in, 2 ticked.
+    Icon icon;
+    const Game *game;   // A game's row: its icon instead.
+    bool opens;         // A folder: A opens it.
+} CheckRow;
+
 typedef struct {
     ModalKind kind;
     char title[160];
     char text[1600];
     Icon icon;
     Color icon_color;
-    const char *yes, *no, *extra;  // Button labels (A, B, X).
+    const char *yes, *no, *extra, *extra2;  // Button labels (A, B, X, Y).
     int sel, top;  // top: MODAL_OPTIONS' and MODAL_PICKER's first row shown.
     Smooth smooth;
     ConvPlan *plan;
@@ -188,6 +208,15 @@ typedef struct {
     void (*changed)(App *app);          // MODAL_FILTER: after each change, so the list behind follows.
     int drop;                           // MODAL_FILTER: 1 + the row whose list is open (0: none).
     int drop_sel;                       // MODAL_FILTER: the choice picked out in that list.
+    int outside;                        // MODAL_FILTER: a tap outside the box (it closes). Set by touch.
+    const char *subs[MENU_MAX];         // MODAL_MENU: a line under each choice (NULL: none).
+    int check_count;                                    // MODAL_CHECKS: its rows,
+    void (*check_row)(App *app, int i, CheckRow *out);  // each as drawn,
+    void (*check_keys)(App *app, uint64_t keys);        // and what A, X, Y, + and B do there.
+    uint64_t check_box_key;             // MODAL_CHECKS: what a tap on a row's box presses.
+    char status[120];                   // MODAL_CHECKS: what's ticked, in a line.
+    const char *hints[10];              // MODAL_CHECKS: its buttons (pairs).
+    int hint_count;
 } Modal;
 
 typedef struct {
@@ -199,6 +228,9 @@ typedef struct {
     int log_count;
     long long done, total;
     uint64_t last_present;
+    uint64_t rate_at;     // A download's speed: measured about once a second from here,
+    long long rate_done;  // when this much was done,
+    double rate;          // in bytes a second (0: not known yet).
 } Task;
 
 // An archive or a folder to install as a mod (Files, Install as mod).
@@ -210,7 +242,7 @@ typedef struct {
 } LocalItem;
 
 // Get mods' filter (ZL): which mods the list shows.
-enum { SHOW_MAYBE, SHOW_WORKS, SHOW_ALL, SHOW_COUNT };  // Works and not sure / works / everything.
+enum { SHOW_MAYBE, SHOW_WORKS, SHOW_ALL, SHOW_COUNT };  // Switch mods and not sure / Switch mods (checked) / everything.
 enum { DLC_ANY, DLC_HIDE, DLC_ONLY, DLC_COUNT };        // Mods that speak of DLC: shown, hidden, only them.
 // Your games' filter (ZL).
 enum { SYS_ANY, SYS_1, SYS_2, SYS_COUNT };
@@ -288,11 +320,16 @@ struct App {
     unsigned rows_changes;     // checkerChanges() when the rows were made.
     Source rows_src;           // The list the rows were made for.
     int auto_pages;            // Pages fetched by themselves to find mods that work.
+    int hidden_waiting;        // Of the mods hidden: still being checked (Switch mods only shows them once known).
     int gb_game_id;
     NxGame nx_game;            // Its game on Nexus (id 0: not known yet).
     unsigned job_gen;     // The newest background request.
-    int sf_version;            // The filter: 1 only mods for the version the game has (0 every version),
-    int sf_show, sf_dlc;       // SHOW_* and DLC_*.
+    int sf_show, sf_dlc;       // The filter: SHOW_* and DLC_* (and each list's category).
+    DbCategory vcats[DB_CATEGORIES_MAX];  // Verified: its mods' categories (the most mods first).
+    int vcat_count;
+    int vcat;                             // Verified's category: 0 every one, else 1 + its index.
+    const char *cat_options[DB_CATEGORIES_MAX + 1];  // The filter's Category choices.
+    char cat_labels[DB_CATEGORIES_MAX][64];
     int hidden;                // Mods the filter leaves out of the list now.
 
     // A mod's page
@@ -303,6 +340,7 @@ struct App {
     Smooth file_px, text_px;
     char (*text_lines)[256];
     char profile_error[300];
+    int files_hidden;  // A mod page's files left out: none of them loads on Switch (Get mods' filter).
     bool page_loading;      // Its files are being checked (live mods).
     bool page_text_loading; // The site's description is coming.
 
@@ -312,7 +350,7 @@ struct App {
     bool nx_premium;
     int nx_key_state;  // 1 checked and good, 0 not checked yet, -1 refused.
 
-    DumpInfo game_dump;  // What DumpTruck dumped of the open game.
+    DumpInfo game_dump;  // What KaiMods dumped of the open game.
 
     // The picture viewer: a folder's pictures, a mod's pictures.
     Image viewer;
@@ -352,14 +390,17 @@ struct App {
 
     // Settings
     int set_sel;
-    int look_sel;                       // Settings > Mode and background: the row picked.
+    int look_sel;                       // Settings > Themes: the row picked.
     int tour_page;                      // The tour: the page on screen.
     int tour_tap;                       // A dot tapped: 1 + its page (0: none). Set by touch.
+    int tour_set;                       // TOUR_WELCOME or TOUR_NEWS (what's new after an update).
     bool light;                         // Light mode (else dark).
-    int wall_dim;                       // Percent of the scrim over the picture.
+    int palette;                        // The theme (UI_THEME_NAMES): 0 the plain greys.
+    int theme_tap;                      // Themes: 1 + the theme tapped (set by touch).
     int tab_pick;                // A tab was tapped: 1 + its index (0: none). Set by touch.
+    int top_pick;                // L or R at the top was tapped: 1 (L) or 2 (R) (0: none). Set by touch.
+    int logo_pick;               // The K at the top left was tapped (back to the Homebrew Menu). Set by touch.
     int src_pick;                // A site's tab was tapped (Get mods): 1 + the site (0: none). Set by touch.
-    int dim_pick;                // The dimming bar was tapped: 1 + the percent (0: none). Set by touch.
     bool calm;                   // Reduce motion: pages fade instead of sliding, lists don't glide on.
     Slide slide;                 // Pages moving (Pages that slide).
     LoaderStatus hen;
@@ -376,9 +417,17 @@ struct App {
     char phone_key[PHONE_KEY_LEN + 1];
     char phone_link[DB_URL_MAX];  // The mod page the phone page offers now.
     char phone_ip[48], phone_qr_key[PHONE_KEY_LEN + 1], phone_url[128];  // What the code was made from.
+    char phone_code[PHONE_CODE_LEN + 1];  // Typed at the short address (a PC).
     uint8_t qr[QR_SIZE_MAX * QR_SIZE_MAX];
     int qr_size;
+    uint8_t link_qr[QR_SIZE_MAX * QR_SIZE_MAX];  // A mod page's address (MODAL_QR).
+    int link_qr_size;
+    bool arrived_sent;  // The phone sent it while a mod's code was shown (Y on its page): it's that mod.
     char arrived_from[32];
+    char dump_typed[256];       // What Choose files was given last (the keyboard starts with it).
+    unsigned xfer_seen;         // The PC's transfer log, read up to this event.
+    XferWatch xfer_watch;       // Whether data is moving over the cable now (the overlay).
+    bool xfer_shown;
     unsigned ftp_stored;        // ftpdStored's count, seen.
     Ini *settings;
 };
@@ -400,6 +449,7 @@ enum {
     SCROLL_LOG,      // Settings: the log.
     SCROLL_OPTIONS,  // A question: a mod's parts.
     SCROLL_PICKER,   // A question: a game.
+    SCROLL_CHECKS,   // A list to tick.
 };
 
 // A list of count rows pitch px apart (the gap after each row included) in
@@ -573,6 +623,8 @@ __attribute__((format(printf, 2, 3))) static void taskSay(App *app, const char *
     }
     strCopy(t->log[t->log_count++], sizeof(t->log[0]), line);
     t->done = t->total = 0;
+    t->rate_at = 0;
+    t->rate = 0;
     t->line[0] = '\0';
     taskPoll(app);
     present(app);
@@ -583,6 +635,19 @@ __attribute__((format(printf, 2, 3))) static void taskSay(App *app, const char *
 static bool taskProgress(App *app, const char *what, long long done, long long total)
 {
     Task *t = &app->task;
+    uint64_t at = app->plat.now_ns();
+    if (total > 0) {
+        // The speed, smoothed: from the bytes of each second or so.
+        if (!t->rate_at || done < t->rate_done) {
+            t->rate_at = at;
+            t->rate_done = done;
+        } else if (at - t->rate_at >= 1000000000ULL) {
+            double now_rate = (double)(done - t->rate_done) * 1e9 / (double)(at - t->rate_at);
+            t->rate = t->rate > 0 ? t->rate * 0.6 + now_rate * 0.4 : now_rate;
+            t->rate_at = at;
+            t->rate_done = done;
+        }
+    }
     t->done = done;
     t->total = total;
     if (what)
@@ -594,6 +659,54 @@ static bool taskProgress(App *app, const char *what, long long done, long long t
         present(app);
     }
     return !t->cancelled;
+}
+
+// A slow step with no progress of its own (reading a game's file list,
+// copying a mod's files) runs on its own thread, so the screen keeps moving
+// instead of freezing. fn must not draw or ask anything.
+typedef struct {
+    void (*fn)(void *);
+    void *arg;
+    int done;
+} Aside;
+
+#ifndef KAIMODS_PREVIEW
+static void *asideMain(void *p)
+{
+    coresMoveWorker();
+    Aside *a = p;
+    a->fn(a->arg);
+    __atomic_store_n(&a->done, 1, __ATOMIC_RELEASE);
+    return NULL;
+}
+#endif
+
+static void taskAside(App *app, void (*fn)(void *), void *arg)
+{
+#ifndef KAIMODS_PREVIEW
+    Aside a = {fn, arg, 0};
+    pthread_t thread;
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setstacksize(&attr, 512 * 1024);
+    bool started = pthread_create(&thread, &attr, asideMain, &a) == 0;
+    pthread_attr_destroy(&attr);
+    if (started) {
+        while (!__atomic_load_n(&a.done, __ATOMIC_ACQUIRE)) {
+            uint64_t now = app->plat.now_ns();
+            if (now - app->task.last_present > 16000000ULL) {
+                app->task.last_present = now;
+                present(app);
+            } else {
+                usleep(2000);
+            }
+        }
+        pthread_join(thread, NULL);
+        return;
+    }
+#endif
+    (void)app;
+    fn(arg);
 }
 
 // ---------------------------------------------------------------- modals
@@ -610,6 +723,9 @@ static void modalReset(App *app, ModalKind kind, const char *title, const char *
 }
 
 static void handleModal(App *app, uint64_t keys);
+static void phonePoll(App *app);
+enum { TOUR_WELCOME, TOUR_NEWS };  // The tours (App's tour_set).
+static void tourOpen(App *app, int set);
 
 // Runs a modal until it's answered. Returns its result.
 static int modalRun(App *app)
@@ -626,6 +742,15 @@ static int modalRun(App *app)
         }
         if (keys)
             handleModal(app, keys);
+        if (m->kind == MODAL_QR && !m->done) {
+            // A mod's code: the phone may send the file now. Once it's in, the box closes and it installs.
+            phonePoll(app);
+            if (app->arrived[0]) {
+                app->arrived_sent = true;
+                m->result = 1;
+                m->done = true;
+            }
+        }
         present(app);
     }
     int result = m->result;
@@ -725,6 +850,7 @@ static void modsLoadRun(ModsLoad *l)
 #ifndef KAIMODS_PREVIEW
 static void *modsLoadMain(void *arg)
 {
+    coresMoveWorker();
     modsLoadRun(arg);
     __atomic_store_n(&((ModsLoad *)arg)->done, 1, __ATOMIC_RELEASE);
     return NULL;
@@ -1359,8 +1485,7 @@ static const char *const GF_DUMP[GDUMP_COUNT] = {"Any", "Ready to mod", "Dump ag
 static const char *const GF_VERSION[GVER_COUNT] = {"Any", "Updated", "Base version only"};
 static const char *const GF_MODS[GMODS_COUNT] = {"Any", "Has mods", "Mods turned on"};
 static const char *const GF_SORT[GSORT_COUNT] = {"Running first, A to Z", "A to Z", "Most mods"};
-static const char *const SF_VERSION[2] = {"Every version", "Only your version"};
-static const char *const SF_SHOW[SHOW_COUNT] = {"Works and not sure", "Works only", "Everything"};
+static const char *const SF_SHOW[SHOW_COUNT] = {"Switch mods and not sure", "Switch mods only", "Everything"};
 static const char *const SF_DLC[DLC_COUNT] = {"Any", "Hide DLC mods", "Only DLC mods"};
 
 static int clampChoice(long long v, int count, int fallback)
@@ -1368,7 +1493,8 @@ static int clampChoice(long long v, int count, int fallback)
     return v >= 0 && v < count ? (int)v : fallback;
 }
 
-// settings.ini: games_filter=system,dlc,dump,version,mods,sort  games_name=...  mods_filter=version,show,dlc
+// settings.ini: games_filter=system,dlc,dump,version,mods,sort  games_name=...  mods_filter=0,show,dlc
+// (mods_filter's first number was 1.0's version choice: every version is shown since 1.1).
 static void loadFilters(App *app)
 {
     int g[6] = {0, 0, 0, 0, 0, 0};
@@ -1380,11 +1506,11 @@ static void loadFilters(App *app)
     app->gf_mods = clampChoice(g[4], GMODS_COUNT, GMODS_ANY);
     app->gf_sort = clampChoice(g[5], GSORT_COUNT, GSORT_LIST);
     strCopy(app->gf_name, sizeof(app->gf_name), iniGet(app->settings, "games_name"));
-    // Get mods: only mods for the player's version, that work or may, unless changed.
-    int m[3] = {1, SHOW_MAYBE, DLC_ANY};
+    // Get mods: only mods checked to work on Switch, unless changed. (The first
+    // number is the format: 0 was 1.0's, whose "show" now starts at Switch mods only.)
+    int m[3] = {1, SHOW_WORKS, DLC_ANY};
     sscanf(iniGet(app->settings, "mods_filter"), "%d,%d,%d", &m[0], &m[1], &m[2]);
-    app->sf_version = clampChoice(m[0], 2, 1);
-    app->sf_show = clampChoice(m[1], SHOW_COUNT, SHOW_MAYBE);
+    app->sf_show = m[0] < 1 ? SHOW_WORKS : clampChoice(m[1], SHOW_COUNT, SHOW_WORKS);
     app->sf_dlc = clampChoice(m[2], DLC_COUNT, DLC_ANY);
 }
 
@@ -1395,7 +1521,7 @@ static void saveFilters(App *app)
              app->gf_mods, app->gf_sort);
     iniSet(app->settings, "games_filter", text);
     iniSet(app->settings, "games_name", app->gf_name);
-    snprintf(text, sizeof(text), "%d,%d,%d", app->sf_version, app->sf_show, app->sf_dlc);
+    snprintf(text, sizeof(text), "1,%d,%d", app->sf_show, app->sf_dlc);
     iniSet(app->settings, "mods_filter", text);
     saveSettings(app);
 }
@@ -1543,6 +1669,23 @@ static bool mentionsDlc(const DbMod *m)
     return false;
 }
 
+// Where a verdict puts a mod in Get mods' lists. A mod made for another
+// version isn't held against it (since 1.1): it's "not sure", and its chip
+// still says Other version.
+static CompatArea listArea(Compat v)
+{
+    return v == COMPAT_OTHER ? AREA_CHECKING : compatArea(v);
+}
+
+// The category Get mods' filter picked for the list on screen ("" for every one).
+static const char *pickedCategory(const App *app)
+{
+    if (app->src == SRC_VERIFIED)
+        return app->vcat > 0 && app->vcat <= app->vcat_count ? app->vcats[app->vcat - 1].name : "";
+    const Feed *f = &app->feed[siteOf(app->src)];
+    return f->cat > 0 && f->cat <= f->cat_count ? f->cats[f->cat - 1].name : "";
+}
+
 // Whether Get mods' filter lets a mod through (v: its verdict, done: known yet).
 static bool filterKeeps(const App *app, const DbMod *m, Compat v, bool done)
 {
@@ -1550,11 +1693,14 @@ static bool filterKeeps(const App *app, const DbMod *m, Compat v, bool done)
         return false;
     if (app->sf_dlc == DLC_ONLY && !mentionsDlc(m))
         return false;
+    // The category: the sites send only that category's mods (but a search on
+    // GameBanana can't ask for one: those are left out here, by their category).
+    const char *cat = pickedCategory(app);
+    if (cat[0] && m->category[0] && strcasecmp(m->category, cat) != 0)
+        return false;
     if (!done)
         return app->sf_show != SHOW_WORKS;  // Still being checked.
-    if (app->sf_version && v == COMPAT_OTHER)
-        return false;
-    CompatArea a = compatArea(v);
+    CompatArea a = listArea(v);
     if (app->sf_show == SHOW_WORKS)
         return a == AREA_WORKS;
     if (app->sf_show == SHOW_MAYBE)
@@ -1570,6 +1716,7 @@ static void buildRows(App *app)
     int old_sel = app->store_sel;
     app->row_count = 0;
     app->hidden = 0;
+    app->hidden_waiting = 0;
     app->rows_changes = checkerChanges();
     app->rows_src = app->src;
     if (app->src == SRC_VERIFIED) {
@@ -1587,10 +1734,11 @@ static void buildRows(App *app)
         for (int i = 0; area_of && i < f->count; i++) {
             Compat v = COMPAT_UNCHECKED;
             bool done = checkerGet(site, f->results[i].id, &v, NULL, 0);
-            area_of[i] = done ? compatArea(v) : AREA_CHECKING;
+            area_of[i] = done ? listArea(v) : AREA_CHECKING;
             if (!filterKeeps(app, &f->results[i], v, done)) {
                 area_of[i] = (CompatArea)-1;  // Left out.
                 app->hidden++;
+                app->hidden_waiting += !done;
                 continue;
             }
             counts[area_of[i]]++;
@@ -1628,6 +1776,37 @@ static void buildRows(App *app)
         storeScroll(app);
 }
 
+static void restartList(App *app);
+
+// A filter change: a new category asks the site for that category's mods;
+// anything else sorts what's here again.
+static void modsFilterChanged(App *app)
+{
+    Feed *f = feedOf(app);
+    if (f && f->cat != f->cat_listed)
+        restartList(app);
+    else
+        buildRows(app);
+}
+
+// The categories the filter offers for the list on screen: Verified's from its
+// mods, a site's as it lists them for the game (with how many mods each has).
+static int categoryChoices(App *app, int **value)
+{
+    Feed *f = feedOf(app);
+    const DbCategory *cats = f ? f->cats : app->vcats;
+    int n = f ? f->cat_count : app->vcat_count;
+    *value = f ? &f->cat : &app->vcat;
+    app->cat_options[0] = "Every category";
+    for (int i = 0; i < n && i < DB_CATEGORIES_MAX; i++) {
+        snprintf(app->cat_labels[i], sizeof(app->cat_labels[i]), "%s  (%d)", cats[i].name, cats[i].count);
+        app->cat_options[i + 1] = app->cat_labels[i];
+    }
+    if (**value > n)
+        **value = 0;
+    return n;
+}
+
 static void modsFilter(App *app)
 {
     char text[300];
@@ -1636,13 +1815,42 @@ static void modsFilter(App *app)
              app->sgame && app->sgame->dump_state == DUMP_STATE_READY ? ", and mods are checked against your dump" : "");
     modalReset(app, MODAL_FILTER, "Filter mods", text);
     Modal *m = &app->modal;
-    filterRow(m, "Version", SF_VERSION, 2, &app->sf_version, 1);
-    filterRow(m, "Show", SF_SHOW, SHOW_COUNT, &app->sf_show, SHOW_MAYBE);
+    filterRow(m, "Show", SF_SHOW, SHOW_COUNT, &app->sf_show, SHOW_WORKS);
     filterRow(m, "DLC", SF_DLC, DLC_COUNT, &app->sf_dlc, DLC_ANY);
-    m->changed = buildRows;
+    int *cat = NULL;
+    int cats = categoryChoices(app, &cat);
+    if (cats)  // The site's own categories (none known yet: no line).
+        filterRow(m, "Category", app->cat_options, cats + 1, cat, 0);
+    m->changed = modsFilterChanged;
     modalRun(app);
     saveFilters(app);
     buildRows(app);
+}
+
+// Verified's categories: its mods' (GameBanana's), the most mods first.
+static void catalogCategories(App *app)
+{
+    app->vcat = app->vcat_count = 0;
+    DbCategory all[64];
+    int n = 0;
+    for (int i = 0; i < app->catalog.count; i++) {
+        const char *name = app->catalog.mods[i].mod.category;
+        if (!name[0])
+            continue;
+        int k = 0;
+        while (k < n && strcasecmp(all[k].name, name) != 0)
+            k++;
+        if (k < n) {
+            all[k].count++;
+        } else if (n < 64) {
+            memset(&all[n], 0, sizeof(all[n]));
+            strCopy(all[n].name, sizeof(all[n].name), name);
+            all[n++].count = 1;
+        }
+    }
+    dbSortCategories(all, n);
+    for (int i = 0; i < n && app->vcat_count < DB_CATEGORIES_MAX; i++)
+        app->vcats[app->vcat_count++] = all[i];
 }
 
 // ---------------------------------------------------------------- background requests
@@ -1671,6 +1879,9 @@ typedef struct {
     int sort, page;
     int mod_id;
     bool check_files;  // A live mod's page: check what's inside its files.
+    int cat_id;          // A list of one category: GameBanana's id,
+    char cat_name[48];   // and its name (Nexus asks by name).
+    bool want_cats;      // The site's categories for the game too.
     char files_list[KM_PATH_MAX];  // The game's own files (dumped at this version), or "".
     // The answer
     bool ok;
@@ -1681,6 +1892,9 @@ typedef struct {
     DbMod *mods;
     int got, total;
     DbProfile *profile;
+    DbCategory cats[DB_CATEGORIES_MAX];
+    int cat_count;
+    bool got_cats;
 } Job;
 
 #define JOB_LIST_MAX 60
@@ -1760,7 +1974,7 @@ static void compatFileOf(const DbFile *d, CompatFile *f)
 static void setVerdict(DbFile *f, Compat v, const char *why)
 {
     f->verdict = (int)v;
-    f->usable = v == COMPAT_WORKS ? USE_OK : compatArea(v) == AREA_NO ? USE_NO : USE_UNCHECKED;
+    f->usable = v == COMPAT_WORKS ? USE_OK : listArea(v) == AREA_NO ? USE_NO : USE_UNCHECKED;
     strCopy(f->why, sizeof(f->why), why);
 }
 
@@ -1791,7 +2005,7 @@ static void runGbList(Job *j, NetClient *c)
     if (j->query[0])
         gbSearchUrl(url, sizeof(url), id, j->query, j->page);
     else
-        gbListUrl(url, sizeof(url), id, GB_SORTS[j->sort % 4][0], j->page, 20);
+        gbListUrl(url, sizeof(url), id, GB_SORTS[j->sort % 4][0], j->page, 20, j->cat_id);
     if (!fetchInto(c, url, &r, j->error, sizeof(j->error)))
         return;
     j->mods = calloc(JOB_LIST_MAX, sizeof(DbMod));
@@ -1799,6 +2013,15 @@ static void runGbList(Job *j, NetClient *c)
     if (!j->ok)
         snprintf(j->error, sizeof(j->error), "GameBanana's answer couldn't be read.");
     netResponseFree(&r);
+    // The game's categories, for the filter (once: a failure only leaves the filter without them).
+    if (j->ok && j->want_cats && !g_worker.cancel) {
+        char error[100];
+        gbCategoriesUrl(url, sizeof(url), id);
+        if (fetchInto(c, url, &r, error, sizeof(error))) {
+            j->got_cats = gbParseCategories(r.data, r.size, j->cats, DB_CATEGORIES_MAX, &j->cat_count);
+            netResponseFree(&r);
+        }
+    }
 }
 
 static void runGbPage(Job *j, NetClient *c)
@@ -1955,7 +2178,7 @@ static void runNxList(Job *j, NetClient *c)
     }
     char body[4096], headers[300];
     nxHeaders(headers, sizeof(headers), NULL);
-    if (!nxModsBody(body, sizeof(body), game.domain, j->query, j->sort, (j->page - 1) * 20, 20, false)) {
+    if (!nxModsBody(body, sizeof(body), game.domain, j->query, j->sort, (j->page - 1) * 20, 20, false, j->cat_name)) {
         snprintf(j->error, sizeof(j->error), "The search is too long.");
         return;
     }
@@ -1967,6 +2190,14 @@ static void runNxList(Job *j, NetClient *c)
     if (!j->ok)
         snprintf(j->error, sizeof(j->error), "Nexus Mods' answer couldn't be read.");
     netResponseFree(&r);
+    // The game's categories, for the filter (once).
+    if (j->ok && j->want_cats && !g_worker.cancel && nxCategoriesBody(body, sizeof(body), game.domain)) {
+        char error[100];
+        if (fetchFrom(c, "Nexus Mods", NX_GRAPHQL, body, headers, &r, error, sizeof(error))) {
+            j->got_cats = nxParseCategories(r.data, r.size, j->cats, DB_CATEGORIES_MAX, &j->cat_count);
+            netResponseFree(&r);
+        }
+    }
 }
 
 static void runNxPage(Job *j, NetClient *c)
@@ -2177,6 +2408,12 @@ static void requestMore(App *app)
     strCopy(j.query, sizeof(j.query), f->query);
     j.sort = f->sort;
     j.page = f->page + 1;
+    if (f->cat > 0 && f->cat <= f->cat_count) {
+        j.cat_id = f->cats[f->cat - 1].id;
+        strCopy(j.cat_name, sizeof(j.cat_name), f->cats[f->cat - 1].name);
+    }
+    f->cat_listed = f->cat;
+    j.want_cats = !f->cats_known && j.page == 1;
     f->loading = true;
     f->error[0] = '\0';
     jobStart(app, &j);
@@ -2206,6 +2443,11 @@ static void applyList(App *app, Job *r)
         app->nx_game = r->found_nx;
         rememberNexusGame(app->sgame, &app->nx_game, false);
         checkerTellGame(app);
+    }
+    if (r->got_cats) {
+        memcpy(f->cats, r->cats, sizeof(f->cats));
+        f->cat_count = r->cat_count;
+        f->cats_known = true;
     }
     if (r->ok) {
         if (!f->results)
@@ -2248,6 +2490,19 @@ static void applyPage(App *app, Job *r)
             p->mod.downloads = row.downloads ? row.downloads : p->mod.downloads;
             if (!p->mod.thumb_url[0])
                 strCopy(p->mod.thumb_url, sizeof(p->mod.thumb_url), row.thumb_url);
+            // Files that can't load on Switch (Wii U, PC, nothing kaiHEN loads) aren't
+            // listed, unless the filter shows everything.
+            app->files_hidden = 0;
+            if (app->sf_show != SHOW_ALL) {
+                int kept = 0;
+                for (int i = 0; i < p->file_count; i++) {
+                    if (compatArea((Compat)p->files[i].verdict) == AREA_NO)
+                        app->files_hidden++;
+                    else
+                        p->files[kept++] = p->files[i];
+                }
+                p->file_count = kept;
+            }
             // The first file that works, else the best fit.
             app->file_sel = -1;
             for (int i = 0; i < p->file_count && app->file_sel < 0; i++)
@@ -2331,10 +2586,14 @@ static void openStore(App *app, Game *g, View back)
         app->cat_query[0] = '\0';
         forgetRequests(app);
         for (int s = 0; s < SITE_COUNT; s++) {
-            feedClear(&app->feed[s]);
-            app->feed[s].sort = 0;
-            app->feed[s].query[0] = '\0';
+            Feed *f = &app->feed[s];
+            feedClear(f);
+            f->sort = 0;
+            f->query[0] = '\0';
+            f->cat_count = f->cat = f->cat_listed = 0;  // Another game: its own categories.
+            f->cats_known = false;
         }
+        catalogCategories(app);
         buildOrder(app);
         checkerTellGame(app);
         app->src = app->has_catalog && app->catalog.count ? SRC_VERIFIED : SRC_GAMEBANANA;
@@ -2373,6 +2632,7 @@ static bool pageReset(App *app)
         return false;
     memset(app->profile, 0, sizeof(DbProfile));
     app->profile_error[0] = '\0';
+    app->files_hidden = 0;
     app->file_sel = app->file_top = 0;
     return true;
 }
@@ -2457,6 +2717,49 @@ static bool planNamesGame(const ConvPlan *plan, const Game *g)
     return false;
 }
 
+// installTree's slow steps, each run aside (taskAside) while the screen moves.
+typedef struct {
+    Game *g;
+    ConvGame *cg;
+    const char *root;
+    ConvPlan *plan;
+    char list[KM_PATH_MAX];  // The game's file list (stepFit).
+    ConvFit fit;
+    const ConvInfo *info;    // stepBuild:
+    char *slug, *notes, *msg;
+    size_t slug_size, notes_size, msg_size;
+    bool ok;
+} InstallStep;
+
+// The game's build ID (code patches need it), then what's in the mod.
+static void stepAnalyze(void *p)
+{
+    InstallStep *s = p;
+    gamesBuildId(s->g);
+    strCopy(s->cg->build_id, sizeof(s->cg->build_id), s->g->build_id);
+    s->ok = convAnalyze(s->root, s->cg, s->plan);
+}
+
+// The mod's files against the game's own (a big list for some games).
+static void stepFit(void *p)
+{
+    InstallStep *s = p;
+    static GameFiles gf;
+    s->ok = gameFilesLoad(s->list, s->g->version, &gf);
+    if (s->ok) {
+        convCheckFiles(s->plan, s->cg, &gf, &s->fit);
+        gameFilesFree(&gf);
+    }
+}
+
+// The library mod written (its files copied).
+static void stepBuild(void *p)
+{
+    InstallStep *s = p;
+    s->ok = convBuild(s->root, s->plan, s->cg, s->info, s->slug, s->slug_size, s->notes, s->notes_size, s->msg,
+                      s->msg_size);
+}
+
 // Analyzes root (an unpacked archive or a folder), lets the user choose its
 // parts, builds the library mod and offers to turn it on. Returns the new
 // mod's folder name in slug (when it worked).
@@ -2468,10 +2771,10 @@ static bool installTree(App *app, Game *g, const char *root, const ConvInfo *bas
     strCopy(cg.folder, sizeof(cg.folder), g->folder);
     strCopy(cg.version, sizeof(cg.version), g->version);
     taskSay(app, "Checking what's inside...");
-    gamesBuildId(g);
-    strCopy(cg.build_id, sizeof(cg.build_id), g->build_id);
     static ConvPlan plan;
-    if (!convAnalyze(root, &cg, &plan)) {
+    InstallStep step = {.g = g, .cg = &cg, .root = root, .plan = &plan};
+    taskAside(app, stepAnalyze, &step);
+    if (!step.ok) {
         taskEnd(app);
         message(app, "Couldn't read the mod", "There wasn't enough memory to read its files.", ICON_WARN, C_DANGER);
         return false;
@@ -2536,14 +2839,12 @@ static bool installTree(App *app, Game *g, const char *root, const ConvInfo *bas
         message(app, "Nothing chosen", "No part was chosen, so nothing was installed.", ICON_INFO, C_INFO);
         return false;
     }
-    // Checked against the game's own files, when DumpTruck listed them for this version.
-    char list[KM_PATH_MAX];
-    if (dumpInfoListFor(g->program_id, g->version, list, sizeof(list))) {
-        static GameFiles gf;
-        if (gameFilesLoad(list, g->version, &gf)) {
-            ConvFit fit;
-            convCheckFiles(&plan, &cg, &gf, &fit);
-            gameFilesFree(&gf);
+    // Checked against the game's own files, when a dump listed them for this version.
+    if (dumpInfoListFor(g->program_id, g->version, step.list, sizeof(step.list))) {
+        taskSay(app, "Checking it against your game's files...");
+        taskAside(app, stepFit, &step);
+        if (step.ok) {
+            ConvFit fit = step.fit;
             logLine("install: %d files: %d replace the game's, %d new, %d elsewhere", fit.files, fit.replaces,
                     fit.adds, fit.unknown);
             if (fit.unknown) {
@@ -2563,7 +2864,15 @@ static bool installTree(App *app, Game *g, const char *root, const ConvInfo *bas
     }
     taskSay(app, "Converting it for kaiHEN...");
     char notes[CONV_NOTES_MAX], msg[300];
-    bool ok = convBuild(root, &plan, &cg, base_info, slug, slug_size, notes, sizeof(notes), msg, sizeof(msg));
+    step.info = base_info;
+    step.slug = slug;
+    step.slug_size = slug_size;
+    step.notes = notes;
+    step.notes_size = sizeof(notes);
+    step.msg = msg;
+    step.msg_size = sizeof(msg);
+    taskAside(app, stepBuild, &step);
+    bool ok = step.ok;
     convPlanFree(&plan);
     taskEnd(app);
     if (!ok) {
@@ -2691,7 +3000,7 @@ static void installFile(App *app, const DbFile *file)
         return;
     // Anything can be tried, once KaiMods has said what it found.
     Compat v = (Compat)file->verdict;
-    if (app->page_src != SRC_VERIFIED && compatArea(v) == AREA_NO) {
+    if (app->page_src != SRC_VERIFIED && listArea(v) == AREA_NO) {
         char text[700], said[300];
         compatSentence(v, file->why, said, sizeof(said));
         snprintf(text, sizeof(text),
@@ -3093,9 +3402,13 @@ static void updateText(App *app, uint64_t keys)
         app->view_scroll--;
     if (keys & K_DOWN)
         app->view_scroll++;
-    if (keys & (K_ZL | K_L))
+    if (keys & K_RUP)  // The right stick: a few lines at a time (it repeats while held).
+        app->view_scroll -= 3;
+    if (keys & K_RDOWN)
+        app->view_scroll += 3;
+    if (keys & K_L)
         app->view_scroll -= TEXT_ROWS;
-    if (keys & (K_ZR | K_R))
+    if (keys & K_R)
         app->view_scroll += TEXT_ROWS;
     if (app->view_scroll > max)
         app->view_scroll = max;
@@ -3254,37 +3567,35 @@ static int menuRun(App *app, const char *title, const char *const *items, int co
     return menuPick(app, title, items, count, 0);
 }
 
-// ---------------------------------------------------------------- the look: dark or light, and the picture
+// ---------------------------------------------------------------- the look: dark or light, and motion
 
-#define WALLPAPER_FILE "kaihen/mods/wallpaper"  // The picture, a copy kept on the SD card.
-
-static int clampLook(int v, int lo, int hi)
-{
-    return v < lo ? lo : v > hi ? hi : v;
-}
+// Where 1.0 kept the picture behind everything (gone in 1.1).
+#define OLD_WALLPAPER_FILE "kaihen/mods/wallpaper"
 
 static void applyLook(App *app)
 {
-    uiThemeSet(app->light);
-    uiWallpaperDim(app->wall_dim);
+    uiThemeSet(app->palette, app->light);
 }
 
-// Writes the look to settings.ini: theme=dark|light, wall_dim, motion=full|reduced.
+// settings.ini's names for the themes (colors=...).
+static const char *const PALETTE_KEYS[UI_THEMES] = {"plain", "mario", "zelda", "pokemon"};
+
+// Writes the look to settings.ini: colors=plain|mario|zelda|pokemon, theme=dark|light, motion=full|reduced.
 static void saveLook(App *app)
 {
-    char text[32];
+    iniSet(app->settings, "colors", PALETTE_KEYS[app->palette]);
     iniSet(app->settings, "theme", app->light ? "light" : "dark");
-    // Colours from earlier versions (a colour for each part, or the background's) are gone.
+    // Colours from earlier versions (a colour for each part, or the background's) are gone,
+    // and so are 1.0's picture behind everything and its dimming.
     static const char *const old_keys[] = {
         "color_background", "color_boxes", "color_picked", "color_games",  "color_tabs",
         "color_text",       "color_small_text", "color_highlight", "color_on", "color_buttons",
         "color_warn",       "color_danger", "color_info", "bg_hue", "bg_sat", "bg_val",
+        "wallpaper",        "wall_dim",
     };
     for (size_t i = 0; i < sizeof(old_keys) / sizeof(old_keys[0]); i++)
         if (iniGet(app->settings, old_keys[i])[0])
             iniSet(app->settings, old_keys[i], "");
-    snprintf(text, sizeof(text), "%d", app->wall_dim);
-    iniSet(app->settings, "wall_dim", text);
     iniSet(app->settings, "motion", app->calm ? "reduced" : "full");
     saveSettings(app);
 }
@@ -3292,61 +3603,22 @@ static void saveLook(App *app)
 static void loadLook(App *app)
 {
     app->light = !strcmp(iniGet(app->settings, "theme"), "light");
-    app->wall_dim = clampLook((int)iniGetInt(app->settings, "wall_dim", 50), 0, 90);
     app->calm = !strcmp(iniGet(app->settings, "motion"), "reduced");
+    app->palette = 0;
+    for (int i = 0; i < UI_THEMES; i++)
+        if (!strcmp(iniGet(app->settings, "colors"), PALETTE_KEYS[i]))
+            app->palette = i;
     applyLook(app);
-}
-
-// Loads the picture copied to the SD card, made to fill the screen (its middle
-// kept, like a photo in a frame). False if there is none, or it won't decode.
-static bool loadWallpaper(void)
-{
-    char path[KM_PATH_MAX];
-    kmSdPath(path, sizeof(path), WALLPAPER_FILE);
-    size_t n = 0;
-    char *data = fileRead(path, 32 << 20, &n);
-    Image img;
-    bool ok = data && imageDecode(data, n, GFX_FB_WIDTH, GFX_FB_HEIGHT, 0, &img);
-    free(data);
-    if (ok)
-        uiWallpaperSet(&img);
-    return ok;
-}
-
-static void clearWallpaper(App *app)
-{
-    char path[KM_PATH_MAX];
-    kmSdPath(path, sizeof(path), WALLPAPER_FILE);
-    uiWallpaperClear();
-    remove(path);
-    iniSet(app->settings, "wallpaper", "");
-    saveLook(app);
-}
-
-// Makes the picture at src the one behind everything. A copy goes to the SD
-// card, so it still shows after the Album's pictures are out of reach.
-static void setWallpaper(App *app, const char *src)
-{
-    char path[KM_PATH_MAX], error[300] = "";
-    kmSdPath(path, sizeof(path), WALLPAPER_FILE);
-    if (!fileCopyChecked(src, path, NULL, NULL, error, sizeof(error))) {
-        clearWallpaper(app);  // The copy may have cut the old one short.
-        char text[400];
-        snprintf(text, sizeof(text), "The picture couldn't be copied, so there is none now: %s", error);
-        message(app, "Couldn't set it", text, ICON_WARN, C_DANGER);
-        return;
+    // 1.0's picture behind everything: its copy deleted, its settings cleared.
+    if (iniGet(app->settings, "wallpaper")[0] || iniGet(app->settings, "wall_dim")[0]) {
+        char path[KM_PATH_MAX];
+        kmSdPath(path, sizeof(path), OLD_WALLPAPER_FILE);
+        remove(path);
+        saveLook(app);
     }
-    if (!loadWallpaper()) {
-        clearWallpaper(app);
-        message(app, "Couldn't set it", "KaiMods can only show JPEG and PNG pictures.", ICON_WARN, C_WARN);
-        return;
-    }
-    iniSet(app->settings, "wallpaper", "1");
-    saveLook(app);
-    toast(app, "Picture set behind everything");
 }
 
-enum { ACT_OPEN, ACT_INSTALL, ACT_COPY, ACT_MOVE, ACT_RENAME, ACT_DELETE, ACT_NEW_FOLDER, ACT_WALLPAPER, ACT_PASTE, ACT_COUNT };
+enum { ACT_OPEN, ACT_INSTALL, ACT_COPY, ACT_MOVE, ACT_RENAME, ACT_DELETE, ACT_NEW_FOLDER, ACT_PASTE, ACT_COUNT };
 
 static void openEntry(App *app);
 
@@ -3354,7 +3626,7 @@ static void openEntry(App *app);
 static void fileActions(App *app)
 {
     static const char *const names[ACT_COUNT] = {"Open",   "Install as mod", "Copy",       "Move",
-                                                 "Rename", "Delete",         "New folder", "Use as wallpaper", ""};
+                                                 "Rename", "Delete",         "New folder", ""};
     char path[KM_PATH_MAX];
     const FileEntry *e = selectedEntry(app, path, sizeof(path));
     int codes[ACT_COUNT], n = 0;
@@ -3362,8 +3634,6 @@ static void fileActions(App *app)
         codes[n++] = ACT_OPEN;
     if (e && (e->kind == FILE_ARCHIVE || e->kind == FILE_FOLDER))
         codes[n++] = ACT_INSTALL;
-    if (e && e->kind == FILE_PICTURE)
-        codes[n++] = ACT_WALLPAPER;
     if (e)
         codes[n++] = ACT_COPY;
     if (e && !app->place_read_only) {
@@ -3393,7 +3663,6 @@ static void fileActions(App *app)
     case ACT_RENAME: renameEntry(app, path, e); break;
     case ACT_DELETE: deleteEntry(app, path, e); break;
     case ACT_NEW_FOLDER: newFolder(app); break;
-    case ACT_WALLPAPER: setWallpaper(app, path); break;
     case ACT_PASTE: pasteHere(app); break;
     default: break;
     }
@@ -3431,21 +3700,15 @@ static void updateFolder(App *app, uint64_t keys)
         switchDrive(app);
         return;
     }
-    if ((keys & K_ZL) && n) {
-        app->files_sel -= FOLDER_ROWS;
-        if (app->files_sel < 0)
-            app->files_sel = 0;
-    }
-    if ((keys & K_ZR) && n) {
-        app->files_sel += FOLDER_ROWS;
-        if (app->files_sel >= n)
-            app->files_sel = n - 1;
-    }
+    if (keys & K_RUP)  // The right stick: a page at a time.
+        moveSel(&app->files_sel, n, -FOLDER_ROWS);
+    if (keys & K_RDOWN)
+        moveSel(&app->files_sel, n, FOLDER_ROWS);
     if (app->files_sel < app->files_top)
         app->files_top = app->files_sel;
     if (app->files_sel >= app->files_top + FOLDER_ROWS)
         app->files_top = app->files_sel - FOLDER_ROWS + 1;
-    if (keys & (K_UP | K_DOWN | K_ZL | K_ZR))
+    if (keys & (K_UP | K_DOWN | K_RSTICK))
         smoothShow(&app->files_px, app->files_top, app->files_sel);
     if (keys & K_A)
         openEntry(app);
@@ -3522,15 +3785,61 @@ static void fileArrived(App *app, const char *path, const char *from)
     app->dirty = true;
 }
 
+// A file the phone sent while a mod's code was shown (Y on its page): it's that
+// mod, for that game, so it installs as a download from the page would, with
+// nothing to ask first. The file stays in Downloads.
+static void installSent(App *app, const char *path)
+{
+    Game *g = app->sgame;
+    const DbProfile *p = app->profile;
+    char name[200], work[KM_PATH_MAX], msg[300];
+    strCopy(name, sizeof(name), p->mod.name);
+    taskBegin(app, name, true);
+    workDir(work, sizeof(work), "sent");
+    removeTree(work);
+    taskSay(app, "Unpacking %s...", pathName(path));
+    ArchiveStats stats;
+    if (!archiveExtract(path, work, unpackProgress, app, &stats, msg, sizeof(msg))) {
+        removeTree(work);
+        taskEnd(app);
+        if (!app->task.cancelled) {
+            char text[500];
+            snprintf(text, sizeof(text), "%s\n\nThe file may be damaged or only partly sent: send it again.", msg);
+            message(app, "Couldn't unpack it", text, ICON_WARN, C_DANGER);
+        }
+        return;
+    }
+    char source[96], summary[600], made_for[16] = "";
+    snprintf(source, sizeof(source), "%s:%d:0", app->page_src == SRC_NEXUS ? "nexus" : "gamebanana", p->mod.id);
+    strCopy(summary, sizeof(summary), app->page_cat ? app->page_cat->mod.summary : p->mod.summary);
+    convFindVersion(pathName(path), made_for, sizeof(made_for));
+    ConvInfo info = {name, p->mod.author, p->mod.version, summary, source, made_for, NULL, NULL};
+    char slug[MOD_SLUG_MAX] = "";
+    bool ok = installTree(app, g, work, &info, NULL, false, slug, sizeof(slug));
+    removeTree(work);
+    taskEnd(app);
+    if (ok) {
+        openGame(app, g);
+        selectMod(app, slug);
+        loadStoreMods(app);
+    }
+}
+
 // The question for a mod file that came in: install it now, or later (from Files).
 static void offerArrived(App *app)
 {
     char path[KM_PATH_MAX], text[KM_PATH_MAX + 300];
     strCopy(path, sizeof(path), app->arrived);
     app->arrived[0] = '\0';
+    bool sent = app->arrived_sent;
+    app->arrived_sent = false;
     long long size = fileSize(path);
     if (size <= 0)
         return;  // Gone already (or empty).
+    if (sent && app->view == VIEW_MODPAGE && app->profile && app->sgame) {
+        installSent(app, path);
+        return;
+    }
     // Where it is, as Files shows it: on the SD card, the path from its top.
     const char *sd = kmSdRoot();
     size_t n = strlen(sd);
@@ -3563,9 +3872,12 @@ static void phoneOn(App *app)
 #ifdef KAIMODS_PREVIEW
     app->phone_on = true;  // The previews only show it.
     strCopy(app->phone_key, sizeof(app->phone_key), "5f0c2a9be1d47a38c6e2");
+    strCopy(app->phone_code, sizeof(app->phone_code), "418207");
 #else
     size_t size = 0;
     char *page = (char *)fileRead(g_phone_page, 1 << 20, &size);
+    // The same key every time (settings.ini): a phone that saved the page keeps working.
+    phoneUseKey(iniGet(app->settings, "phone_key"));
     app->phone_on = page && phoneStart(PHONE_PORT, page, size);
     free(page);
     if (!app->phone_on) {
@@ -3574,6 +3886,11 @@ static void phoneOn(App *app)
         return;
     }
     phoneKey(app->phone_key, sizeof(app->phone_key));
+    phoneCode(app->phone_code, sizeof(app->phone_code));
+    if (strcmp(iniGet(app->settings, "phone_key"), app->phone_key) != 0) {
+        iniSet(app->settings, "phone_key", app->phone_key);
+        saveSettings(app);
+    }
     logLine("phone: the page is on (port %d)", PHONE_PORT);
 #endif
     // Files from the phone go to Downloads; the Album's folders are read.
@@ -3591,13 +3908,28 @@ static void phoneOn(App *app)
     phoneSetLink("", "");
 }
 
+// The phone page's QR code (app->qr, of its keyed address): made again when
+// the console's address or the key changes. qr_size 0: no network yet.
+static void phoneQr(App *app)
+{
+    if (strcmp(app->phone_ip, app->ftp_ip) != 0 || strcmp(app->phone_qr_key, app->phone_key) != 0) {
+        strCopy(app->phone_ip, sizeof(app->phone_ip), app->ftp_ip);
+        strCopy(app->phone_qr_key, sizeof(app->phone_qr_key), app->phone_key);
+        snprintf(app->phone_url, sizeof(app->phone_url), "http://%s:%d/k/%s/", app->phone_ip, PHONE_PORT,
+                 app->phone_key);
+        app->qr_size = app->phone_ip[0] && app->phone_key[0] ? qrEncode(app->phone_url, app->qr) : 0;
+    }
+}
+
 // Every frame: the mod page the phone page offers, a file the phone sent, how it's going.
 static void phonePoll(App *app)
 {
     if (!app->phone_on)
         return;
-    // A Nexus Mods page open here: the phone can download it there (a free account can).
-    const char *link = app->view == VIEW_MODPAGE && app->profile && app->page_src == SRC_NEXUS
+    // A mod's page open here (GameBanana or Nexus Mods): the phone can open it
+    // and download the file there (on Nexus, a free account can), then send it.
+    bool page = app->view == VIEW_MODPAGE || (app->view == VIEW_VIEWER && app->viewer_web);
+    const char *link = page && app->profile && !strncmp(app->profile->page_url, "https://", 8)
                            ? app->profile->page_url
                            : "";
     if (strcmp(link, app->phone_link) != 0) {
@@ -3639,15 +3971,23 @@ static void pcPoll(App *app)
 {
     if (!app->pc_on)
         return;
+    // Files the PC finished sending, from its transfer log: each one, however
+    // fast or close together they came, and while KaiMods was asking something.
+    XferEvent ev[8];
+    int got;
+    while ((got = xferLogSince(app->xfer_seen, ev, 8)) > 0) {
+        for (int i = 0; i < got; i++) {
+            app->xfer_seen = ev[i].seq;
+            // A mod's archive is offered to install; the rest show in the overlay's list.
+            if (ev[i].kind == XFER_RECEIVED && filesKind(pathName(ev[i].path), false) == FILE_ARCHIVE)
+                fileArrived(app, ev[i].path, "your PC");
+        }
+        app->dirty = true;
+    }
     PcStatus s;
     pcStatus(&s);
     if (!memcmp(&s, &app->pc, sizeof(s)))
         return;
-    // A file the PC finished sending (a failed one changes nothing).
-    bool received = !strcmp(app->pc.verb, "Receiving") && !s.verb[0] && app->pc.file[0] &&
-                    s.changes != app->pc.changes;
-    char path[sizeof(app->pc.path)];
-    strCopy(path, sizeof(path), app->pc.path[0] ? app->pc.path : app->pc.file);
     unsigned before = app->pc.changes;
     app->pc = s;
     app->dirty = true;
@@ -3657,8 +3997,6 @@ static void pcPoll(App *app)
         else if (app->view == VIEW_GAME && app->game)
             loadMods(app);
     }
-    if (received)
-        fileArrived(app, path, "your PC");
     if (app->pc_restart && !s.verb[0])
         pcDrivesChanged(app);
 }
@@ -3772,9 +4110,10 @@ static void updateFiles(App *app, uint64_t keys)
 static void updatePhone(App *app, uint64_t keys)
 {
     if ((keys & K_Y) && app->phone_on) {
-        // A new key: the address the code had stops working.
+        // A new key: the address the code had stops working (on phones that saved it too).
         phoneStop();
         app->phone_on = false;
+        iniSet(app->settings, "phone_key", "");
         phoneOn(app);
         if (app->phone_on)
             toast(app, "A new code: the old address doesn't work any more");
@@ -3797,14 +4136,12 @@ App *appCreate(const Platform *platform)
     kmSdPath(path, sizeof(path), "kaihen/mods/settings.ini");
     if (app->settings)
         iniLoad(app->settings, path);
-    logLine("KaiMods " KAIMODS_VERSION " starting");
+    logLine("KaiMods " KAIMODS_VERSION " (built %s) starting", kmBuildStamp());
     modsRecoverTurnOns();           // A turn-on the console stopped partway through: undone.
     modsRetryRemovals(NULL, NULL);  // Deleted mods' files a game was still using then.
     modsReleaseOrphans(NULL);       // Records whose mod folder is gone: their files become "added by hand".
-    // The look: dark or light, and the picture (if one was chosen).
+    // The look: dark or light, and motion.
     loadLook(app);
-    if (iniGet(app->settings, "wallpaper")[0] && !loadWallpaper())
-        iniSet(app->settings, "wallpaper", "");  // The copy is gone or unreadable: no picture.
     gamesLoad(&app->games);
     for (int i = 0; i < app->games.count; i++) {
         countMods(app, &app->games.items[i]);
@@ -3830,14 +4167,24 @@ App *appCreate(const Platform *platform)
     refreshUsb(app);
     pcOn(app);   // A PC on the USB cable sees the SD card while KaiMods is open.
     ftpOn(app);  // And FTP, over the network.
+    phoneOn(app);  // And the phone page, at once: a phone that saved it finds the Switch.
     imageWebStart();
     if (strcmp(iniGet(app->settings, "tour"), "done") != 0) {
         // The very first start: the tour, this once. Kept as seen at once, so it never
         // comes back by itself, even if KaiMods is closed halfway (Settings, Tour shows it).
-        app->view = VIEW_TOUR;
+        // What's new isn't for a first start: it's kept as seen too.
+        tourOpen(app, TOUR_WELCOME);
         iniSet(app->settings, "tour", "done");
+        iniSet(app->settings, "news", KAIMODS_VERSION);
         saveSettings(app);
         logLine("tour: shown (the first start)");
+    } else if (strcmp(iniGet(app->settings, "news"), KAIMODS_VERSION) != 0) {
+        // Updated from an older KaiMods: what's new, this once.
+        tourOpen(app, TOUR_NEWS);
+        logLine("tour: what's new in " KAIMODS_VERSION " shown (after %s)",
+                iniGet(app->settings, "news")[0] ? iniGet(app->settings, "news") : "an older version");
+        iniSet(app->settings, "news", KAIMODS_VERSION);
+        saveSettings(app);
     }
     app->dirty = true;
     return app;
@@ -3891,10 +4238,11 @@ static void moveSel(int *sel, int count, int delta)
     *sel = s;
 }
 
-// MODAL_OPTIONS' and MODAL_PICKER's lists show up to this many rows, this far apart.
+// MODAL_OPTIONS', MODAL_PICKER's and MODAL_CHECKS' lists show up to this many rows, this far apart.
 #define MODAL_ROWS 7
 #define OPTION_PITCH 58
 #define PICKER_PITCH 60
+#define CHECK_PITCH 58
 
 // Their selection stays among the n rows shown.
 static void modalFollow(Modal *m, int n, uint64_t keys)
@@ -3903,7 +4251,7 @@ static void modalFollow(Modal *m, int n, uint64_t keys)
         m->top = m->sel;
     if (m->sel >= m->top + n)
         m->top = m->sel - n + 1;
-    if (keys & (K_UP | K_DOWN))
+    if (keys & (K_UP | K_DOWN | K_RSTICK))
         smoothShow(&m->smooth, m->top, m->sel);
 }
 
@@ -3927,6 +4275,9 @@ static void handleModal(App *app, uint64_t keys)
         } else if ((keys & K_X) && m->extra) {
             m->result = 2;
             m->done = true;
+        } else if ((keys & K_Y) && m->extra2) {
+            m->result = 3;
+            m->done = true;
         }
         break;
     case MODAL_OPTIONS: {
@@ -3935,6 +4286,8 @@ static void handleModal(App *app, uint64_t keys)
             moveSel(&m->sel, plan->option_count, -1);
         if (keys & K_DOWN)
             moveSel(&m->sel, plan->option_count, 1);
+        if (keys & K_RSTICK)  // The right stick: a page at a time.
+            moveSel(&m->sel, plan->option_count, (keys & K_RUP) ? -MODAL_ROWS : MODAL_ROWS);
         modalFollow(m, plan->option_count < MODAL_ROWS ? plan->option_count : MODAL_ROWS, keys);
         if (keys & K_A) {
             ConvOption *o = &plan->options[m->sel];
@@ -3959,6 +4312,8 @@ static void handleModal(App *app, uint64_t keys)
             moveSel(&m->sel, app->games.count, -1);
         if (keys & K_DOWN)
             moveSel(&m->sel, app->games.count, 1);
+        if (keys & K_RSTICK)
+            moveSel(&m->sel, app->games.count, (keys & K_RUP) ? -MODAL_ROWS : MODAL_ROWS);
         modalFollow(m, app->games.count < MODAL_ROWS ? app->games.count : MODAL_ROWS, keys);
         if (keys & K_A) {
             m->result = 1;
@@ -3969,6 +4324,19 @@ static void handleModal(App *app, uint64_t keys)
             m->done = true;
         }
         break;
+    case MODAL_CHECKS: {
+        int n = m->check_count;
+        if (keys & K_UP)
+            moveSel(&m->sel, n, -1);
+        if (keys & K_DOWN)
+            moveSel(&m->sel, n, 1);
+        if (keys & K_RSTICK)
+            moveSel(&m->sel, n, (keys & K_RUP) ? -MODAL_ROWS : MODAL_ROWS);
+        modalFollow(m, n < MODAL_ROWS ? n : MODAL_ROWS, keys);
+        if (keys & (K_A | K_B | K_X | K_Y | K_PLUS))
+            m->check_keys(app, keys);
+        break;
+    }
     case MODAL_MENU:
         if (keys & K_UP)
             moveSel(&m->sel, m->item_count, -1);
@@ -3984,6 +4352,13 @@ static void handleModal(App *app, uint64_t keys)
         }
         break;
     case MODAL_FILTER: {
+        if (m->outside) {  // A tap outside the box: done, as B (an open list closes with it).
+            m->outside = 0;
+            m->drop = 0;
+            m->result = 1;
+            m->done = true;
+            break;
+        }
         if (m->drop) {  // A row's list is open: up and down, A (or a tap) picks, B closes it.
             FilterRow *r = &m->filter[m->drop - 1];
             if (keys & K_UP)
@@ -4036,6 +4411,14 @@ static void handleModal(App *app, uint64_t keys)
         }
         break;
     }
+    case MODAL_QR:  // sel: 0 the mod's page (get it), 1 the phone page (send it here).
+        if (keys & (K_X | K_LEFT | K_RIGHT))
+            m->sel = !m->sel;
+        else if (keys & (K_A | K_B)) {
+            m->result = 1;
+            m->done = true;
+        }
+        break;
     case MODAL_DETAILS:
         if (keys & K_A) {
             m->result = 1;
@@ -4116,63 +4499,24 @@ static bool dumpProgress(const char *what, long long done, long long total, void
     return taskProgress((App *)user, what, done, total);
 }
 
-// ZR: dumps what making mods for a game needs into sdmc:/kaihen-dump/<ID>/:
-// its code (Switch 1 games), the list of its data files and the key ones (when
-// it's running: hbmenu opened by starting it holding R), and AI-README.md.
-// It only reads the game.
-static void dumpForModding(App *app, Game *g)
+// A game's code was dumped for the version it has now.
+static bool codeDumped(const Game *g)
 {
-    char text[1400], id[17], free_text[32] = "";
+    static DumpInfo d;
+    return dumpInfoLoad(g->program_id, &d) && d.code_readable && d.build_id[0] && !strcmp(d.code_version, g->version);
+}
+
+// Dumps what (DUMP_*) of a game, the task on screen (title, or "Dumping <name>").
+// tell: the result in a message after; else only a stop or a problem is told.
+// Returns true when it's dumped.
+static bool runDump(App *app, Game *g, int what, const char *title_text, bool tell)
+{
+    char text[900], id[17], title[300], summary[400] = "";
     snprintf(id, sizeof(id), "%016llX", (unsigned long long)g->program_id);
-    long long free_bytes = dumpFreeSpace();
-    if (free_bytes >= 0) {
-        char b[24];
-        strBytes(b, sizeof(b), free_bytes);
-        snprintf(free_text, sizeof(free_text), "%s free on the SD card. ", b);
-    }
-    // A 04 program's code is checked: a Switch 1 game's Switch 2 update can still hold Switch 1 code.
-    int kind = codeReadable(g) ? 1 : dumpCodeKind(g);
-    logLine("dump: %s code: %s", id, kind == 1 ? "readable" : kind == 0 ? "Switch 2 (ZBIC)" : "could not be opened");
-    bool code = kind == 1, data = g->running;
-    if (!data && !code) {
-        snprintf(text, sizeof(text), "Start %s while holding R. Then open KaiMods and press ZR on it.", g->name);
-        message(app, "Start the game first", text, ICON_INFO, C_INFO);
-        return;
-    }
-    int what = code ? DUMP_CODE : 0;
-    if (data) {
-        // A: the list and a few key files. X: every game file too (its size is known from an earlier list).
-        static DumpInfo last;
-        char size_text[48] = "";
-        if (dumpInfoLoad(g->program_id, &last) && last.data_bytes > 0) {
-            char b[24];
-            strBytes(b, sizeof(b), last.data_bytes);
-            snprintf(size_text, sizeof(size_text), " (%s)", b);
-        }
-        snprintf(text, sizeof(text),
-                 "Dump: %sthe list of its files, a few key files and a guide (AI-README.md).\n"
-                 "Every file: all of that, plus every game file%s to build mods from.\n\n"
-                 "%sIt's not a copy of the game and can't be played.",
-                 code ? "its code, " : "", size_text, free_text);
-        modalReset(app, MODAL_CONFIRM, "Dump for modding?", text);
-        app->modal.icon = ICON_DUMP;
-        app->modal.icon_color = C_ACCENT;
-        app->modal.yes = "Dump";
-        app->modal.no = "Cancel";
-        app->modal.extra = "Every file";
-        int answer = modalRun(app);
-        if (answer != 1 && answer != 2)
-            return;
-        what |= DUMP_DATA | (answer == 2 ? DUMP_ALLDATA : 0);
-    } else {
-        snprintf(text, sizeof(text),
-                 "Only the code can be saved right now. To save everything, start the game while holding R, then "
-                 "press ZR on it.\n\nIt's not a copy of the game and can't be played.");
-        if (!confirm(app, "Dump for modding?", text, "Dump code", "Cancel", ICON_DUMP, C_ACCENT))
-            return;
-    }
-    char title[300], summary[400] = "";
-    snprintf(title, sizeof(title), "Dumping %s", g->name);
+    if (title_text)
+        strCopy(title, sizeof(title), title_text);
+    else
+        snprintf(title, sizeof(title), "Dumping %s", g->name);
     logLine("dump: %s (%s) what=%d", g->folder, id, what);
     taskBegin(app, title, true);
     DumpUi ui = {dumpSay, dumpProgress, app};
@@ -4185,24 +4529,488 @@ static void dumpForModding(App *app, Game *g)
         dumpInfoLoad(g->program_id, &app->game_dump);
     if (stopped) {
         message(app, "Dump stopped",
-                (what & DUMP_ALLDATA) ? "To finish it later, press ZR, then X (Every file). Files already copied "
+                (what & DUMP_ALLDATA) ? "To finish it later, press ZR, then Every game file. Files already copied "
                                         "are kept."
                                       : "Press ZR to finish it later.",
                 ICON_INFO, C_INFO);
-        return;
+        return false;
     }
     bool ready = g->dump_state == DUMP_STATE_READY;
+    if (!tell && (ok || ready))
+        return true;
     static DumpInfo after;
     dumpInfoLoad(g->program_id, &after);
     if (ok || ready)
         snprintf(text, sizeof(text), "Saved to /kaihen-dump/%s/\n\nOpen AI-README.md there to start making mods.%s", id,
                  !ready ? "\n\nFor the file list too, start the game while holding R and dump it again."
-                 : !after.data_all ? "\n\nTo copy every game file too, press ZR again and press X (Every file)."
+                 : !after.data_all ? "\n\nTo copy every game file too, press ZR again and pick Every game file."
                                    : "");
     else
         snprintf(text, sizeof(text), "%s", summary);
     message(app, ready ? "Ready to mod" : ok ? "Dumped" : "Dumped, with problems", text,
             ready ? ICON_CHECK : ok ? ICON_INFO : ICON_WARN, ready ? C_ON : ok ? C_INFO : C_WARN);
+    return ok || ready;
+}
+
+static void startGameFirst(App *app, const Game *g)
+{
+    char text[400];
+    snprintf(text, sizeof(text),
+             "Its files can be read only while it runs. Start %s while holding R, then open KaiMods and dump it here.",
+             g->name);
+    message(app, "Start the game first", text, ICON_INFO, C_INFO);
+}
+
+// ---- Pick files (the dump menu, while the game runs): its data files from
+// the list its dump made, folder by folder. A opens a folder or ticks a file,
+// X ticks a whole folder, Y adds typed names. The picks go into the dump's
+// want.txt (the dumper copies what it matches).
+
+#define PICK_ENTRIES_MAX 8192
+
+typedef struct {
+    char *list;            // romfs_list.txt
+    SelectEntry *entries;  // What's in the folder open.
+    int count, total;
+    char folder[SELECT_PATTERN_SIZE];
+    WantList want;
+} FilePick;
+static FilePick s_pick;
+
+static void pickPath(int i, char *out, size_t size)
+{
+    const SelectEntry *e = &s_pick.entries[i];
+    snprintf(out, size, "%s%s%s", s_pick.folder, e->name, e->folder ? "/" : "");
+}
+
+static void pickStatus(App *app)
+{
+    long long bytes = 0;
+    int n = s_pick.want.count ? selectCountList(&s_pick.want, s_pick.list, &bytes) : 0;
+    char b[24];
+    strBytes(b, sizeof(b), bytes);
+    if (!s_pick.want.count)
+        snprintf(app->modal.status, sizeof(app->modal.status), "Nothing picked yet");
+    else
+        snprintf(app->modal.status, sizeof(app->modal.status), "%d file%s picked  ·  %s", n, n == 1 ? "" : "s", b);
+}
+
+// Shows a folder ("/Pack/"), with the row named select picked out (if there).
+static void pickOpen(App *app, const char *folder, const char *select)
+{
+    Modal *m = &app->modal;
+    strCopy(s_pick.folder, sizeof(s_pick.folder), folder);
+    s_pick.count = selectListFolder(s_pick.list, folder, s_pick.entries, PICK_ENTRIES_MAX, &s_pick.total);
+    m->check_count = s_pick.count;
+    m->sel = m->top = 0;
+    memset(&m->smooth, 0, sizeof(m->smooth));
+    for (int i = 0; select && i < s_pick.count; i++)
+        if (!strcmp(s_pick.entries[i].name, select))
+            m->sel = i;
+    if (s_pick.total > s_pick.count)
+        snprintf(m->text, sizeof(m->text), "In %s  (the first %d of %d)", folder, s_pick.count, s_pick.total);
+    else
+        snprintf(m->text, sizeof(m->text), "In %s", folder);
+    app->dirty = true;
+}
+
+static void pickRow(App *app, int i, CheckRow *r)
+{
+    (void)app;
+    const SelectEntry *e = &s_pick.entries[i];
+    char path[SELECT_PATTERN_SIZE], b[24];
+    pickPath(i, path, sizeof(path));
+    r->label = e->name;
+    r->state = selectPicked(&s_pick.want, path);
+    r->icon = e->folder ? ICON_FOLDER : ICON_LOG;
+    r->game = NULL;
+    r->opens = e->folder;
+    strBytes(b, sizeof(b), e->bytes);
+    if (e->folder)
+        snprintf(r->sub, sizeof(r->sub), "Folder  ·  %d file%s  ·  %s", e->files, e->files == 1 ? "" : "s", b);
+    else
+        snprintf(r->sub, sizeof(r->sub), "%s", b);
+}
+
+static void pickKeys(App *app, uint64_t keys)
+{
+    Modal *m = &app->modal;
+    if ((keys & (K_A | K_X)) && s_pick.count) {
+        char path[SELECT_PATTERN_SIZE];
+        pickPath(m->sel, path, sizeof(path));
+        if ((keys & K_A) && s_pick.entries[m->sel].folder) {
+            pickOpen(app, path, NULL);
+            return;
+        }
+        int before = selectPicked(&s_pick.want, path);
+        if (before == 1) {
+            snprintf(m->status, sizeof(m->status), "Picked already: its folder is");
+            return;
+        }
+        selectToggle(&s_pick.want, path);
+        if (!before && !selectPicked(&s_pick.want, path)) {
+            snprintf(m->status, sizeof(m->status), "No room for more: pick whole folders");
+            return;
+        }
+        pickStatus(app);
+        return;
+    }
+    if (keys & K_Y) {  // Names typed: the files they match anywhere.
+        char typed[sizeof(app->dump_typed)];
+        if (app->plat.keyboard &&
+            app->plat.keyboard("Files to pick: names or paths (a comma between)", app->dump_typed, typed,
+                               sizeof(typed)) &&
+            selectFromInput(typed, &s_pick.want)) {
+            strCopy(app->dump_typed, sizeof(app->dump_typed), typed);
+            pickStatus(app);
+        }
+        return;
+    }
+    if (keys & K_PLUS) {
+        if (!s_pick.want.count) {
+            snprintf(m->status, sizeof(m->status), "Pick a file or a folder first (X)");
+            return;
+        }
+        m->result = 1;
+        m->done = true;
+        return;
+    }
+    if (keys & K_B) {
+        if (strcmp(s_pick.folder, "/")) {  // Up a folder, on the one it was in.
+            char up[SELECT_PATTERN_SIZE], name[SELECT_NAME_SIZE];
+            strCopy(up, sizeof(up), s_pick.folder);
+            up[strlen(up) - 1] = '\0';
+            char *slash = strrchr(up, '/');
+            strCopy(name, sizeof(name), slash + 1);
+            slash[1] = '\0';
+            pickOpen(app, up, name);
+            return;
+        }
+        m->result = 0;
+        m->done = true;
+    }
+}
+
+static void pickDumpFiles(App *app, Game *g, bool code)
+{
+    char list[KM_PATH_MAX], title[160];
+    int code_too = code && !codeDumped(g) ? DUMP_CODE : 0;
+    if (!dumpInfoListFor(g->program_id, g->version, list, sizeof(list))) {
+        // The list first: a quick dump lists every file (and copies a few key ones).
+        snprintf(title, sizeof(title), "Listing %s's files first", g->name);
+        if (!runDump(app, g, DUMP_DATA | code_too, title, false))
+            return;
+        code_too = 0;
+        if (!dumpInfoListFor(g->program_id, g->version, list, sizeof(list))) {
+            message(app, "No list of its files",
+                    "KaiMods couldn't list the game's files. kaimods-dump-log.txt in its dump folder says why.",
+                    ICON_WARN, C_DANGER);
+            return;
+        }
+    }
+    s_pick.list = fileRead(list, 64 << 20, NULL);
+    s_pick.entries = malloc(PICK_ENTRIES_MAX * sizeof(SelectEntry));
+    s_pick.want.count = 0;
+    if (!s_pick.list || !s_pick.entries) {
+        free(s_pick.list);
+        free(s_pick.entries);
+        s_pick.list = NULL;
+        s_pick.entries = NULL;
+        message(app, "Couldn't read the list", "romfs_list.txt in its dump folder couldn't be read.", ICON_WARN,
+                C_DANGER);
+        return;
+    }
+    snprintf(title, sizeof(title), "Pick files: %s", g->name);
+    modalReset(app, MODAL_CHECKS, title, "");
+    Modal *m = &app->modal;
+    m->check_row = pickRow;
+    m->check_keys = pickKeys;
+    m->check_box_key = K_X;
+    static const char *const hints[] = {"A", "Open / Pick", "X", "Pick", "Y", "Type names", "+", "Dump", "B", "Back"};
+    for (int i = 0; i < 10; i++)
+        m->hints[i] = hints[i];
+    m->hint_count = 5;
+    pickOpen(app, "/", NULL);
+    pickStatus(app);
+    int answer = modalRun(app);
+    free(s_pick.list);
+    free(s_pick.entries);
+    s_pick.list = NULL;
+    s_pick.entries = NULL;
+    if (answer != 1)
+        return;
+    int added = 0;
+    if (!dumpWantAdd(g->program_id, &s_pick.want, &added)) {
+        message(app, "Couldn't save the list", "want.txt couldn't be written next to the dump on the SD card.",
+                ICON_WARN, C_DANGER);
+        return;
+    }
+    logLine("dump: %016llX: %d picked (%d new in want.txt)", (unsigned long long)g->program_id, s_pick.want.count,
+            added);
+    runDump(app, g, DUMP_DATA | code_too, NULL, true);
+}
+
+// ---- Code of several games (the dump menu): games ticked in a list, their
+// code dumped one after another (code needs no game running).
+
+typedef struct {
+    bool *on;
+    bool *done;  // Its code dumped for the version it has.
+    char (*sub)[120];
+    int count;
+} GamePick;
+static GamePick s_gpick;
+
+// What X ticks: every game whose code isn't dumped for its version (every game if all are).
+static bool gpickWanted(int i)
+{
+    for (int k = 0; k < s_gpick.count; k++)
+        if (!s_gpick.done[k])
+            return !s_gpick.done[i];
+    return true;
+}
+
+// Those are all ticked already (X then clears the list).
+static bool gpickAllOn(void)
+{
+    for (int i = 0; i < s_gpick.count; i++)
+        if (gpickWanted(i) && !s_gpick.on[i])
+            return false;
+    return s_gpick.count > 0;
+}
+
+static void gpickStatus(App *app)
+{
+    Modal *m = &app->modal;
+    int n = 0;
+    for (int i = 0; i < s_gpick.count; i++)
+        n += s_gpick.on[i];
+    snprintf(m->status, sizeof(m->status), "%d game%s picked", n, n == 1 ? "" : "s");
+    m->hints[3] = gpickAllOn() ? "None" : "All";
+}
+
+static void gpickRow(App *app, int i, CheckRow *r)
+{
+    r->label = app->games.items[i].name;
+    r->game = &app->games.items[i];
+    r->state = s_gpick.on[i] ? 2 : 0;
+    r->icon = ICON_GAMES;
+    r->opens = false;
+    strCopy(r->sub, sizeof(r->sub), s_gpick.sub[i]);
+}
+
+static void gpickKeys(App *app, uint64_t keys)
+{
+    Modal *m = &app->modal;
+    if ((keys & K_A) && s_gpick.count) {
+        s_gpick.on[m->sel] = !s_gpick.on[m->sel];
+        gpickStatus(app);
+    }
+    if (keys & K_X) {  // All the games not dumped for their version (all of them if none), or none.
+        bool clear = gpickAllOn();
+        for (int i = 0; i < s_gpick.count; i++)
+            s_gpick.on[i] = clear ? false : s_gpick.on[i] || gpickWanted(i);
+        gpickStatus(app);
+    }
+    if (keys & K_PLUS) {
+        bool any = false;
+        for (int i = 0; i < s_gpick.count; i++)
+            any |= s_gpick.on[i];
+        if (!any) {
+            snprintf(m->status, sizeof(m->status), "Pick a game first (A)");
+            return;
+        }
+        m->result = 1;
+        m->done = true;
+    }
+    if (keys & K_B) {
+        m->result = 0;
+        m->done = true;
+    }
+}
+
+static void dumpSeveralCode(App *app, const Game *pre)
+{
+    int count = app->games.count;
+    s_gpick.on = calloc((size_t)(count ? count : 1), sizeof(bool));
+    s_gpick.done = calloc((size_t)(count ? count : 1), sizeof(bool));
+    s_gpick.sub = calloc((size_t)(count ? count : 1), sizeof(*s_gpick.sub));
+    s_gpick.count = count;
+    if (!s_gpick.on || !s_gpick.done || !s_gpick.sub) {
+        free(s_gpick.on);
+        free(s_gpick.done);
+        free(s_gpick.sub);
+        s_gpick.on = s_gpick.done = NULL;
+        s_gpick.sub = NULL;
+        return;
+    }
+    static DumpInfo d;
+    for (int i = 0; i < count; i++) {
+        Game *g = &app->games.items[i];
+        bool found = dumpInfoLoad(g->program_id, &d) && d.code_readable && d.build_id[0];
+        if (found && !strcmp(d.code_version, g->version))
+            snprintf(s_gpick.sub[i], sizeof(s_gpick.sub[i]), "Code dumped for %s (its version)", g->version);
+        else if (found)
+            snprintf(s_gpick.sub[i], sizeof(s_gpick.sub[i]), "Code dumped for %s: it's %s now", d.code_version,
+                     versionOf(g));
+        else
+            snprintf(s_gpick.sub[i], sizeof(s_gpick.sub[i]), "Code not dumped%s",
+                     codeReadable(g) ? "" : "  ·  Switch 2: skipped if it can't be read");
+        s_gpick.done[i] = found && !strcmp(d.code_version, g->version);
+        s_gpick.on[i] = g == pre && !s_gpick.done[i];
+    }
+    modalReset(app, MODAL_CHECKS, "Dump the code of several games",
+               "Only their code is dumped here. A game's other files need it running: start it holding R and "
+               "dump it on its own.");
+    Modal *m = &app->modal;
+    m->check_count = count;
+    m->check_row = gpickRow;
+    m->check_keys = gpickKeys;
+    m->check_box_key = K_A;
+    static const char *const hints[] = {"A", "Pick", "X", "All", "+", "Dump", "B", "Cancel"};
+    for (int i = 0; i < 8; i++)
+        m->hints[i] = hints[i];
+    m->hint_count = 4;
+    for (int i = 0; i < count; i++)
+        if (&app->games.items[i] == pre)
+            m->sel = i;
+    gpickStatus(app);
+    int answer = modalRun(app);
+    int todo = 0;
+    for (int i = 0; i < count; i++)
+        todo += s_gpick.on[i];
+    free(s_gpick.done);
+    s_gpick.done = NULL;
+    if (answer != 1 || !todo) {
+        free(s_gpick.on);
+        free(s_gpick.sub);
+        s_gpick.on = NULL;
+        s_gpick.sub = NULL;
+        return;
+    }
+    char text[900];
+    taskBegin(app, "Dumping the games' code", true);
+    DumpUi ui = {dumpSay, dumpProgress, app};
+    int n = 0, dumped = 0, failed = 0, skipped = 0;
+    char failed_names[300] = "";
+    for (int i = 0; i < count && !app->task.cancelled; i++) {
+        if (!s_gpick.on[i])
+            continue;
+        Game *g = &app->games.items[i];
+        taskSay(app, "(%d of %d) %s", ++n, todo, g->name);
+        int kind = codeReadable(g) ? 1 : dumpCodeKind(g);
+        if (kind != 1) {
+            skipped++;
+            taskSay(app, kind == 0 ? "  Switch 2 code: skipped." : "  Its code couldn't be opened: skipped.");
+            continue;
+        }
+        char summary[400] = "";
+        bool ok = dumpGame(&app->games, g, DUMP_CODE, &ui, summary, sizeof(summary));
+        logLine("dump code: %s: %s", g->folder, summary);
+        readDumpState(g);
+        if (app->task.cancelled)
+            break;
+        if (ok) {
+            dumped++;
+        } else {
+            failed++;
+            size_t at = strlen(failed_names);
+            snprintf(failed_names + at, sizeof(failed_names) - at, "%s%s", at ? ", " : "", g->name);
+        }
+    }
+    free(s_gpick.on);
+    free(s_gpick.sub);
+    s_gpick.on = NULL;
+    s_gpick.sub = NULL;
+    bool stopped = app->task.cancelled;
+    taskEnd(app);
+    buildShown(app);
+    if (app->game)
+        dumpInfoLoad(app->game->program_id, &app->game_dump);
+    snprintf(text, sizeof(text), "%d %s code dumped to /kaihen-dump/.", dumped, dumped == 1 ? "game's" : "games'");
+    size_t at = strlen(text);
+    if (skipped)
+        at += (size_t)snprintf(text + at, sizeof(text) - at, " %d skipped (Switch 2 code can't be read).", skipped);
+    if (failed)
+        at += (size_t)snprintf(text + at, sizeof(text) - at,
+                               "\n\nWith problems: %s. Their kaimods-dump-log.txt says what happened.", failed_names);
+    if (stopped)
+        snprintf(text + at, sizeof(text) - at, "\n\nStopped: pick the rest again to dump them.");
+    message(app, stopped ? "Dump stopped" : failed ? "Dumped, with problems" : "Code dumped", text,
+            failed ? ICON_WARN : stopped ? ICON_INFO : ICON_CHECK, failed ? C_WARN : stopped ? C_INFO : C_ON);
+}
+
+// ZR: the dump menu. Each dump goes to sdmc:/kaihen-dump/<ID>/ with what making
+// mods for the game needs: its code (Switch 1 games), the list of its data
+// files and the key ones or the ones picked (when it's running: hbmenu opened
+// by starting it holding R), and AI-README.md. It only reads the game.
+static void dumpMenu(App *app, Game *g)
+{
+    char text[300], free_text[48] = "", title[160], every[96], quick[96];
+    // A 04 program's code is checked: a Switch 1 game's Switch 2 update can still hold Switch 1 code.
+    int kind = codeReadable(g) ? 1 : dumpCodeKind(g);
+    logLine("dump: %016llX code: %s", (unsigned long long)g->program_id,
+            kind == 1 ? "readable" : kind == 0 ? "Switch 2 (ZBIC)" : "could not be opened");
+    bool code = kind == 1, data = g->running;
+    long long free_bytes = dumpFreeSpace();
+    if (free_bytes >= 0) {
+        char b[24];
+        strBytes(b, sizeof(b), free_bytes);
+        snprintf(free_text, sizeof(free_text), "%s free on the SD card. ", b);
+    }
+    snprintf(text, sizeof(text), "%sA dump is for making mods: it's not a copy of the game and can't be played.",
+             free_text);
+    static const char *const START = "Start the game holding R first";
+    if (data)
+        snprintf(quick, sizeof(quick), "%s", code ? "Its code, the list of its files, key files and a guide"
+                                                  : "The list of its files, key files and a guide");
+    else
+        snprintf(quick, sizeof(quick), "%s", code ? "Its code and a guide (its files need the game running)" : START);
+    static DumpInfo last;
+    if (!data)
+        snprintf(every, sizeof(every), "%s", START);
+    else if (dumpInfoLoad(g->program_id, &last) && last.data_bytes > 0) {
+        char b[24];
+        strBytes(b, sizeof(b), last.data_bytes);
+        snprintf(every, sizeof(every), "The quick dump, plus every game file (%s)", b);
+    } else
+        snprintf(every, sizeof(every), "The quick dump, plus every game file");
+    snprintf(title, sizeof(title), "Dump %s", g->name);
+    modalReset(app, MODAL_MENU, title, text);
+    Modal *m = &app->modal;
+    static const char *const items[] = {"Quick dump", "Every game file", "Pick files", "Code of several games"};
+    m->item_count = 4;
+    for (int i = 0; i < 4; i++)
+        m->items[i] = items[i];
+    m->subs[0] = quick;
+    m->subs[1] = every;
+    m->subs[2] = data ? "Choose folders and files from a list" : START;
+    m->subs[3] = "Pick games, and dump their code one after another";
+    m->yes = "Choose";
+    m->no = "Cancel";
+    if (modalRun(app) != 1)
+        return;
+    switch (m->sel) {
+    case 0:
+        if (!data && !code)
+            startGameFirst(app, g);
+        else
+            runDump(app, g, (code ? DUMP_CODE : 0) | (data ? DUMP_DATA : 0), NULL, true);
+        break;
+    case 1:
+        if (!data)
+            startGameFirst(app, g);
+        else
+            runDump(app, g, (code ? DUMP_CODE : 0) | DUMP_DATA | DUMP_ALLDATA, NULL, true);
+        break;
+    case 2:
+        if (!data)
+            startGameFirst(app, g);
+        else
+            pickDumpFiles(app, g, code);
+        break;
+    case 3: dumpSeveralCode(app, g); break;
+    }
 }
 
 static void updateGames(App *app, uint64_t keys)
@@ -4217,12 +5025,16 @@ static void updateGames(App *app, uint64_t keys)
         moveSel(&app->game_sel, n, -GAME_COLS);
     if (keys & K_DOWN)
         moveSel(&app->game_sel, n, GAME_COLS);
+    if (keys & K_RUP)  // The right stick: two rows (what fits) at a time.
+        moveSel(&app->game_sel, n, -2 * GAME_COLS);
+    if (keys & K_RDOWN)
+        moveSel(&app->game_sel, n, 2 * GAME_COLS);
     int row = app->game_sel / GAME_COLS;
     if (row < app->game_scroll)
         app->game_scroll = row;
     if (row > app->game_scroll + 1)
         app->game_scroll = row - 1;
-    if (keys & (K_UP | K_DOWN | K_LEFT | K_RIGHT))
+    if (keys & (K_UP | K_DOWN | K_LEFT | K_RIGHT | K_RSTICK))
         smoothShow(&app->game_px, app->game_scroll, row);
     if ((keys & K_ZL) && app->games.count) {
         gamesFilter(app);
@@ -4236,7 +5048,7 @@ static void updateGames(App *app, uint64_t keys)
     else if (keys & K_Y)
         openStore(app, g, VIEW_TABS);
     else if (keys & K_ZR)
-        dumpForModding(app, g);
+        dumpMenu(app, g);
 }
 
 static void updateGame(App *app, uint64_t keys)
@@ -4246,11 +5058,15 @@ static void updateGame(App *app, uint64_t keys)
         moveSel(&app->mod_sel, rows, -1);
     if (keys & K_DOWN)
         moveSel(&app->mod_sel, rows, 1);
+    if (keys & K_RUP)  // The right stick: a page (7 rows) at a time.
+        moveSel(&app->mod_sel, rows, -7);
+    if (keys & K_RDOWN)
+        moveSel(&app->mod_sel, rows, 7);
     if (app->mod_sel < app->mod_top)
         app->mod_top = app->mod_sel;
     if (app->mod_sel > app->mod_top + 6)
         app->mod_top = app->mod_sel - 6;
-    if (keys & (K_UP | K_DOWN))
+    if (keys & (K_UP | K_DOWN | K_RSTICK))
         smoothShow(&app->mod_px, app->mod_top, app->mod_sel);
     bool on_unmanaged = hasUnmanaged(app) && app->mod_sel == app->mods.count;
     if (keys & K_A) {
@@ -4291,7 +5107,7 @@ static void updateGame(App *app, uint64_t keys)
     if (keys & K_Y)
         openStore(app, app->game, VIEW_GAME);
     if (keys & K_ZR)
-        dumpForModding(app, app->game);
+        dumpMenu(app, app->game);
     if (keys & K_B) {
         app->view = VIEW_TABS;
         countMods(app, app->game);
@@ -4386,7 +5202,9 @@ static void changeSiteGame(App *app)
 static void autoMore(App *app)
 {
     Feed *f = feedOf(app);
-    if (!f || !f->loaded || f->loading || f->end || app->auto_pages >= 4)
+    // Switch mods only: more pages, as on some sites most of a game's mods are for another system.
+    int most = app->sf_show == SHOW_WORKS ? 8 : 4;
+    if (!f || !f->loaded || f->loading || f->end || app->auto_pages >= most)
         return;
     // Counted from the whole list, so mods the filter hides still count as waiting.
     int works = 0, waiting = 0;
@@ -4395,7 +5213,7 @@ static void autoMore(App *app)
         Compat v = COMPAT_UNCHECKED;
         if (!checkerGet(site, f->results[i].id, &v, NULL, 0))
             waiting++;
-        else if (compatArea(v) == AREA_WORKS && filterKeeps(app, &f->results[i], v, true))
+        else if (listArea(v) == AREA_WORKS && filterKeeps(app, &f->results[i], v, true))
             works++;
     }
     if (!waiting && works < 12) {
@@ -4427,6 +5245,10 @@ static void updateStore(App *app, uint64_t keys)
     if (keys & K_LEFT)
         storeMove(app, -4);
     if (keys & K_RIGHT)
+        storeMove(app, 4);
+    if (keys & K_RUP)  // The right stick: four at a time, as left and right.
+        storeMove(app, -4);
+    if (keys & K_RDOWN)
         storeMove(app, 4);
     // The next page, before the end is reached.
     if (f && f->loaded && !f->end && !f->loading && app->row_count && app->store_sel >= app->row_count - 5)
@@ -4497,13 +5319,41 @@ static void updateStore(App *app, uint64_t keys)
 #define MP_FILE_H 62
 #define MP_FILE_GAP 8
 #define MP_FILE_ROWS ((BOTTOM - MP_FILES_Y + MP_FILE_GAP) / (MP_FILE_H + MP_FILE_GAP))
-#define MP_ABOUT_Y (TOP + 132)
+#define MP_ABOUT_Y (TOP + 160)
 #define MP_LINE_H 23
 
 static int aboutRows(const App *app)
 {
     int bottom = app->profile && app->profile->page_url[0] ? BOTTOM - 30 : BOTTOM;
     return (bottom - MP_ABOUT_Y) / MP_LINE_H;
+}
+
+// Y on a mod's page: two QR codes in one box, X switches. "Get the mod": the
+// mod's own page (Nexus Mods or GameBanana), to download the file on the
+// phone. "Send to Switch": the phone page (its keyed address, so nothing is
+// typed), to send that file here; once it's in, the box closes and it
+// installs as this mod (installSent).
+static void modQr(App *app)
+{
+    const DbProfile *p = app->profile;
+    if (!p || strncmp(p->page_url, "https://", 8) != 0)
+        return;
+    phoneOn(app);
+    if (app->phone_on) {
+        phoneQr(app);
+        if (strcmp(app->phone_link, p->page_url) != 0) {
+            strCopy(app->phone_link, sizeof(app->phone_link), p->page_url);
+            phoneSetLink(p->page_url, p->mod.name);  // Now, not once this box is closed.
+        }
+    }
+    app->link_qr_size = qrEncode(p->page_url, app->link_qr);
+    if (!app->link_qr_size) {
+        message(app, "No code for this one", "Its address is too long for a code. Open it on a PC or phone instead.",
+                ICON_INFO, C_INFO);
+        return;
+    }
+    modalReset(app, MODAL_QR, p->mod.name, p->page_url);
+    modalRun(app);
 }
 
 static void updateModPage(App *app, uint64_t keys)
@@ -4519,12 +5369,16 @@ static void updateModPage(App *app, uint64_t keys)
         app->file_top = app->file_sel - MP_FILE_ROWS + 1;
     if (keys & (K_UP | K_DOWN))
         smoothShow(&app->file_px, app->file_top, app->file_sel);
-    if (keys & K_ZR)
-        app->text_scroll = app->text_scroll + 4 < app->text_count ? app->text_scroll + 4 : app->text_scroll;
-    if (keys & K_ZL)
-        app->text_scroll = app->text_scroll > 4 ? app->text_scroll - 4 : 0;
+    if (keys & K_RDOWN)  // The right stick scrolls what the mod's page says (it repeats while held).
+        app->text_scroll = app->text_scroll + 2 < app->text_count ? app->text_scroll + 2 : app->text_scroll;
+    if (keys & K_RUP)
+        app->text_scroll = app->text_scroll > 2 ? app->text_scroll - 2 : 0;
     if ((keys & K_A) && p->file_count && !app->page_loading) {
         installFile(app, &p->files[app->file_sel]);
+        return;
+    }
+    if (keys & K_Y) {
+        modQr(app);
         return;
     }
     if ((keys & K_X) && p->image_count) {
@@ -4582,14 +5436,14 @@ static void updateViewer(App *app, uint64_t keys)
     }
 }
 
-enum { SET_MODS, SET_NEXUS, SET_HEN, SET_LOOK, SET_LOG, SET_TOUR, SET_ABOUT, SET_COUNT };
+enum { SET_MODS, SET_NEXUS, SET_HEN, SET_LOOK, SET_LOG, SET_TOUR, SET_ABOUT, SET_REMOVE, SET_COUNT };
 
 static void about(App *app)
 {
     message(app, "KaiMods " KAIMODS_VERSION,
             "Mods for kaiHEN on Switch 2: KaiMods gets them from GameBanana and Nexus Mods, sorts out the ones "
-            "kaiHEN can load, converts any layout and turns them on and off in kaiHEN's folders. Games dumped with "
-            "DumpTruck get every mod checked against their own files. The games themselves are never changed: "
+            "kaiHEN can load, converts any layout and turns them on and off in kaiHEN's folders. Games dumped for "
+            "modding (Games, ZR) get every mod checked against their own files. The games themselves are never changed: "
             "kaiHEN lays the mods over them when they start.\n\n"
             "Built on KaiPlayer's renderer, Noto Sans (OFL), libcurl, mbed TLS, libarchive, libwebp, zlib and "
             "stb. External Storage: libusbhsfs (GPLv2+, with ntfs-3g and lwext4) as KaiVideo USB uses it, so KaiMods "
@@ -4723,6 +5577,61 @@ static void nexusAccount(App *app)
     }
 }
 
+// Settings, Remove all mods: every mod of every game turned off and deleted,
+// with the folders they used (modsRemoveAll). Asked first.
+static void removeAllMods(App *app)
+{
+    int total = 0, games = 0;
+    char dir[KM_PATH_MAX], text[700];
+    kmSdPath(dir, sizeof(dir), "kaihen/mods");
+    DIR *d = opendir(dir);
+    struct dirent *e;
+    while (d && (e = readdir(d))) {
+        int t = 0, on = 0;
+        if (strlen(e->d_name) != 16 || e->d_name[0] == '.')
+            continue;
+        modsCount(e->d_name, &t, &on);
+        total += t;
+        games += t > 0;
+    }
+    if (d)
+        closedir(d);
+    if (!total) {
+        message(app, "No mods", "There are no mods to remove.", ICON_INFO, C_INFO);
+        return;
+    }
+    snprintf(text, sizeof(text),
+             "All %d mod%s (for %d game%s) will be turned off and deleted from the SD card, with the folders they "
+             "used. Files you added by hand stay.\n\nThis can't be undone. You can download mods again.",
+             total, total == 1 ? "" : "s", games, games == 1 ? "" : "s");
+    if (!confirm(app, "Remove all mods?", text, "Remove all", "Cancel", ICON_WARN, C_DANGER))
+        return;
+    taskBegin(app, "Removing all mods", false);
+    taskSay(app, "Turning them off and deleting them...");
+    ModsRemoved r;
+    modsRemoveAll(&r);
+    taskEnd(app);
+    for (int i = 0; i < app->games.count; i++)
+        countMods(app, &app->games.items[i]);
+    if (app->game)
+        loadMods(app);
+    int at = snprintf(text, sizeof(text), "%d mod%s deleted, with the folders %s used.", r.deleted,
+                      r.deleted == 1 ? "" : "s", r.deleted == 1 ? "it" : "they");
+    if (r.kept)
+        at += snprintf(text + at, sizeof(text) - (size_t)at,
+                       "\n\n%d kept for now: %s still putting a save back. Play that game once, press A on the mod "
+                       "to finish, then remove %s.",
+                       r.kept, r.kept == 1 ? "it's" : "they're", r.kept == 1 ? "it" : "them");
+    if (r.in_use && at < (int)sizeof(text))
+        at += snprintf(text + at, sizeof(text) - (size_t)at,
+                       "\n\n%d file%s the running game is using go%s the next time KaiMods starts.", r.in_use,
+                       r.in_use == 1 ? "" : "s", r.in_use == 1 ? "es" : "");
+    if (r.failed && at < (int)sizeof(text))
+        snprintf(text + at, sizeof(text) - (size_t)at, "\n\n%d couldn't be deleted: the log says why.", r.failed);
+    message(app, r.failed ? "Removed, with problems" : "All mods removed", text, r.failed ? ICON_WARN : ICON_CHECK,
+            r.failed ? C_WARN : C_ON);
+}
+
 static void updateSettings(App *app, uint64_t keys)
 {
     if (keys & K_UP)
@@ -4762,11 +5671,23 @@ static void updateSettings(App *app, uint64_t keys)
         app->view = VIEW_LOG;
         app->log_scroll = logCount() > 18 ? logCount() - 18 : 0;
         break;
-    case SET_TOUR:
-        app->view = VIEW_TOUR;
-        app->tour_page = 0;
+    case SET_TOUR: {
+        modalReset(app, MODAL_MENU, "Tour", "");
+        Modal *m = &app->modal;
+        static const char *const items[] = {"Welcome tour", "What's new in " KAIMODS_VERSION};
+        m->item_count = 2;
+        m->items[0] = items[0];
+        m->items[1] = items[1];
+        m->subs[0] = "What KaiMods does, a page at a time";
+        m->subs[1] = "The phone's QR code, one dump button, themes and more";
+        m->yes = "Choose";
+        m->no = "Cancel";
+        if (modalRun(app) == 1)
+            tourOpen(app, m->sel == 1 ? TOUR_NEWS : TOUR_WELCOME);
         break;
+    }
     case SET_ABOUT: about(app); break;
+    case SET_REMOVE: removeAllMods(app); break;
     }
 }
 
@@ -4908,6 +5829,13 @@ static void touchScroll(App *app, int area, int dy)
             int n = m->plan->option_count, rows = n < MODAL_ROWS ? n : MODAL_ROWS;
             int px = smoothBy(&m->top, &m->smooth, dy, n, OPTION_PITCH, 6, rows * OPTION_PITCH - 6);
             m->sel = lastOf(rowInView(m->sel, m->top, px, OPTION_PITCH, rows), n);
+        }
+        break;
+    case SCROLL_CHECKS:
+        if (m->kind == MODAL_CHECKS && m->check_count) {
+            int n = m->check_count, rows = n < MODAL_ROWS ? n : MODAL_ROWS;
+            int px = smoothBy(&m->top, &m->smooth, dy, n, CHECK_PITCH, 6, rows * CHECK_PITCH - 6);
+            m->sel = lastOf(rowInView(m->sel, m->top, px, CHECK_PITCH, rows), n);
         }
         break;
     case SCROLL_PICKER:
@@ -5095,17 +6023,9 @@ static uint64_t touchKeys(App *app)
     return keys;
 }
 
-// ---- Settings > Mode and background
+// ---- Settings > Themes
 
-enum { LOOK_MODE, LOOK_PICTURE, LOOK_DIM, LOOK_MOTION, LOOK_COUNT };
-
-static void howToChoosePicture(App *app)
-{
-    message(app, "Choosing a picture",
-            "In Files, open the folder with the picture, select it, press X and choose Use as wallpaper. "
-            "A picture sent from your phone (Files, Your phone) is in Downloads.",
-            ICON_INFO, C_INFO);
-}
+enum { LOOK_THEME, LOOK_MODE, LOOK_MOTION, LOOK_COUNT };
 
 static void updateLook(App *app, uint64_t keys)
 {
@@ -5115,21 +6035,26 @@ static void updateLook(App *app, uint64_t keys)
         moveSel(&app->look_sel, LOOK_COUNT, 1);
     int step = (keys & K_RIGHT) ? 1 : (keys & K_LEFT) ? -1 : 0;
     bool changed = false;
-    if (app->dim_pick) {  // The dimming bar was tapped: that much.
-        app->look_sel = LOOK_DIM;
-        app->wall_dim = clampLook(app->dim_pick - 1, 0, 90);
-        app->dim_pick = 0;
-        changed = true;
+    if (app->theme_tap) {  // A theme tapped: that one.
+        app->look_sel = LOOK_THEME;
+        changed = app->palette != app->theme_tap - 1;
+        app->palette = app->theme_tap - 1;
+        app->theme_tap = 0;
+        keys &= ~(uint64_t)K_A;
     }
     if (step) {
         switch (app->look_sel) {
+        case LOOK_THEME: {  // Left and right go through them (and stop at the ends).
+            int to = app->palette + step;
+            if (to >= 0 && to < UI_THEMES) {
+                app->palette = to;
+                changed = true;
+            }
+            break;
+        }
         case LOOK_MODE:
             changed = app->light != (step > 0);
             app->light = step > 0;  // Left dark, right light.
-            break;
-        case LOOK_DIM:
-            app->wall_dim = clampLook(app->wall_dim + step * 10, 0, 90);
-            changed = true;
             break;
         case LOOK_MOTION:
             changed = app->calm != (step > 0);
@@ -5140,6 +6065,10 @@ static void updateLook(App *app, uint64_t keys)
     }
     if (keys & K_A) {
         switch (app->look_sel) {
+        case LOOK_THEME:
+            app->palette = (app->palette + 1) % UI_THEMES;
+            changed = true;
+            break;
         case LOOK_MODE:
             app->light = !app->light;
             changed = true;
@@ -5147,20 +6076,6 @@ static void updateLook(App *app, uint64_t keys)
         case LOOK_MOTION:
             app->calm = !app->calm;
             changed = true;
-            break;
-        case LOOK_PICTURE:
-            if (!uiHasWallpaper()) {
-                howToChoosePicture(app);
-            } else {
-                static const char *const choices[] = {"Choose another picture", "Remove the picture"};
-                int pick = menuRun(app, "Picture behind everything", choices, 2);
-                if (pick == 0)
-                    howToChoosePicture(app);
-                else if (pick == 1) {
-                    clearWallpaper(app);
-                    toast(app, "Picture removed");
-                }
-            }
             break;
         default: break;
         }
@@ -5175,41 +6090,110 @@ static void updateLook(App *app, uint64_t keys)
 
 // ---- The tour: what KaiMods does, a page at a time
 
-#define TOUR_PAGES 4
+#define TOUR_PAGES_MAX 5
 #define TOUR_POINTS 5
+#define TOUR_LOGO ((Icon)-1)  // A page's picture: the K instead of an icon.
 
 // A point starting "1. " is a step: drawn with its number in a circle.
 typedef struct {
+    Icon icon;
     const char *title, *lead, *points[TOUR_POINTS];
 } TourPage;
 
-static const TourPage TOUR[TOUR_PAGES] = {
-    {"Welcome to KaiMods",
+typedef struct {
+    const TourPage *pages;
+    int count;
+    const char *last;  // The last page's A.
+} Tour;
+
+// The first start's.
+static const TourPage WELCOME[] = {
+    {TOUR_LOGO,
+     "Welcome to KaiMods",
      "Find mods for your games, install them, and turn them on or off. All on your Switch.",
      {"Games: pick a game to see its mods and get new ones.",
       "Files: your SD card, a USB drive, your screenshots, and your phone.",
-      "Settings: your Nexus Mods account, dark or light mode, and more."}},
-    {"Getting mods",
+      "Settings: your Nexus Mods account, themes, and more."}},
+    {ICON_GAMES,
+     "Getting mods",
      "Mods are added when the game starts. Your game itself is never changed.",
      {"1. Pick a game, then press Y for Get mods.",
       "2. Green means the mod works. Red tells you why it won't.",
       "3. Press A to install it.",
       "You can turn a mod off or delete it any time."}},
-    {"Dumping a game",
+    {ICON_DUMP,
+     "Dumping a game",
      "Dumping saves a list of your game's files, so KaiMods can check that each mod fits your version. "
      "It does not copy the game.",
      {"1. Hold R and start the game. The homebrew menu opens.",
-      "2. Open KaiMods, pick the game, and press ZR.",
+      "2. Open KaiMods, pick the game, press ZR and pick Quick dump.",
       "3. When the game says Ready to mod, you're done.",
       "If the game updates, it says Dump again. Do the same steps."}},
-    {"Your phone and PC",
-     "Send mods to your Switch without taking out the SD card. Your phone needs the same Wi-Fi as your Switch.",
-     {"1. Go to Files, then Your phone. A code shows up.",
-      "2. Scan the code with your phone's camera and open the link.",
-      "3. Tap Choose files and pick a mod. KaiMods asks to install it.",
-      "No Nexus Premium? Open the mod in KaiMods. Your phone gets a link to download it free.",
+    {ICON_PHONE,
+     "Mods from your phone",
+     "No typing and no SD card: a QR code connects your phone. It needs the same Wi-Fi as your Switch.",
+     {"1. Open a mod in Get mods and press Y. A QR code shows up.",
+      "2. Scan it with your phone's camera. Tap Open and download the file.",
+      "3. Tap Send. The mod installs on your Switch by itself.",
+      "Works with Nexus Mods too, without Premium (a free account).",
       "From a PC: plug in a USB cable, or use the FTP address at the top left."}},
 };
+
+// Once after an update (settings.ini news= the version last shown): what changed.
+static const TourPage NEWS[] = {
+    {TOUR_LOGO,
+     "What's new in " KAIMODS_VERSION,
+     "KaiMods was updated. Here's what changed, in a few pages.",
+     {"Mods from your phone with a QR code: no typing.",
+      "One dump button, with a menu and file picking.",
+      "Themes: Mario, Zelda and Pok\u00e9mon colours.",
+      "The right stick scrolls, and other small changes."}},
+    {ICON_PHONE,
+     "Mods from your phone",
+     "A QR code connects your phone: no typing, no SD card. It needs the same Wi-Fi as your Switch.",
+     {"1. Open a mod in Get mods and press Y.",
+      "2. Scan the code with your phone. Tap Open and download the file.",
+      "3. Tap Send. The mod installs on your Switch by itself.",
+      "Nexus Mods works too, with a free account (no Premium)."}},
+    {ICON_DUMP,
+     "One dump button",
+     "Press ZR on a game: every way to dump it is in one menu.",
+     {"Quick dump: what making mods needs, and a guide.",
+      "Every game file, or Pick files: tick folders and files from a list.",
+      "Code of several games: tick them, and they're dumped one after another.",
+      "A game's files need it running: start it holding R."}},
+    {ICON_GALLERY,
+     "Themes",
+     "Settings, Themes: pick your colours. Each one has a dark and a light mode.",
+     {"Plain: black, white and gray.",
+      "Mario: red, blue and coin yellow.",
+      "Zelda: Hylian gold and forest green.",
+      "Pok\u00e9mon: yellow, blue and red."}},
+    {ICON_TOOLS,
+     "And a few more",
+     "Small things that make KaiMods easier to use.",
+     {"The right stick scrolls lists, pages and text (ZL and ZR no longer do).",
+      "Settings, Remove all mods: deletes every mod at once (it asks first).",
+      "The phone page keeps working after the Switch sleeps or the Wi-Fi drops.",
+      "The version is now by the name, at the top left."}},
+};
+
+static const Tour TOURS[2] = {
+    {WELCOME, (int)(sizeof(WELCOME) / sizeof(WELCOME[0])), "Start"},
+    {NEWS, (int)(sizeof(NEWS) / sizeof(NEWS[0])), "Done"},
+};
+
+static const Tour *tourNow(const App *app)
+{
+    return &TOURS[app->tour_set == TOUR_NEWS ? TOUR_NEWS : TOUR_WELCOME];
+}
+
+static void tourOpen(App *app, int set)
+{
+    app->tour_set = set;
+    app->tour_page = 0;
+    app->view = VIEW_TOUR;
+}
 
 // Finished or skipped: back to the tabs (it was kept as seen when it first showed).
 static void tourDone(App *app)
@@ -5219,7 +6203,7 @@ static void tourDone(App *app)
 
 static void updateTour(App *app, uint64_t keys)
 {
-    int last = TOUR_PAGES - 1;
+    int last = tourNow(app)->count - 1;
     if (app->tour_tap) {  // A dot was tapped: its page.
         app->tour_page = app->tour_tap - 1;
         app->tour_tap = 0;
@@ -5236,6 +6220,33 @@ static void updateTour(App *app, uint64_t keys)
         app->tour_page--;
 }
 
+// Leaves whatever page is open for the tabs, tidied as B would leave it
+// (a mod's page's requests dropped, a game's count of mods brought up to date).
+static void leavePage(App *app)
+{
+    if (app->view == VIEW_VIEWER) {
+        if (app->viewer_web) {
+            app->viewer_web = false;
+            imageWebDropLarge(gfxImageChanged);
+            app->view = VIEW_MODPAGE;
+        } else {
+            imageFree(&app->viewer);
+            app->viewer_file = false;
+        }
+    }
+    if (app->view == VIEW_MODPAGE) {
+        app->page_loading = app->page_text_loading = false;  // Its answer, if it comes, is thrown away.
+        app->job_gen++;
+        jobCancelRunning();
+        app->view = VIEW_STORE;
+    }
+    if (app->view == VIEW_STORE)
+        app->view = app->store_back;
+    if (app->view == VIEW_GAME && app->game)
+        countMods(app, app->game);
+    app->view = VIEW_TABS;
+}
+
 bool appUpdate(App *app, uint64_t keys)
 {
     app->t = nowSeconds(app);
@@ -5248,10 +6259,20 @@ bool appUpdate(App *app, uint64_t keys)
         offerArrived(app);
         return true;
     }
-    if (app->tab_pick) {
-        if (app->view == VIEW_TABS)
-            setTab(app, (Tab)(app->tab_pick - 1));
-        app->tab_pick = 0;
+    if (app->logo_pick) {  // The K at the top left: back to the Homebrew Menu, as + on the tabs.
+        app->logo_pick = 0;
+        logLine("the K was tapped: closing");
+        return false;
+    }
+    if (app->tab_pick || app->top_pick) {
+        // A tab, or L or R at the top, tapped: that tab (or the one beside), from any page.
+        int t = app->tab_pick ? app->tab_pick - 1
+                              : ((int)app->tab + (app->top_pick == 2 ? 1 : -1) + TAB_COUNT) % TAB_COUNT;
+        app->tab_pick = app->top_pick = 0;
+        leavePage(app);
+        setTab(app, (Tab)t);
+        app->dirty = true;
+        return true;
     }
     if (keys & K_QUIT)
         return false;
@@ -5279,6 +6300,12 @@ bool appUpdate(App *app, uint64_t keys)
             app->log_scroll--;
         if (keys & K_DOWN && app->log_scroll + 18 < logCount())
             app->log_scroll++;
+        if (keys & K_RUP)  // The right stick: a few lines at a time.
+            app->log_scroll = app->log_scroll > 3 ? app->log_scroll - 3 : 0;
+        if (keys & K_RDOWN)
+            app->log_scroll = app->log_scroll + 3 + 18 < logCount() ? app->log_scroll + 3
+                              : logCount() > 18                     ? logCount() - 18
+                                                                    : 0;
         if (keys & K_B)
             app->view = VIEW_TABS;
         break;
@@ -5341,11 +6368,25 @@ bool appWantsDraw(App *app)
         ftpSetMounts(app);
     }
     pcPoll(app);
+    // The transfer overlay: while data moves over the cable, and a moment after.
+    bool shown = app->pc_on && app->pc.connected &&
+                 xferWatch(&app->xfer_watch, app->pc.verb, app->pc.file, app->pc.done, app->t);
+    if (shown != app->xfer_shown) {
+        app->xfer_shown = shown;
+        app->dirty = true;
+    }
     ftpPoll(app);
     phonePoll(app);
-    // The network can come and go (or come late): the address at the top follows it.
-    if (app->ftp_on && app->t - app->ftp_checked > 2.0 && ftpReadAddress(app))
+    // The network can come and go (or come late): the address at the top follows
+    // it, and when it's back, FTP and the phone page listen on new sockets (after
+    // sleep or a Wi-Fi drop the old ones can be dead).
+    if (app->ftp_on && app->t - app->ftp_checked > 2.0 && ftpReadAddress(app)) {
         app->dirty = true;
+        if (app->ftp_ip[0]) {
+            ftpdRelisten();
+            phoneRelisten();
+        }
+    }
     return app->dirty;
 }
 
@@ -5358,10 +6399,17 @@ static const Icon TAB_ICONS[TAB_COUNT] = {ICON_GAMES, ICON_FOLDER, ICON_TOOLS};
 // index, or between two while the pages slide).
 static void drawTopBarAt(App *app, float tab_pos)
 {
-    // The logo: a violet tile with a K.
+    // The logo: a tile with a K. A tap on it closes KaiMods (back to the Homebrew Menu).
     gfxFillRoundRect(LEFT, 20, 34, 34, 10, C_ACCENT);
     fontDrawCentered(FONT_BOLD, 22, LEFT + 17, 37, "K", C_ON_ACCENT);
+    touchAdd(LEFT - 8, 12, 50, 50, &app->logo_pick, 1, 0);
+    // The name and its version ("KaiMods v1.0.3"); when it was built is in
+    // Settings, About and the log.
     fontDrawMiddle(FONT_BOLD, 24, LEFT + 46, 37, KAIMODS_NAME, C_TEXT);
+    int title_end = LEFT + 46 + fontTextWidth(FONT_BOLD, 24, KAIMODS_NAME) + 8;
+    static const char version[] = "v" KAIMODS_VERSION;
+    fontDrawMiddle(FONT_REGULAR, 15, title_end, 40, version, C_TEXT3);
+    title_end += fontTextWidth(FONT_REGULAR, 15, version);
     // FTP's address, by the name.
     if (app->ftp_on) {
         char ftp[80];
@@ -5369,7 +6417,7 @@ static void drawTopBarAt(App *app, float tab_pos)
             snprintf(ftp, sizeof(ftp), "FTP %s:%d", app->ftp_ip, FTP_PORT);
         else
             snprintf(ftp, sizeof(ftp), "FTP: no network");
-        int fx = LEFT + 46 + fontTextWidth(FONT_BOLD, 24, KAIMODS_NAME) + 22;
+        int fx = title_end + 22;
         gfxFillCircle(fx, 37, 4, app->ftp_ip[0] ? (ftpdClients() > 0 ? C_ACCENT : C_ON) : C_TEXT3);
         fontDrawMiddle(FONT_REGULAR, 14, fx + 10, 37, ftp, C_TEXT2);
     }
@@ -5384,11 +6432,13 @@ static void drawTopBarAt(App *app, float tab_pos)
         xs[i] = i ? xs[i - 1] + widths[i - 1] : x;
     bool tabs = app->view == VIEW_TABS;
     gfxFillRoundRect(x - 44, 17, total + 88, 40, 20, C_TOP_BAR);
-    if (!tabs)
-        uiSetHintTap(NULL);  // L and R mean something else on this screen.
+    uiSetHintTap(NULL);  // Their taps are the pill's ends, below (the buttons mean other things on some pages).
     uiHint(x - 38, 25, "L", "");
     uiHint(x + total + 12, 25, "R", "");
     uiSetHintTap(hintTap);
+    // L and R, and the tabs' names, answer a tap on every page: the tab beside, or that tab.
+    touchAdd(x - 50, 10, 50, 54, &app->top_pick, 1, 0);
+    touchAdd(x + total, 10, 50, 54, &app->top_pick, 2, 0);
     tab_pos = tab_pos < 0 ? 0 : tab_pos > TAB_COUNT - 1 ? (float)(TAB_COUNT - 1) : tab_pos;
     int t0 = (int)tab_pos, t1 = t0 + 1 < TAB_COUNT ? t0 + 1 : t0;
     float f = tab_pos - (float)t0;
@@ -5396,8 +6446,7 @@ static void drawTopBarAt(App *app, float tab_pos)
     int hw = widths[t0] + (int)lroundf((float)(widths[t1] - widths[t0]) * f);
     gfxFillRoundRect(hx + 2, 21, hw - 4, 32, 16, tabs ? C_ACCENT : C_SURFACE2);
     for (int i = 0; i < TAB_COUNT; i++) {
-        if (tabs)
-            touchAdd(xs[i], 17, widths[i], 40, &app->tab_pick, i + 1, 0);
+        touchAdd(xs[i], 10, widths[i], 54, &app->tab_pick, i + 1, 0);
         // The icon and the name each take the pill's ink while the pill is under them.
         int label_w = fontTextWidth(FONT_BOLD, 16, TAB_NAMES[i]);
         bool icon_on = xs[i] + 24 >= hx && xs[i] + 24 < hx + hw;
@@ -5562,7 +6611,7 @@ static void drawGames(App *app)
         int top = y0 + (track - h) * (app->game_scroll * GAME_PITCH + px) / ((rows - 2) * GAME_PITCH);
         gfxFillRoundRect(RIGHT + 10, top, 4, h, 2, C_OUTLINE);
     }
-    const char *hints[] = {"A", "Open", "Y", "Get mods", "ZR", "Dump for modding", "ZL", "Filter", "+", "Exit"};
+    const char *hints[] = {"A", "Open", "Y", "Get mods", "ZR", "Dump", "ZL", "Filter", "+", "Exit"};
     uiHints(hints, 5);
 }
 
@@ -5578,7 +6627,7 @@ static void actionButton(int x, int y, int w, Icon icon, const char *label, cons
     uiHint(x + w - 14 - hw, y + 11, button, "");
 }
 
-// What DumpTruck knows about the game: whether Get mods checks mods against
+// What the game's dump says about it: whether Get mods checks mods against
 // the player's own files.
 static void dumpCard(int x, int y, int w, const Game *g, const DumpInfo *d)
 {
@@ -5945,7 +6994,7 @@ static void drawStore(App *app)
     } else {
         px = drawPill(px, py, "Y", "Search", false) - 8;
     }
-    bool filtered = app->sf_version != 1 || app->sf_show != SHOW_MAYBE || app->sf_dlc != DLC_ANY;
+    bool filtered = app->sf_show != SHOW_WORKS || app->sf_dlc != DLC_ANY || pickedCategory(app)[0];
     px = drawPill(px, py, "ZL", "Filter", filtered) - 8;
     char sub[300];
     if (app->src == SRC_VERIFIED && app->catalog.count)
@@ -5968,11 +7017,23 @@ static void drawStore(App *app)
     // The list: areas and mods.
     int rows = app->row_count;
     if (!rows) {
-        if (app->hidden && !(f && f->loading)) {
-            char t[160];
-            snprintf(t, sizeof(t), "%d mod%s %s hidden by the filter. Press ZL to change it.", app->hidden,
-                     app->hidden == 1 ? "" : "s", app->hidden == 1 ? "is" : "are");
-            drawEmpty(330, ICON_SEARCH, "Nothing left to show", t);
+        if (app->hidden && (app->hidden_waiting || (f && f->loading))) {
+            // Switch mods only: a mod shows once it's known to load on Switch.
+            uiSpinner(GFX_WIDTH / 2, 350, 22, app->t, C_ACCENT);
+            const char *t = "Checking which mods are for Switch...";
+            fontDraw(FONT_REGULAR, 17, (GFX_WIDTH - fontTextWidth(FONT_REGULAR, 17, t)) / 2, 392, t, C_TEXT2);
+        } else if (app->hidden) {
+            char t[220];
+            if (app->sf_show == SHOW_WORKS)
+                snprintf(t, sizeof(t),
+                         "None of these %d mod%s loads on Switch: most are for Wii U (Cemu) or PC. ZL: Filter, "
+                         "Show: Everything lists them.",
+                         app->hidden, app->hidden == 1 ? "" : "s");
+            else
+                snprintf(t, sizeof(t), "%d mod%s %s hidden by the filter. Press ZL to change it.", app->hidden,
+                         app->hidden == 1 ? "" : "s", app->hidden == 1 ? "is" : "are");
+            drawEmpty(330, ICON_SEARCH, app->sf_show == SHOW_WORKS ? "No Switch mods here yet" : "Nothing left to show",
+                      t);
         } else if (app->src == SRC_VERIFIED && app->catalog.note[0] && !q[0])
             drawEmpty(330, ICON_INFO, "No downloads for this game", app->catalog.note);
         else if (q[0] && (!f || (f->loaded && !f->loading)))
@@ -6072,6 +7133,11 @@ static void drawModPage(App *app)
         char text[500];
         if (app->profile_error[0])
             snprintf(text, sizeof(text), "This mod's page couldn't be read: %s", app->profile_error);
+        else if (app->files_hidden)
+            snprintf(text, sizeof(text),
+                     "None of its %d file%s is for Switch (made for Wii U, PC or a PC tool). Filter (ZL on Get "
+                     "mods), Show: Everything lists them anyway.",
+                     app->files_hidden, app->files_hidden == 1 ? "" : "s");
         else
             snprintf(text, sizeof(text), "This mod has no files to download here.%s%s",
                      p->page_url[0] ? " Its page: " : "", p->page_url);
@@ -6120,12 +7186,22 @@ static void drawModPage(App *app)
     }
     // Right: about the mod, scrolled with ZL/ZR (or a drag).
     int rx = 680, rw = RIGHT - rx;
-    // How to install here (a mod's own text often explains a PC install).
-    gfxFillRoundRect(rx, TOP, rw, 70, 14, C_ACCENT_DIM);
+    // How to install here (a mod's own text often explains a PC install), and
+    // the way with a phone (Y, its QR code), told where people look for it.
+    bool phone_way = !strncmp(p->page_url, "https://", 8);
+    gfxFillRoundRect(rx, TOP, rw, phone_way ? 98 : 70, 14, C_ACCENT_DIM);
     fontDraw(FONT_BOLD, 16, rx + 18, TOP + 10, "How to install", C_TEXT);
     fontDrawClipped(FONT_REGULAR, 15, rx + 18, TOP + 38, rw - 36,
                     "1. Pick a file (green works)   2. Press A   3. Turn it on   4. Start the game", C_TEXT2);
-    int about_y = TOP + 88;
+    if (phone_way) {
+        static const char lead[] = "Or with your phone:";
+        int lw2 = fontTextWidth(FONT_BOLD, 15, lead);
+        fontDraw(FONT_BOLD, 15, rx + 18, TOP + 64, lead, C_ACCENT);
+        fontDrawClipped(FONT_REGULAR, 15, rx + 18 + lw2 + 8, TOP + 64, rw - 44 - lw2,
+                        "press Y, scan the QR code, download it, tap Send", C_TEXT2);
+        touchAdd(rx, TOP + 58, rw, 40, NULL, 0, K_Y);  // A tap: the code.
+    }
+    int about_y = TOP + 116;
     fontDraw(FONT_BOLD, UI_H2, rx, about_y, "About this mod", C_TEXT);
     if (app->page_text_loading)
         uiSpinner((float)rx + fontTextWidth(FONT_BOLD, UI_H2, "About this mod") + 22, (float)about_y + 14, 8, app->t,
@@ -6148,12 +7224,16 @@ static void drawModPage(App *app)
             url += 8;
         if (!strncmp(url, "www.", 4))
             url += 4;
-        char line[DB_URL_MAX + 16];
-        snprintf(line, sizeof(line), "Page: %s", url);
+        char line[DB_URL_MAX + 64];
+        if (app->files_hidden)
+            snprintf(line, sizeof(line), "%d file%s not for Switch hidden  ·  Page: %s", app->files_hidden,
+                     app->files_hidden == 1 ? "" : "s", url);
+        else
+            snprintf(line, sizeof(line), "Page: %s", url);
         fontDrawClipped(FONT_REGULAR, 14, rx, BOTTOM - 18, rw, line, C_TEXT3);
     }
     bool can_install = p->file_count && !app->page_loading;
-    const char *install = can_install && compatArea((Compat)p->files[app->file_sel].verdict) == AREA_NO &&
+    const char *install = can_install && listArea((Compat)p->files[app->file_sel].verdict) == AREA_NO &&
                                   app->page_src != SRC_VERIFIED
                               ? "Try anyway"
                               : "Install";
@@ -6167,8 +7247,12 @@ static void drawModPage(App *app)
         hints[n++] = "X";
         hints[n++] = "Pictures";
     }
+    if (!strncmp(p->page_url, "https://", 8)) {
+        hints[n++] = "Y";
+        hints[n++] = "QR code";
+    }
     if (can_install && app->text_count > visible) {
-        hints[n++] = "ZL/ZR";
+        hints[n++] = "RS";
         hints[n++] = "Scroll";
     }
     hints[n++] = "B";
@@ -6235,14 +7319,24 @@ static void drawViewer(App *app)
 #define SET_ROW_H 64
 #define SET_STEP 72
 
+// Settings' rows are a little shorter than Files' places: eight fit.
+#define SETTING_H 58
+#define SETTING_STEP 64
+
+static void settingRowColored(App *app, int index, int y, Icon icon, const char *title, const char *text, Color c,
+                              Color dim_c)
+{
+    uiCard(LEFT, y, CONTENT_W, SETTING_H, app->set_sel == index);
+    touchAdd(LEFT, y, CONTENT_W, SETTING_H, &app->set_sel, index, K_A);
+    gfxFillRoundRect(LEFT + 14, y + 9, 40, 40, 12, dim_c);
+    uiIcon(icon, (float)LEFT + 34, (float)y + 29, 18, c);
+    fontDraw(FONT_BOLD, 17, LEFT + 70, y + 7, title, C_TEXT);
+    fontDrawClipped(FONT_REGULAR, 14, LEFT + 70, y + 33, CONTENT_W - 300, text, C_TEXT2);
+}
+
 static void settingRow(App *app, int index, int y, Icon icon, const char *title, const char *text)
 {
-    uiCard(LEFT, y, CONTENT_W, SET_ROW_H, app->set_sel == index);
-    touchAdd(LEFT, y, CONTENT_W, SET_ROW_H, &app->set_sel, index, K_A);
-    gfxFillRoundRect(LEFT + 14, y + 12, 40, 40, 12, C_ACCENT_DIM);
-    uiIcon(icon, (float)LEFT + 34, (float)y + 32, 18, C_ACCENT);
-    fontDraw(FONT_BOLD, 17, LEFT + 70, y + 9, title, C_TEXT);
-    fontDrawClipped(FONT_REGULAR, 14, LEFT + 70, y + 36, CONTENT_W - 300, text, C_TEXT2);
+    settingRowColored(app, index, y, icon, title, text, C_ACCENT, C_ACCENT_DIM);
 }
 
 // ---- Files
@@ -6417,14 +7511,14 @@ static void drawText(App *app)
         y += TEXT_LINE;
     }
     gfxResetClip();
-    const char *hints[] = {"Up/Down", "Scroll", "L/R", "Page", "B", "Back"};
+    const char *hints[] = {"RS", "Scroll", "L/R", "Page", "B", "Back"};
     uiHints(hints, 3);
 }
 
 static void drawSettings(App *app)
 {
     drawTitle("Settings", NULL);
-    int y = TOP + 48, step = SET_STEP;
+    int y = TOP + 48, step = SETTING_STEP;
     char text[300];
     // Every mod on/off
     settingRow(app, SET_MODS, y, ICON_CHECK, "Mods for every game",
@@ -6432,8 +7526,8 @@ static void drawSettings(App *app)
                : app->hen.disabled_file ? "Off: no game loads mods."
                                         : "On. Turn off to play every game without mods.");
     if (app->hen.restart_needed)
-        uiChip(RIGHT - 76 - uiChipWidth("Restart to apply") - 14, y + 20, "Restart to apply", C_WARN, C_WARN_DIM);
-    uiToggle(RIGHT - 76, y + 17, !app->hen.disabled_file, false);
+        uiChip(RIGHT - 76 - uiChipWidth("Restart to apply") - 14, y + 17, "Restart to apply", C_WARN, C_WARN_DIM);
+    uiToggle(RIGHT - 76, y + 14, !app->hen.disabled_file, false);
     y += step;
     // Nexus Mods account
     if (app->nx_key[0] && app->nx_key_state < 0)
@@ -6452,25 +7546,29 @@ static void drawSettings(App *app)
                            : app->nx_key[0] && app->nx_key_state < 0 ? "Check"
                            : app->nx_key[0]                          ? "Not checked"
                                                                      : "Not set";
-        uiChip(RIGHT - uiChipWidth(chip) - 20, y + 20, chip, good ? C_ON : C_TEXT2, good ? C_ON_DIM : C_SURFACE2);
+        uiChip(RIGHT - uiChipWidth(chip) - 20, y + 17, chip, good ? C_ON : C_TEXT2, good ? C_ON_DIM : C_SURFACE2);
     }
     y += step;
     // kaiHEN
     snprintf(text, sizeof(text), "LayeredFS: %s  ·  last game launch: %s", app->hen.loader, app->hen.last_launch);
     settingRow(app, SET_HEN, y, ICON_GAMES, "kaiHEN mod loader", text);
     const char *state = app->hen.loader_ok ? "Ready" : "Check";
-    uiChip(RIGHT - uiChipWidth(state) - 20, y + 20, state, app->hen.loader_ok ? C_ON : C_WARN,
+    uiChip(RIGHT - uiChipWidth(state) - 20, y + 17, state, app->hen.loader_ok ? C_ON : C_WARN,
            app->hen.loader_ok ? C_ON_DIM : C_WARN_DIM);
     y += step;
-    settingRow(app, SET_LOOK, y, ICON_GALLERY, "Mode and background",
-               "Dark mode or light mode, and a picture behind everything");
+    settingRow(app, SET_LOOK, y, ICON_GALLERY, "Themes",
+               "Plain, Mario, Zelda or Pok\u00e9mon colours, dark or light, and how pages move");
     y += step;
     settingRow(app, SET_LOG, y, ICON_LOG, "Log", "What KaiMods did, also saved in /kaihen/mods/kaimods.log");
     y += step;
-    settingRow(app, SET_TOUR, y, ICON_DISCOVER, "Tour", "Show the welcome tour again");
+    settingRow(app, SET_TOUR, y, ICON_DISCOVER, "Tour", "The welcome tour, and what's new in " KAIMODS_VERSION);
     y += step;
-    snprintf(text, sizeof(text), "Version %s  ·  for kaiHEN on Switch 2", KAIMODS_VERSION);
+    snprintf(text, sizeof(text), "Version %s, built %s  ·  for kaiHEN on Switch 2", KAIMODS_VERSION, kmBuildStamp());
     settingRow(app, SET_ABOUT, y, ICON_INFO, "About KaiMods", text);
+    y += step;
+    settingRowColored(app, SET_REMOVE, y, ICON_WARN, "Remove all mods",
+                      "Turn off and delete every mod, with the folders they used (asks first)", C_DANGER,
+                      C_DANGER_DIM);
     const char *hints[] = {"A", "Select", "+", "Exit"};
     uiHints(hints, 2);
 }
@@ -6525,13 +7623,25 @@ static void drawTask(App *app)
         ly += 25;
     }
     if (t->line[0] || t->total) {
-        fontDrawClipped(FONT_REGULAR, 14, x + 32, y + h - 92, w - 200, t->line, C_TEXT2);
-        char amount[64];
+        char amount[120];
         if (t->total > 0) {
             char a[24], b[24];
             strBytes(a, sizeof(a), t->done);
             strBytes(b, sizeof(b), t->total);
-            snprintf(amount, sizeof(amount), "%s / %s", a, b);
+            if (t->rate > 0 && t->done < t->total) {
+                // How fast, and about how long is left: a slow site isn't a frozen KaiMods.
+                char speed[24];
+                strBytes(speed, sizeof(speed), (long long)t->rate);
+                long long left = (long long)((double)(t->total - t->done) / t->rate) + 1;
+                char when[32];
+                if (left >= 120)
+                    snprintf(when, sizeof(when), "about %lld min left", (left + 30) / 60);
+                else
+                    snprintf(when, sizeof(when), "about %lld s left", left);
+                snprintf(amount, sizeof(amount), "%s / %s  ·  %s/s  ·  %s", a, b, speed, when);
+            } else {
+                snprintf(amount, sizeof(amount), "%s / %s", a, b);
+            }
         } else if (t->done > 1024) {
             strBytes(amount, sizeof(amount), t->done);
         } else {
@@ -6539,6 +7649,7 @@ static void drawTask(App *app)
         }
         int aw = fontTextWidth(FONT_REGULAR, 14, amount);
         fontDraw(FONT_REGULAR, 14, x + w - 32 - aw, y + h - 92, amount, C_TEXT2);
+        fontDrawClipped(FONT_REGULAR, 14, x + 32, y + h - 92, w - 64 - aw - 16, t->line, C_TEXT2);
         double f = t->total > 0 ? (double)t->done / (double)t->total : fmod(app->t * 0.6, 1.0);
         uiProgress(x + 32, y + h - 62, w - 64, 10, f, C_ACCENT);
     }
@@ -6549,17 +7660,22 @@ static void drawTask(App *app)
 }
 
 // A question's buttons, right-aligned: each can be tapped (hintTap).
-static void drawModalButtons(int x, int y, int w, const char *a, const char *b, const char *xb)
+static void drawModalButtons4(int x, int y, int w, const char *a, const char *b, const char *xb, const char *yb)
 {
     int bx = x + w - 32;
-    const char *pairs[3][2] = {{"A", a}, {"B", b}, {"X", xb}};
-    for (int i = 2; i >= 0; i--) {
+    const char *pairs[4][2] = {{"A", a}, {"B", b}, {"X", xb}, {"Y", yb}};
+    for (int i = 3; i >= 0; i--) {
         if (!pairs[i][1])
             continue;
         bx -= uiHintWidth(pairs[i][0], pairs[i][1]);
         uiHint(bx, y, pairs[i][0], pairs[i][1]);
         bx -= 24;
     }
+}
+
+static void drawModalButtons(int x, int y, int w, const char *a, const char *b, const char *xb)
+{
+    drawModalButtons4(x, y, w, a, b, xb, NULL);
 }
 
 static void drawHintRow(int x, int y, int w, const char *const *hints, int count)
@@ -6598,8 +7714,8 @@ static void drawModal(App *app)
         fontDrawClipped(FONT_BOLD, UI_H2, x + 92, y + 38, 560, m->title, C_TEXT);
         for (int i = 0; i < n; i++)
             fontDraw(FONT_REGULAR, 17, x + 40, y + 94 + i * 26, lines[i], C_TEXT2);
-        drawModalButtons(x, y + h - 44, 680, m->yes, m->kind == MODAL_CONFIRM ? m->no : NULL,
-                         m->kind == MODAL_CONFIRM ? m->extra : NULL);
+        drawModalButtons4(x, y + h - 44, 680, m->yes, m->kind == MODAL_CONFIRM ? m->no : NULL,
+                          m->kind == MODAL_CONFIRM ? m->extra : NULL, m->kind == MODAL_CONFIRM ? m->extra2 : NULL);
         return;
     }
     if (m->kind == MODAL_OPTIONS) {
@@ -6683,6 +7799,9 @@ static void drawModal(App *app)
         int rows = m->filter_count, w = 760;
         int h = 170 + rows * 58;
         panel(w, h, &x, &y);
+        // A tap outside the box closes it, as B does; one in it, between its rows, does nothing.
+        touchAdd(0, 0, GFX_WIDTH, GFX_HEIGHT, &m->outside, 1, K_B);
+        touchAdd(x, y, w, h, NULL, 0, 0);
         fontDrawClipped(FONT_BOLD, UI_H2, x + 32, y + 28, w - 64, m->title, C_TEXT);
         fontDrawClipped(FONT_REGULAR, 15, x + 32, y + 62, w - 64, m->text, C_TEXT2);
         int ry = y + 96;
@@ -6724,7 +7843,10 @@ static void drawModal(App *app)
             int lh = r->count * FILTER_ITEM_H + 12, ly = row_y + 50;
             if (ly + lh > GFX_HEIGHT - 12)
                 ly = row_y + 4 - lh;
-            touchAdd(0, 0, GFX_WIDTH, GFX_HEIGHT, NULL, 0, K_B);  // A tap anywhere else closes it.
+            if (ly < 12)  // Too long for either side (a site's categories): as low as it fits.
+                ly = GFX_HEIGHT - 12 - lh < 12 ? 12 : GFX_HEIGHT - 12 - lh;
+            touchAdd(x, y, w, h, NULL, 0, K_B);  // A tap anywhere else in the box closes the list.
+            touchAdd(lx, ly, lw, lh, NULL, 0, K_B);  // So does one on its edge (it may hang below the box).
             uiRing(lx, ly, lw, lh, 14, 1, C_OUTLINE);
             gfxFillRoundRect(lx, ly, lw, lh, 14, C_SURFACE2);
             for (int j = 0; j < r->count; j++) {
@@ -6746,22 +7868,158 @@ static void drawModal(App *app)
         drawHintRow(x, y + h - 44, w, hints, 3);
         return;
     }
+    if (m->kind == MODAL_QR) {
+        // One code: the phone page (its keyed address, so nothing is typed), made
+        // for this mod. On the phone: Open on the site, download, Send. The file
+        // installs here as this mod. X: the mod's page alone (sel 1), as before.
+        int w = 900, h = 480;
+        panel(w, h, &x, &y);
+        fontDrawClipped(FONT_BOLD, UI_H2, x + 32, y + 28, w - 64, m->title, C_TEXT);
+        const char *url = m->text;
+        if (!strncmp(url, "https://", 8))
+            url += 8;
+        if (!strncmp(url, "www.", 4))
+            url += 4;
+        bool nexus = strstr(url, "nexusmods.com") != NULL;
+        const char *site = nexus ? "Nexus Mods" : "GameBanana";
+        bool phone = app->phone_on && app->qr_size;
+        bool page_only = m->sel == 1 || !phone;
+        const uint8_t *modules = page_only ? app->link_qr : app->qr;
+        int size = page_only ? app->link_qr_size : app->qr_size;
+        int qx = x + 32, qy = y + 80, box = 330;
+        int quiet = 4, mod = box / (size + 2 * quiet);
+        mod = mod < 3 ? 3 : mod;
+        int side = (size + 2 * quiet) * mod;
+        gfxFillRoundRect(qx, qy, side, side, 14, GFX_RGB(255, 255, 255));
+        for (int r = 0; r < size; r++)
+            for (int c = 0; c < size; c++)
+                if (modules[r * size + c])
+                    gfxFillRect(qx + (quiet + c) * mod, qy + (quiet + r) * mod, mod, mod, GFX_RGB(0, 0, 0));
+        int tx = qx + box + 36, tw = x + w - 32 - tx, ty = qy;
+        char line[300];
+        if (page_only) {
+            snprintf(line, sizeof(line), "Scan it with your phone: the mod's page on %s opens.", site);
+            ty += uiText(FONT_REGULAR, 18, tx, ty, tw, 26, 4, line, C_TEXT) * 26 + 12;
+            if (!phone)
+                ty += uiText(FONT_REGULAR, 15, tx, ty, tw, 22, 4,
+                             "No network yet, so the file can't come back from the phone: connect the console "
+                             "to the same Wi-Fi as your phone.",
+                             C_TEXT2) * 22 + 12;
+        } else {
+            static const char *const how[3] = {"Scan it with your phone.", NULL, "Tap Send and pick the file."};
+            snprintf(line, sizeof(line), "Tap Open on %s and download the file.", site);
+            for (int i = 0; i < 3; i++) {
+                gfxFillCircle(tx + 13, ty + 13, 13, C_ACCENT_DIM);
+                char n[4];
+                snprintf(n, sizeof(n), "%d", i + 1);
+                fontDrawCentered(FONT_BOLD, 15, tx + 13, ty + 13, n, C_ACCENT);
+                ty += uiText(FONT_REGULAR, 18, tx + 40, ty, tw - 40, 26, 2, how[i] ? how[i] : line, C_TEXT) * 26 + 10;
+            }
+            snprintf(line, sizeof(line), "It installs here by itself, for %s.", app->sgame ? app->sgame->name : "this game");
+            ty += 6;
+            ty += uiText(FONT_BOLD, 17, tx, ty, tw, 25, 2, line, C_TEXT) * 25 + 16;
+            if (app->phone.verb[0]) {
+                double f = app->phone.total > 0 ? (double)app->phone.done / (double)app->phone.total : 0;
+                snprintf(line, sizeof(line), "Receiving %s  ·  %d%%", app->phone.file, (int)(f * 100));
+                fontDrawClipped(FONT_REGULAR, 15, tx, ty, tw, line, C_TEXT2);
+                uiProgress(tx, ty + 26, tw, 8, f, C_ACCENT);
+            } else {
+                uiSpinner((float)tx + 10, (float)ty + 10, 9, app->t, C_TEXT3);
+                fontDraw(FONT_REGULAR, 15, tx + 30, ty, "Waiting for the file. Keep this open.", C_TEXT2);
+            }
+            ty += 52;
+        }
+        if (nexus)
+            ty += uiText(FONT_REGULAR, 14, tx, ty, tw, 20, 3,
+                         "Nexus Mods asks you to log in. A free account can download: choose Slow download.",
+                         C_TEXT3) * 20 + 8;
+        else
+            ty += uiText(FONT_REGULAR, 14, tx, ty, tw, 20, 3,
+                         "Or skip the phone: press A on this page and KaiMods downloads it itself.", C_TEXT3) * 20 + 8;
+        snprintf(line, sizeof(line), "On a PC: %s", url);
+        fontDrawClipped(FONT_REGULAR, 14, tx, ty, tw, line, C_TEXT3);
+        drawModalButtons(x, y + h - 44, w, NULL, "Close", !phone ? NULL : page_only ? "Send code" : "Page only");
+        return;
+    }
     if (m->kind == MODAL_MENU) {
+        // Choices with a line under each (subs) are taller, in a wider box; text goes above them.
         int rows = m->item_count;
-        int h = 130 + rows * 52;
-        panel(520, h, &x, &y);
-        fontDrawClipped(FONT_BOLD, UI_H2, x + 32, y + 28, 456, m->title, C_TEXT);
-        int ry = y + 74;
+        bool two = false;
+        for (int i = 0; i < rows; i++)
+            two |= m->subs[i] != NULL;
+        int w = two ? 680 : 520, pitch = two ? 64 : 52, rh = two ? 58 : 46;
+        static char lines[6][256];
+        int tn = m->text[0] ? uiWrap(FONT_REGULAR, 15, m->text, w - 64, lines, 6) : 0;
+        int h = 130 + rows * pitch + (tn ? tn * 21 + 10 : 0);
+        panel(w, h, &x, &y);
+        fontDrawClipped(FONT_BOLD, UI_H2, x + 32, y + 28, w - 64, m->title, C_TEXT);
+        int ry = y + 70;
+        for (int i = 0; i < tn; i++)
+            fontDraw(FONT_REGULAR, 15, x + 32, ry + i * 21, lines[i], C_TEXT2);
+        ry += tn ? tn * 21 + 10 : 4;
         for (int i = 0; i < rows; i++) {
             bool sel = i == m->sel;
-            touchAdd(x + 24, ry, 472, 46, &m->sel, i, K_A);  // A tap chooses it.
-            gfxFillRoundRect(x + 24, ry, 472, 46, 12, sel ? C_SURFACE2 : C_SURFACE);
+            touchAdd(x + 24, ry, w - 48, rh, &m->sel, i, K_A);  // A tap chooses it.
+            gfxFillRoundRect(x + 24, ry, w - 48, rh, 12, sel ? C_SURFACE2 : C_SURFACE);
             if (sel)
-                gfxFillRoundRect(x + 24, ry + 9, 4, 28, 2, C_ACCENT);
-            fontDrawMiddle(FONT_BOLD, 16, x + 44, ry + 23, m->items[i], C_TEXT);
-            ry += 52;
+                gfxFillRoundRect(x + 24, ry + (rh - 28) / 2, 4, 28, 2, C_ACCENT);
+            if (two) {
+                fontDrawClipped(FONT_BOLD, 16, x + 44, ry + 8, w - 96, m->items[i], C_TEXT);
+                if (m->subs[i])
+                    fontDrawClipped(FONT_REGULAR, 13, x + 44, ry + 32, w - 96, m->subs[i], C_TEXT3);
+            } else {
+                fontDrawMiddle(FONT_BOLD, 16, x + 44, ry + 23, m->items[i], C_TEXT);
+            }
+            ry += pitch;
         }
-        drawModalButtons(x, y + h - 44, 520, m->yes, m->no, NULL);
+        drawModalButtons(x, y + h - 44, w, m->yes, m->no, NULL);
+        return;
+    }
+    if (m->kind == MODAL_CHECKS) {
+        int n = m->check_count, rows = n < MODAL_ROWS ? n : MODAL_ROWS, w = 860;
+        if (rows < 1)
+            rows = 1;
+        int h = 176 + rows * CHECK_PITCH;
+        panel(w, h, &x, &y);
+        fontDrawClipped(FONT_BOLD, UI_H2, x + 32, y + 28, w - 64, m->title, C_TEXT);
+        fontDrawClipped(FONT_REGULAR, 15, x + 32, y + 64, w - 64, m->text, C_TEXT2);
+        int list_y = y + 98, view_h = rows * CHECK_PITCH - 6;
+        if (!n)
+            fontDraw(FONT_REGULAR, 16, x + 44, list_y + 16, "Nothing here.", C_TEXT3);
+        modalFollow(m, rows, 0);
+        int px = smoothBy(&m->top, &m->smooth, 0, n, CHECK_PITCH, 6, view_h);
+        int ry = list_y - px;
+        touchScrollArea(x, list_y, w, view_h, SCROLL_CHECKS);
+        gfxSetClip(x, list_y, w, view_h);
+        touchClip(x, list_y, w, view_h);
+        for (int i = m->top; i < n && ry < list_y + view_h; i++) {
+            CheckRow r;
+            memset(&r, 0, sizeof(r));
+            m->check_row(app, i, &r);
+            bool sel = i == m->sel;
+            touchAdd(x + 24, ry, w - 48, 52, &m->sel, i, K_A);         // A tap: A (opens a folder, ticks the rest).
+            touchAdd(x + 24, ry, 60, 52, &m->sel, i, m->check_box_key);  // On the box: ticks it.
+            gfxFillRoundRect(x + 24, ry, w - 48, 52, 12, sel ? C_SURFACE2 : C_SURFACE);
+            if (sel)
+                gfxFillRoundRect(x + 24, ry + 10, 4, 32, 2, C_ACCENT);
+            gfxFillRoundRect(x + 40, ry + 14, 24, 24, 6,
+                             r.state == 2 ? C_ACCENT : r.state == 1 ? C_ACCENT_DIM : C_OUTLINE);
+            if (r.state)
+                uiIcon(ICON_CHECK, (float)x + 52, (float)ry + 26, 14, r.state == 2 ? C_ON_ACCENT : C_ACCENT);
+            if (r.game)
+                drawGameIcon(r.game, x + 76, ry + 7, 38, 8);
+            else
+                uiIcon(r.icon, (float)x + 95, (float)ry + 26, 18, r.opens ? C_ACCENT : C_TEXT3);
+            fontDrawClipped(FONT_BOLD, 16, x + 128, ry + 7, w - 200, r.label, C_TEXT);
+            fontDrawClipped(FONT_REGULAR, 13, x + 128, ry + 30, w - 200, r.sub, C_TEXT3);
+            if (r.opens)
+                fontDrawMiddle(FONT_BOLD, 20, x + w - 56, (float)ry + 26, ">", C_TEXT3);
+            ry += CHECK_PITCH;
+        }
+        gfxResetClip();
+        touchClipOff();
+        fontDrawMiddle(FONT_BOLD, 15, x + 32, (float)y + h - 32, m->status, C_TEXT2);
+        drawHintRow(x, y + h - 44, w, m->hints, m->hint_count);
         return;
     }
     if (m->kind == MODAL_DETAILS && m->mod) {
@@ -6825,6 +8083,60 @@ static void drawModal(App *app)
     }
 }
 
+// While files move over the cable (and a moment after): what's moving, and
+// what the PC did last, over the page's bottom right. It goes by itself.
+static void drawTransfers(App *app)
+{
+    if (!app->xfer_shown)
+        return;
+    XferEvent ev[5];
+    int n = xferLogRecent(ev, 5);
+    int w = 470, h = 108 + n * 26, x = GFX_WIDTH - 20 - w, y = BOTTOM - 8 - h;
+    touchAdd(x, y, w, h, NULL, 0, 0);  // Taps on it go nowhere (not to the page under it).
+    gfxBlendRoundRect(x + 4, y + 6, w, h, 18, GFX_RGB(0, 0, 0), 60);
+    uiRing(x, y, w, h, 18, 1, C_OUTLINE);
+    gfxFillRoundRect(x, y, w, h, 18, C_SURFACE);
+    const PcStatus *pc = &app->pc;
+    bool moving = pc->verb[0] != '\0';
+    char line[200];
+    if (moving && pc->total > 0)
+        snprintf(line, sizeof(line), "PC: %s  %d%%", pc->verb, (int)(pc->done * 100 / pc->total));
+    else
+        snprintf(line, sizeof(line), "PC: %s", moving ? pc->verb : "Done");
+    if (moving)
+        uiSpinner((float)x + 26, (float)y + 26, 8, app->t, C_ACCENT);
+    else
+        uiIcon(ICON_CHECK, (float)x + 26, (float)y + 26, 16, C_ON);
+    fontDrawMiddle(FONT_BOLD, 17, x + 46, (float)y + 26, line, C_TEXT);
+    if (pc->speed[0])
+        fontDrawMiddle(FONT_REGULAR, 13, x + w - 20 - fontTextWidth(FONT_REGULAR, 13, pc->speed), (float)y + 26,
+                       pc->speed, C_TEXT3);
+    // The file moving now, and how far.
+    fontDrawClipped(FONT_REGULAR, 15, x + 20, y + 46, w - 40, moving ? pc->file : "Nothing moving now", C_TEXT2);
+    double frac = moving ? (pc->total > 0 ? (double)pc->done / (double)pc->total : 0.0) : 1.0;
+    uiProgress(x + 20, y + 74, w - 40, 6, frac, moving ? C_ACCENT : C_ON);
+    // The last things the PC did, newest first.
+    for (int i = 0; i < n; i++) {
+        int ly = y + 92 + i * 26;
+        Color c = ev[i].kind == XFER_RECEIVED ? C_ON
+                  : ev[i].kind == XFER_SENT   ? C_INFO
+                  : ev[i].kind == XFER_FAILED || ev[i].kind == XFER_DELETED ? C_DANGER
+                                                                           : C_TEXT2;
+        const char *verb = xferVerb(ev[i].kind);
+        fontDraw(FONT_BOLD, 14, x + 20, ly + 4, verb, c);
+        int vx = x + 20 + 96;
+        char what[XFER_PATH_MAX + 64];
+        if (ev[i].bytes > 0 && (ev[i].kind == XFER_RECEIVED || ev[i].kind == XFER_SENT)) {
+            char size[32];
+            strBytes(size, sizeof(size), ev[i].bytes);
+            snprintf(what, sizeof(what), "%s  (%s)", pathName(ev[i].path), size);
+        } else {
+            snprintf(what, sizeof(what), "%s", pathName(ev[i].path));
+        }
+        fontDrawClipped(FONT_REGULAR, 14, vx, ly + 4, x + w - 20 - vx, what, C_TEXT);
+    }
+}
+
 static void drawToast(App *app)
 {
     if (!app->toast[0])
@@ -6841,14 +8153,7 @@ static void drawToast(App *app)
 static void drawPhone(App *app)
 {
     drawTitle("Your phone", "Send mods from your phone's browser, and save the Album's screenshots and videos to it.");
-    // The code: made again when the console's address or the key changes.
-    if (strcmp(app->phone_ip, app->ftp_ip) != 0 || strcmp(app->phone_qr_key, app->phone_key) != 0) {
-        strCopy(app->phone_ip, sizeof(app->phone_ip), app->ftp_ip);
-        strCopy(app->phone_qr_key, sizeof(app->phone_qr_key), app->phone_key);
-        snprintf(app->phone_url, sizeof(app->phone_url), "http://%s:%d/k/%s/", app->phone_ip, PHONE_PORT,
-                 app->phone_key);
-        app->qr_size = app->phone_ip[0] && app->phone_key[0] ? qrEncode(app->phone_url, app->qr) : 0;
-    }
+    phoneQr(app);
     const char *hints[] = {"Y", "New code", "B", "Back"};
     if (!app->phone_on || !app->qr_size) {
         drawEmpty(300, ICON_PHONE, app->phone_failed ? "The phone page didn't start" : "No network",
@@ -6879,8 +8184,15 @@ static void drawPhone(App *app)
         y += uiText(FONT_REGULAR, 17, rx, y, rw, 25, 2, steps[i], C_TEXT) * 25 + 10;
     }
     y += 8;
-    fontDraw(FONT_REGULAR, 14, rx, y, "Or type this in its browser:", C_TEXT3);
-    fontDrawClipped(FONT_BOLD, 17, rx, y + 22, rw, app->phone_url, C_TEXT);
+    // A PC can't scan the code: a short address, and a code to type there.
+    char addr[64], code[16];
+    snprintf(addr, sizeof(addr), "%s:%d", app->phone_ip, PHONE_PORT);
+    snprintf(code, sizeof(code), "%.3s %.3s", app->phone_code, app->phone_code + 3);
+    fontDraw(FONT_REGULAR, 14, rx, y, "On a PC (or to type it): open this address, and enter the code", C_TEXT3);
+    fontDraw(FONT_BOLD, 22, rx, y + 22, addr, C_TEXT);
+    int cx = rx + fontTextWidth(FONT_BOLD, 22, addr) + 28;
+    fontDraw(FONT_REGULAR, 15, cx, y + 27, "Code", C_TEXT3);
+    fontDraw(FONT_BOLD, 22, cx + fontTextWidth(FONT_REGULAR, 15, "Code") + 10, y + 22, code, C_ACCENT);
     y += 66;
     char line[300];
     if (app->phone.verb[0] && app->phone.total > 0) {
@@ -6888,19 +8200,21 @@ static void drawPhone(App *app)
                  (int)(app->phone.done * 100 / app->phone.total));
         uiChip(rx, y, line, C_ACCENT, C_ACCENT_DIM);
         uiProgress(rx, y + 40, rw - 20, 8, (double)app->phone.done / (double)app->phone.total, C_ACCENT);
+    } else if (app->phone.code_misses >= PHONE_CODE_TRIES) {
+        uiChip(rx, y, "Too many wrong codes typed: Y for a new code", C_WARN, C_WARN_DIM);
     } else {
         const char *state = app->phone.asked ? "Your phone has the page open" : "Waiting for your phone";
         uiChip(rx, y, state, app->phone.asked ? C_ON : C_TEXT2, app->phone.asked ? C_ON_DIM : C_SURFACE2);
     }
     y += 64;
     uiText(FONT_REGULAR, 15, rx, y, rw, 22, 4,
-           "No Nexus Mods Premium? Open a mod's page in Get mods: the phone page then links to it on nexusmods.com. "
-           "Download the file there (a free account can), and send it here.",
+           "Quickest for a mod: open it in Get mods and press Y. Scan that code, download the file on your phone "
+           "(Nexus Mods too, with a free account) and tap Send: it installs by itself.",
            C_TEXT2);
     uiHints(hints, 2);
 }
 
-// ---- Settings > Mode and background (drawing)
+// ---- Settings > Themes (drawing)
 
 #define LOOK_ROW_H 54
 #define LOOK_STEP 64
@@ -6929,38 +8243,37 @@ static void lookChoice(App *app, int index, int y, const char *left, const char 
     }
 }
 
+// The themes side by side, each with a dot of its colour; a tap picks one.
+static void themeChoice(App *app, int y)
+{
+    int pw = 150, sx = LEFT + 290, sy = y + 8;
+    gfxFillRoundRect(sx, sy, UI_THEMES * pw + 8, 38, 19, app->look_sel == LOOK_THEME ? C_TOP_BAR : C_SURFACE2);
+    for (int i = 0; i < UI_THEMES; i++) {
+        int px = sx + 4 + i * pw;
+        bool on = i == app->palette;
+        if (on)
+            gfxFillRoundRect(px, sy + 4, pw, 30, 15, C_ACCENT);
+        touchAdd(px, y, pw, LOOK_ROW_H, &app->theme_tap, i + 1, K_A);
+        int tw = fontTextWidth(FONT_BOLD, 15, UI_THEME_NAMES[i]), dx = px + (pw - tw - 18) / 2;
+        Color dot = uiThemeAccent(i, app->light);
+        gfxFillCircle(dx + 5, sy + 19, 6, on ? C_ON_ACCENT : dot);
+        if (on)
+            gfxFillCircle(dx + 5, sy + 19, 4, dot);
+        fontDrawMiddle(FONT_BOLD, 15, dx + 18, (float)sy + 19, UI_THEME_NAMES[i], on ? C_ON_ACCENT : C_TEXT2);
+    }
+}
+
 static void drawLook(App *app)
 {
-    drawTitle("Mode and background", NULL);
+    drawTitle("Themes", NULL);
     int y = TOP + 48, step = LOOK_STEP;
-    char text[160];
+    // The colours: plain greys, or a game series'.
+    lookRow(app, LOOK_THEME, y, "Theme", "Its colours", 220);
+    themeChoice(app, y);
+    y += step;
     // Dark or light.
     lookRow(app, LOOK_MODE, y, "Mode", "Left and right, or A", 220);
     lookChoice(app, LOOK_MODE, y, "Dark", "Light", app->light ? 1 : 0);
-    y += step;
-    // The picture.
-    bool has = uiHasWallpaper();
-    lookRow(app, LOOK_PICTURE, y, "Picture",
-            has ? "Fills the screen behind everything. A to change it or remove it."
-                : "None. Choose one in Files: a picture, X, Use as wallpaper.",
-            RIGHT - LEFT - 160);
-    const char *chip = has ? "On" : "None";
-    uiChip(RIGHT - uiChipWidth(chip) - 20, y + 15, chip, has ? C_ON : C_TEXT2, has ? C_ON_DIM : C_SURFACE2);
-    y += step;
-    snprintf(text, sizeof(text), "%d%% %s over the picture", app->wall_dim, app->light ? "white" : "dark");
-    lookRow(app, LOOK_DIM, y, "Dimming", text, 260);
-    {
-        int bx = LEFT + 290, bw = RIGHT - LEFT - 290 - 30;
-        gfxFillRoundRect(bx, y + 21, bw, 12, 6, C_SURFACE2);
-        if (app->wall_dim > 0)
-            gfxFillRoundRect(bx, y + 21, bw * app->wall_dim / 90, 12, 6, C_ACCENT);
-        // A tap on the bar sets it there (0 to 90 in steps of 10).
-        for (int k = 0; k <= 9; k++) {
-            int x0 = k == 0 ? bx - 30 : bx + bw * (2 * k - 1) / 18;
-            int x1 = k == 9 ? bx + bw + 30 : bx + bw * (2 * k + 1) / 18;
-            touchAdd(x0, y, x1 - x0, LOOK_ROW_H, &app->dim_pick, 1 + k * 10, 0);
-        }
-    }
     y += step;
     // Pages sliding, or (easier on some eyes) fading.
     lookRow(app, LOOK_MOTION, y, "Motion",
@@ -6973,38 +8286,37 @@ static void drawLook(App *app)
 // ---- The tour (drawing)
 
 // A page's picture, in the card at x, y (w by h).
-static void tourArt(int page, int x, int y, int w, int h)
+static void tourArt(const TourPage *t, int x, int y, int w, int h)
 {
     int cx = x + w / 2, cy = y + h / 2;
-    switch (page) {
-    case 0:  // The logo.
+    if (t->icon == TOUR_LOGO) {
         gfxFillRoundRect(cx - 90, cy - 90, 180, 180, 48, C_ACCENT);
         fontDrawCentered(FONT_BOLD, 110, (float)cx, (float)cy, "K", C_ON_ACCENT);
-        break;
-    default: {
-        static const Icon icons[TOUR_PAGES] = {ICON_INFO, ICON_GAMES, ICON_DUMP, ICON_PHONE};
+    } else {
         gfxFillCircle(cx, cy, 120, C_ACCENT_DIM);
-        uiIcon(icons[page], (float)cx, (float)cy, 72, C_ACCENT);
-        break;
-    }
+        uiIcon(t->icon, (float)cx, (float)cy, 72, C_ACCENT);
     }
 }
 
 static void drawTour(App *app)
 {
-    int page = app->tour_page < 0 || app->tour_page >= TOUR_PAGES ? 0 : app->tour_page;
-    const TourPage *t = &TOUR[page];
+    const Tour *tour = tourNow(app);
+    int pages = tour->count;
+    int page = app->tour_page < 0 || app->tour_page >= pages ? 0 : app->tour_page;
+    const TourPage *t = &tour->pages[page];
     // The name at the top left, how far along at the top right.
     gfxFillRoundRect(LEFT, 20, 34, 34, 10, C_ACCENT);
     fontDrawCentered(FONT_BOLD, 22, LEFT + 17, 37, "K", C_ON_ACCENT);
     fontDrawMiddle(FONT_BOLD, 24, LEFT + 46, 37, KAIMODS_NAME, C_TEXT);
+    fontDrawMiddle(FONT_REGULAR, 15, LEFT + 46 + fontTextWidth(FONT_BOLD, 24, KAIMODS_NAME) + 8, 40,
+                   "v" KAIMODS_VERSION, C_TEXT3);
     char along[32];
-    snprintf(along, sizeof(along), "%d of %d", page + 1, TOUR_PAGES);
+    snprintf(along, sizeof(along), "%d of %d", page + 1, pages);
     fontDrawMiddle(FONT_REGULAR, 16, RIGHT - fontTextWidth(FONT_REGULAR, 16, along), 37, along, C_TEXT2);
     // The picture, then what to know beside it.
     int ax = LEFT + 20, ay = 148, aw = 420, ah = 440;
     gfxFillRoundRect(ax, ay, aw, ah, 28, C_SURFACE);
-    tourArt(page, ax, ay, aw, ah);
+    tourArt(t, ax, ay, aw, ah);
     int x = ax + aw + 60, w = RIGHT - x;
     static char lines[4][256];
     int text_h = 58 + uiWrap(FONT_REGULAR, 19, t->lead, w, lines, 3) * 28 + 22;
@@ -7027,8 +8339,8 @@ static void drawTour(App *app)
         y += uiText(FONT_REGULAR, 18, x + 34, y, w - 34, 26, 3, text, C_TEXT) * 26 + 14;
     }
     // At the bottom: a dot for each page (tap one to go there), and the buttons.
-    int dots_w = (TOUR_PAGES - 1) * 20 + 26, dx = (GFX_WIDTH - dots_w) / 2, dy = GFX_HEIGHT - 24;
-    for (int i = 0; i < TOUR_PAGES; i++) {
+    int dots_w = (pages - 1) * 20 + 26, dx = (GFX_WIDTH - dots_w) / 2, dy = GFX_HEIGHT - 24;
+    for (int i = 0; i < pages; i++) {
         if (i == page) {
             gfxFillRoundRect(dx, dy - 4, 26, 8, 4, C_ACCENT);
             touchAdd(dx - 4, dy - 20, 34, 40, &app->tour_tap, i + 1, 0);
@@ -7039,10 +8351,10 @@ static void drawTour(App *app)
             dx += 8 + 12;
         }
     }
-    const char *last[] = {"B", "Back", "A", "Start"};
+    const char *last[] = {"B", "Back", "A", tour->last};
     const char *first[] = {"A", "Next", "+", "Skip"};
     const char *middle[] = {"B", "Back", "A", "Next", "+", "Skip"};
-    if (page == TOUR_PAGES - 1)
+    if (page == pages - 1)
         uiHints(last, 2);
     else if (page == 0)
         uiHints(first, 2);
@@ -7088,8 +8400,8 @@ static void drawScreen(App *app)
     }
     uiBackground();
     drawTopBar(app);
-    drawBottomStatus(app);
     drawPage(app);
+    drawBottomStatus(app);  // After the page: its button hints say where the bar has room.
 }
 
 // ---- Pages that slide: what changed, and drawing it moving
@@ -7131,7 +8443,7 @@ static PageKey pageKey(const App *app)
         k.sub = app->tour_page;
         k.depth = 42;
         break;
-    default: break;  // A game's page, Mode and background, the log.
+    default: break;  // A game's page, Themes, the log.
     }
     return k;
 }
@@ -7417,6 +8729,7 @@ void appDraw(App *app)
 {
     app->dirty = false;
     touchClear();
+    uiHintsReset();
     uiSetHintTap(hintTap);  // Every button hint drawn can be tapped.
     double now = nowSeconds(app);
     slideDetect(app);
@@ -7435,6 +8748,7 @@ void appDraw(App *app)
     gfxResetBounds();
     gfxResetClip();
     gfxSnapTake(SNAP_LAST);  // What's on screen, under any message or question, for the next change.
+    drawTransfers(app);  // Over the page (not in its snapshot), under a toast, a task or a question.
     drawToast(app);  // Under a task or a question, which dim it.
     if (app->task.active)
         drawTask(app);
@@ -7442,7 +8756,8 @@ void appDraw(App *app)
         drawModal(app);
     // What a finger is on looks pressed until it lifts (or moves: then it scrolls).
     TouchHit pressed;
-    if (!moving && touchPressed(&s_touch, &pressed))
+    if (!moving && touchPressed(&s_touch, &pressed) && (pressed.var || pressed.key) &&
+        (pressed.w < GFX_WIDTH || pressed.h < GFX_HEIGHT))  // Not "anywhere else", or a gap that does nothing.
         gfxBlendRoundRect(pressed.x, pressed.y, pressed.w, pressed.h, pressed.h < 28 ? pressed.h / 2 : 14, C_TEXT,
                           40);
     if (moving)

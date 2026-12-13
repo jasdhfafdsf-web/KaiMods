@@ -281,14 +281,26 @@ static const struct {
     const char *version;
     const char *build_id;
 } KNOWN[] = {
-    {"0100f2c0115b6000", "1.0.0", "082CE09B06E33A123CB1E2770F5F9147709033DB"},  // TotK, from the user's dump
+    // TotK (the Switch 1 game: its Switch 2 Edition runs as 04... with code of its own).
+    // 1.0.0 and 1.2.0 from dumps; the others from mods' code patches for every version,
+    // whose patches for those two name the same builds.
+    {"0100f2c0115b6000", "1.0.0", "082CE09B06E33A123CB1E2770F5F9147709033DB"},
+    {"0100f2c0115b6000", "1.1.0", "D5AD6AC71EF53E3E52417C1B81DBC9B4142AA3B3"},
+    {"0100f2c0115b6000", "1.1.1", "168DD518D925C7A327677286E72FEDA833314919"},
+    {"0100f2c0115b6000", "1.1.2", "9A10ED9435C06733DA597D8094D9000AB5D3EE60"},
+    {"0100f2c0115b6000", "1.2.0", "6F32C68DD3BC7D77AA714B80E92A096A737CDA77"},
+    {"0100f2c0115b6000", "1.2.1", "9B4E43650501A4D4489B4BBFDB740F26AF3CF850"},
+    {"0100f2c0115b6000", "1.4.0", "6265F94D606242CE730EF721A8037DDA8E4BFC63"},
+    {"0100f2c0115b6000", "1.4.1", "965EAB9CEB8EB867F747DA772022C95065C9B927"},
+    {"0100f2c0115b6000", "1.4.2", "5CB42B1CF25469FB0635FD046453D843C18BC8AB"},
+    {"0100f2c0115b6000", "1.4.3", "277178B7DBA1B6D4949A84778D4ABC58B31B34F5"},
 };
 
 void gamesBuildId(Game *g)
 {
     if (g->build_id[0])
         return;
-    // A DumpTruck (or GameDump) dump of this game, made for the version it has now.
+    // A KaiMods (or GameDump) dump of this game, made for the version it has now.
     static DumpInfo dumped;
     if (dumpInfoLoad(g->program_id, &dumped) && dumped.build_id[0] && !strcmp(dumped.code_version, g->version))
         strCopy(g->build_id, sizeof(g->build_id), dumped.build_id);

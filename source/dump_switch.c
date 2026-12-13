@@ -1,4 +1,4 @@
-// Dumping for DumpTruck (console only), grown from GameDump 1.6. See dump.h.
+// KaiMods' dumper (console only), grown from GameDump 1.6. See dump.h.
 #ifdef __SWITCH__
 
 #include <switch.h>
@@ -1037,7 +1037,7 @@ bool dumpGame(const GameList *games, const Game *g, int what, const DumpUi *ui, 
     char folder[KM_PATH_MAX], path[KM_PATH_MAX];
     dumpFolder(g, folder, sizeof(folder));
     mkdirs(folder);
-    snprintf(path, sizeof(path), "%s/dumptruck-log.txt", folder);
+    snprintf(path, sizeof(path), "%s/kaimods-dump-log.txt", folder);
     g_log = fopen(path, "w");
     FILE *info = NULL;
     if (what & (DUMP_CODE | DUMP_DATA | DUMP_ALLDATA)) {
@@ -1078,7 +1078,7 @@ bool dumpGame(const GameList *games, const Game *g, int what, const DumpUi *ui, 
         fclose(info);
     rec.updated = 0;  // Now.
     if (!dumpInfoSave(g->program_id, &rec))
-        say("Could not save dumptruck.ini on the SD card.");
+        say("Could not save kaimods-dump.ini on the SD card.");
     GuideFacts facts = {g->name,
                         g->program_id,
                         g->folder,

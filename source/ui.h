@@ -10,8 +10,8 @@
 #include "gfx.h"
 #include "image.h"
 
-// The colours every screen uses: the dark set (black and greys) or the light
-// set (white and greys), chosen in Settings, Mode and background.
+// The colours every screen uses: a theme's dark set or light set, chosen in
+// Settings, Themes (the plain greys, or colours after a game series).
 typedef struct {
     Color bg_top, bg_bottom;              // The gradient behind everything.
     Color surface, surface2, outline;     // Boxes, a picked box, edges.
@@ -51,8 +51,13 @@ extern UiTheme g_ui;
 #define C_TOP_BAR (g_ui.top_bar)
 #define C_BUTTON (g_ui.button)
 
-// The dark set (light false) or the light one.
-void uiThemeSet(bool light);
+// Themes: 0 the plain greys, then Mario, Zelda and Pokémon colours.
+#define UI_THEMES 4
+extern const char *const UI_THEME_NAMES[UI_THEMES];
+// A theme's dark set (light false) or its light one.
+void uiThemeSet(int theme, bool light);
+// A theme's highlight colour, for showing the choice.
+Color uiThemeAccent(int theme, bool light);
 // White or near-black, whichever reads better on a full fill of c.
 Color uiInkOn(Color c);
 
@@ -82,15 +87,8 @@ typedef enum {
     ICON_PHONE,
 } Icon;
 
-// The background: the mode's grey gradient. A picture (uiWallpaperSet) goes
-// over it, filling the screen, dimmed by uiWallpaperDim.
+// The background: the mode's grey gradient.
 void uiBackground(void);
-// Takes the picture's pixels (img is emptied). One of GFX_FB_WIDTH x
-// GFX_FB_HEIGHT fills the screen; one of another size is centred.
-void uiWallpaperSet(Image *img);
-bool uiHasWallpaper(void);
-void uiWallpaperClear(void);
-void uiWallpaperDim(int percent);  // 0-90: how much goes over the picture (black, or white when light).
 // A rounded card; selected ones are lighter with an accent ring.
 void uiCard(int x, int y, int w, int h, bool selected);
 // The same in other colours (a game's box): fill, and fill_sel when selected.
@@ -112,6 +110,10 @@ void uiSetHintTap(UiHintTap fn);
 int uiHintWidth(const char *button, const char *label);
 // Button hints right-aligned in the bottom bar: pairs of button, label.
 void uiHints(const char *const *pairs, int count);
+// Where this frame's uiHints row begins (GFX_WIDTH when there's none): text
+// beside it at the bottom keeps clear of it. uiHintsReset at the start of a frame.
+int uiHintsLeft(void);
+void uiHintsReset(void);
 void uiProgress(int x, int y, int w, int h, double fraction, Color color);
 // A spinner (animated by t, in seconds).
 void uiSpinner(float cx, float cy, float r, double t, Color color);

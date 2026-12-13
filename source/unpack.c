@@ -13,7 +13,7 @@
 
 bool archiveIsArchiveName(const char *name)
 {
-    static const char *const exts[] = {".zip", ".7z", ".rar", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2"};
+    static const char *const exts[] = {".zip", ".7z", ".rar", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".bnp"};
     for (size_t i = 0; i < sizeof(exts) / sizeof(exts[0]); i++)
         if (strEndsWithCase(name, exts[i]))
             return true;

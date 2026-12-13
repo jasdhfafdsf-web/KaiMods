@@ -53,7 +53,7 @@ download is the same file.
 
 You need a Switch 2 with kaiHEN and hbmenu.
 
-1. Download the newest release's zip (for example `KaiMods-1.0.2.zip`) from
+1. Download the newest release's zip (for example `KaiMods-1.0.3.zip`) from
    the Releases page.
 2. Copy the `switch` folder from it onto the top level of the SD card,
    merging it with the one there. The app ends up at
@@ -72,10 +72,11 @@ open.
 ![The tour's first page](screenshots/00-tour-first-start.png)
 
 The very first time KaiMods opens, a short tour comes up: four pages on
-what KaiMods does, getting mods, dumping a game (step by step), and sending
-mods from your phone or PC (step by step). A (or a swipe, or a tap on its
+what KaiMods does, getting mods, dumping a game (step by step), and getting
+mods with your phone through a mod's QR code, or from a PC (step by step). A (or a swipe, or a tap on its
 dots) goes through it, B goes back a page, and + skips it. It's kept as seen as soon as it shows, so it never comes back by
-itself, even if KaiMods is closed halfway. **Settings, Tour** shows it again
+itself, even if KaiMods is closed halfway. After an update, a shorter tour
+shows what's new in that version, once. **Settings, Tour** shows either again
 whenever you like.
 
 ## How it's laid out
@@ -84,12 +85,14 @@ Three tabs, switched with L and R:
 
 | Tab | What it does |
 | --- | --- |
-| **Games** | Your games. A opens a game's page, Y goes straight to its Get mods, ZR dumps it for modding, ZL filters the list. |
+| **Games** | Your games. A opens a game's page, Y goes straight to its Get mods, ZR dumps it for modding, X dumps every game's code, ZL filters the list. |
 | **Files** | The SD card, External Storage (a USB drive) and Your phone. Copy, move, rename, delete, make folders, view pictures and text, and install an archive or folder as a mod. |
-| **Settings** | Mods for every game on/off, your Nexus Mods account, kaiHEN's mod loader, dark or light mode, a background picture and how pages move, the log, the tour, about. |
+| **Settings** | Mods for every game on/off, your Nexus Mods account, kaiHEN's mod loader, dark or light mode and how pages move, the log, the tour, about. |
 
 The top bar shows the FTP address at the left, next to KaiMods, and whether a
-PC is connected at the right (see **Your PC and FTP** below).
+PC is connected at the right (see **Your PC and FTP** below). Tap **L** or
+**R** there to go to the tab before or after from any page, and tap the **K**
+to close KaiMods and go back to the homebrew menu (as + does).
 
 **A game's page** has everything for that game: its mods with on/off
 switches (A), details (X), **Get mods** (Y), and a card that says whether the
@@ -143,7 +146,7 @@ between them:
 
 | Tab | What's in it |
 | --- | --- |
-| **Verified** | Mods checked on a PC for your exact version (Tears of the Kingdom 1.0.0 for now). Only shown when there are some. |
+| **Verified** | Mods checked on a PC for your exact version, with only the files for it (Tears of the Kingdom, every version from 1.0.0 to 1.4.3). Only shown when there are some. |
 | **GameBanana** | Every mod GameBanana has for the game. |
 | **Nexus Mods** | Every mod Nexus Mods has for the game (adult mods are left out). |
 
@@ -193,15 +196,19 @@ for an older version isn't used: the game says **Dump again**.
 
 | Line | Choices |
 | --- | --- |
-| Version | **Only your version** (the usual: mods made for another version are hidden), Every version |
 | Show | **Works and not sure** (the usual), Works only, Everything (with Won't work) |
 | DLC | Any, Hide DLC mods, Only DLC mods (going by each mod's name and description) |
+| Category | **Every category**, or one of the site's own for the game (GameBanana: Gameplay, Models, UI, Sounds...; Nexus Mods: Gameplay, Visuals and Graphics, Armour...), most mods first, with how many each has |
+
+Mods for every version of the game are listed (each is still marked **Other
+version** when it was made for another one). A category asks the site for
+that category's mods only; Verified uses its own mods' categories. A tap
+outside the filter's box closes it (keeping what you picked).
 
 The line under the title says how many mods the filter hides, and the pill is
 lit while the filter isn't the usual one. X puts it back.
 
-**Freedom:** nothing is out of reach. Set the filter to **Everything** and
-**Every version**, open any mod in **Won't work** and press A: KaiMods says
+**Freedom:** nothing is out of reach. Set the filter to **Everything**, open any mod in **Won't work** and press A: KaiMods says
 what it found and asks; **Try anyway** downloads it and installs whatever
 kaiHEN can load from it. The same goes for a file made for another version or
 a PC-looking mod installed from Files: KaiMods tells you, then lets you
@@ -212,7 +219,7 @@ choose.
 | L / R | Site |
 | Up / Down, Left / Right | Move (Left/Right jump 4) |
 | A | Open the mod's page; on it, A installs the chosen file |
-| Y / X | Search / clear the search |
+| Y / X | Search / clear the search (on a mod's page, Y shows its QR code) |
 | ZL | Filter |
 | ZR | Order: a list to pick from (most downloaded or endorsed, recently updated, newest...) |
 | − | The game's name on that site, when the site calls it something else |
@@ -221,6 +228,12 @@ choose.
 A mod's page lists every file with its own verdict, the best one chosen.
 After installing, KaiMods asks whether to turn it on and shows it on the
 game's page.
+
+**A mod's QR code.** Y on a mod's page shows a QR code that opens the mod's
+own page on Nexus Mods or GameBanana in your phone's browser: download the
+file there. Under the code are the phone page's short address and code (see
+**Your phone**): open it on the phone to send the file back, and KaiMods
+asks to install it. For a PC, it shows the mod's short address.
 
 **A mod's pictures.** A mod's page shows its first picture, with how many
 it has. Tap it (or X) to see them all, the whole screen each, as large as
@@ -287,8 +300,9 @@ them.
 
 ## Dump for modding
 
-ZR on a game (in Your games, or on its page) dumps what making mods needs into
-`sdmc:/kaihen-dump/<program ID>/`:
+ZR on a game (in Your games, or on its page) opens the dump menu: **Quick
+dump**, **Every game file**, **Pick files** and **Code of several games**. A
+dump holds what making mods needs, in `sdmc:/kaihen-dump/<program ID>/`:
 
 - the program code of a Switch 1 game, unpacked for reading, to make code
   patches (Switch 2 games' code can't be read on this console);
@@ -297,8 +311,20 @@ ZR on a game (in Your games, or on its page) dumps what making mods needs into
 - a few small files mods are built on (archive headers, size tables);
 - `AI-README.md`, a guide to making mods from the dump, for you or an AI.
 
-**Every file** (X instead of A) also copies the game's data files to the SD
-card, to build mods from (it checks the free space first, and a stopped copy
+**Pick files** (while the game is running) shows the game's files folder by
+folder, from the list its dump made (KaiMods makes the list first if there
+isn't one yet). A opens a folder or ticks a file, X ticks a whole folder, Y
+types names, parts of names or paths (`zonai`, `*.bfres`, `Pack/Actor/`), and
+the bottom line says how many files are picked and their size; + dumps them,
+on top of the list and the key files. The picks are added to `want.txt` next
+to the dump, which you can also edit by hand. **Code of several games** lists
+every game to tick (X ticks the ones not dumped for their version yet) and
+dumps their code one after another: Switch 2 games (whose code can't be read)
+are skipped, and B stops it. The record of each dump is `kaimods-dump.ini` (older dumps'
+`dumptruck.ini` is still read).
+
+**Every game file** (in the dump menu) also copies the game's data files to the
+SD card, to build mods from (it checks the free space first, and a stopped copy
 carries on where it left off). Either way, **a dump isn't a copy of the
 game**: it can't be played or installed. Dumping only reads: the game is
 never changed. Dumps are for modding your own games: don't share them.
@@ -326,7 +352,7 @@ console after changing it; Settings says so.
 
 - **SD card** and **External Storage**: press A to open a folder, view a picture or a
   text file, or install an archive. X shows what you can do: Install as mod,
-  Copy, Move, Rename, Delete, New folder, and Use as wallpaper for a picture.
+  Copy, Move, Rename, Delete and New folder.
   After Copy or Move, open the folder it goes to and press Y (- cancels).
 - Copies are written under a temporary name, checked byte for byte, then
   renamed. A move deletes the original only after its copy checked out. Free
@@ -347,6 +373,11 @@ Both are on whenever KaiMods is open: nothing to turn on or off.
   Windows: File Explorer, under This PC. Mac: an MTP app such as OpenMTP. The
   top right of KaiMods says **PC connected**, or how far a copy has got. When
   a file arrives, KaiMods says so and refreshes the folder or the game's mods.
+  While files move over the cable, a box at the bottom right shows the file
+  moving now and how far it is, and the last things the PC did (Received,
+  Sent, Deleted, Moved, Renamed, New folder, Failed). It goes by itself a
+  second after nothing moves. A file the PC announced but never sent (a
+  cancelled copy, a pulled cable) doesn't leave an empty file behind.
 - **FTP**: the address is at the top left, next to KaiMods (for example
   **FTP 192.168.1.20:5000**). Any user name, no password. `/sd` is the SD
   card, `/usb` External Storage (when a drive is connected), `/album` and
@@ -367,31 +398,41 @@ is. Other files just get a note.
 
 ![Your phone](screenshots/53-phone.png)
 
-**Files, Your phone** shows a code. On a phone on the same Wi-Fi, point the
-camera at it and open the link (or type the address under it). The page
-that opens, in the phone's own browser (nothing to install):
+**Files, Your phone** shows a QR code. On a phone on the same Wi-Fi, point
+the camera at it and open the link. On a PC (or to type it), open the short
+address under it (for example **192.168.1.20:8090**) and enter the 6-digit
+code shown with it. After 10 wrong codes, the page stops taking codes until
+**Y, New code**. The page that opens, in the phone's own browser (nothing to
+install):
 
 - **Send a mod to your Switch**: choose files on the phone. They go to
   `sdmc:/Downloads`, and KaiMods asks whether to install each mod. A name
   that's taken gets `(2)`, `(3)` and so on; nothing is overwritten.
 - **Album**: the Switch's screenshots and videos, newest first. Tap one to
   open it, or **Save** to keep it on the phone.
-- **Open on Nexus Mods**: while a Nexus mod's page is open in KaiMods, the
-  phone page links to it, so you can download it there with a free account
-  and send it straight back (see **Nexus Mods account** above).
+- **Open on GameBanana** / **Open on Nexus Mods**: while a mod's page is
+  open in KaiMods, the phone page links to it, so you can download it there
+  (on Nexus, with a free account) and send it straight back (see **Nexus
+  Mods account** above).
 
 The page works only on your own network, while KaiMods is open (from the
 first time you open Your phone until KaiMods closes); nothing goes through
 the internet. Its address has a random key in it, made new each time it
-starts and with **Y, New code**: an old address, or one without the key,
-gets nothing. Once the phone has the page open, Your phone says
+starts and with **Y, New code**: an old address, or one without the key or
+the right code, gets nothing. Once the phone has the page open, Your phone says
 **Connected** and shows what it's sending. The page uses port 8090.
 
-## Dark or light, and a background picture
+## Themes: colours, dark or light, and motion
 
-![Mode and background](screenshots/18b-look.png)
+![Themes](screenshots/18b-look.png)
 
-KaiMods is black, white and gray. **Settings, Mode and background**:
+KaiMods is black, white and gray, or in a game series' colours. **Settings,
+Themes**:
+
+- **Theme**: **Plain** (the grays below), **Mario** (red, blue, coin yellow,
+  pipe green), **Zelda** (Hylian gold, forest green, Sheikah blue) or
+  **Pokémon** (the logo's yellow and blue, the Poké Ball's red). Each has a
+  dark and a light set, kept soft and easy to read.
 
 - **Mode**: **Dark** (charcoal and dark gray with soft white text: no pure
   black or glaring white, easy on the eyes in a dark room, still easy to
@@ -406,20 +447,11 @@ KaiMods is black, white and gray. **Settings, Mode and background**:
 
 ![The Games screen in Light mode](screenshots/18d-games-light.png)
 
-- **Picture**: a picture fills the whole screen behind everything. Choose
-  it in Files: select a picture, press X and pick **Use as wallpaper** (one
-  sent from your phone is in Downloads). A on Picture to remove it. KaiMods
-  keeps its own copy on the SD card.
-- **Dimming**: how much dark (or white, in Light mode) goes over the picture
-  so the text stays easy to read, from 0% to 90%. Left and right, or tap the
-  bar where you want it.
 - **Motion**: **Full**, pages slide like a phone's and follow your finger
   (see **Touch** below); **Reduced**, pages fade in place and nothing moves
   with your finger (a long or quick drag to the right still goes back).
 
-![A picture behind everything](screenshots/18e-picture.png)
-
-The mode, the picture, the dimming and the motion are kept for next time.
+The theme, the mode and the motion are kept for next time.
 
 ## Touch
 
@@ -432,7 +464,8 @@ The touchscreen works like a phone's:
   (**A Open**, **B Back**, **ZL Filter** and the rest), the L and R pills,
   the answers in a question (such as **Delete** and **Cancel**), the tabs at
   the top, the site tabs in Get mods, the **<** and **>** arrows in the
-  filters, the Dark and Light switch, and the dimming bar. While your finger
+  filters, the Dark and Light switch, and the K at the top left (it closes
+  KaiMods). While your finger
   is on something, it's shaded, so you can see what a lift will press.
 - **Drag** a list (games, mods, Get mods, files, pictures, text, the log,
   a mod's files) to scroll it; it follows your finger. A drag never presses
@@ -455,7 +488,7 @@ The touchscreen works like a phone's:
 
 ![A game's page pulled to the right: Your games shows under it](screenshots/50b-slide-drag-back.png)
 
-Prefer no sliding? **Settings, Mode and background, Motion: Reduced**.
+Prefer no sliding? **Settings, Themes, Motion: Reduced**.
 
 ## Smooth
 

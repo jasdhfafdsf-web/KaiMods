@@ -9,6 +9,7 @@
 #include <unistd.h>
 
 #include "dump.h"
+#include "dumpinfo.h"
 #include "font.h"
 #include "font_system.h"
 #include "gallery.h"
@@ -16,6 +17,7 @@
 #include "gfx.h"
 #include "net.h"
 #include "places.h"
+#include "xferlog.h"
 #include "util.h"
 
 // ---------------------------------------------------------------- games
@@ -65,6 +67,7 @@ void gamesLoad(GameList *list)
     list->items[0].dlc_count = 1;  // Shadow of the Erdtree.
     list->items[0].has_update = list->items[2].has_update = true;
     list->items[1].dlc_count = 2;
+    list->items[2].running = true;  // hbmenu opened by starting it holding R: its data can be dumped.
 }
 
 void gamesFree(GameList *list)
@@ -101,7 +104,8 @@ bool dumpGame(const GameList *games, const Game *g, int what, const DumpUi *ui, 
     char line[200];
     snprintf(line, sizeof(line), "%s  (%016llX, version %s)", g->name, (unsigned long long)g->program_id, g->version);
     ui->say(line, ui->user);
-    ui->say("Output: sdmc:/kaihen-dump/0100F2C0115B6000/", ui->user);
+    snprintf(line, sizeof(line), "Output: sdmc:/kaihen-dump/%016llX/", (unsigned long long)g->program_id);
+    ui->say(line, ui->user);
     if (what & DUMP_CODE) {
         ui->say("Code (ExeFS): opening it...", ui->user);
         ui->say("  Trying the base game (v0, cartridge)...", ui->user);
@@ -111,7 +115,33 @@ bool dumpGame(const GameList *games, const Game *g, int what, const DumpUi *ui, 
         ui->say("  main: 48000000 bytes, checked.", ui->user);
         ui->say("  main: build ID 082CE09B06E33A123CB1E2770F5F9147709033DB, LZ4 compressed", ui->user);
     }
-    if (what & DUMP_DATA) {
+    if ((what & DUMP_DATA) && g->running) {
+        // As the console makes it: the list of every data file, for this version.
+        static const char *const LIST = "# size\tpath\n16384\t/System/Resource/ResourceSizeTable.Product.rsizetable.zs\n"
+                                        "1048576\t/Pack/Actor/Zonai_Rocket.pack.zs\n2097152\t/Pack/Actor/Zonai_Fan.pack.zs\n"
+                                        "524288\t/Pack/Actor/Player.pack.zs\n131072\t/Pack/Bootup.pack.zs\n"
+                                        "4194304\t/Model/Zonai_Device.bfres.zs\n3145728\t/Model/Link.bfres.zs\n"
+                                        "65536\t/Event/Opening.bfevfl.zs\n262144\t/UI/Font/Main.bfttf\n1024\t/version.txt\n";
+        ui->say("Data (RomFS): listing every file...", ui->user);
+        for (int i = 0; i <= 10; i++)
+            ui->progress("Listing data files", i * 100, 1000, ui->user);
+        static DumpInfo d;
+        dumpInfoLoad(g->program_id, &d);
+        strCopy(d.name, sizeof(d.name), g->name);
+        strCopy(d.data_version, sizeof(d.data_version), g->version);
+        d.data_files = 10;
+        d.data_bytes = 11410432;
+        dumpInfoSave(g->program_id, &d);
+        char folder[KM_PATH_MAX], path[KM_PATH_MAX];
+        dumpInfoFolder(g->program_id, folder, sizeof(folder));
+        snprintf(path, sizeof(path), "%s/romfs_list.txt", folder);
+        FILE *f = fopen(path, "w");
+        if (f) {
+            fputs(LIST, f);
+            fclose(f);
+        }
+        ui->say("  10 files, 10.9 MB in total: romfs_list.txt", ui->user);
+    } else if (what & DUMP_DATA) {
         ui->say("Data (RomFS): opening it...", ui->user);
         ui->say("  The data could not be opened from here. To include it, start this", ui->user);
         ui->say("  game while holding R, then open KaiMods and dump it again.", ui->user);
@@ -120,9 +150,11 @@ bool dumpGame(const GameList *games, const Game *g, int what, const DumpUi *ui, 
         ui->say("Saves: copying them (read only)...", ui->user);
         ui->say("  user-0123456789ABCDEF0123456789ABCDEF: 6 file(s), 4718592 bytes, all checked.", ui->user);
     }
-    snprintf(summary, size, "Finished with problems. Everything is in sdmc:/kaihen-dump/0100F2C0115B6000/");
+    bool ok = !(what & DUMP_DATA) || g->running;  // The data opens only when it's running from hbmenu.
+    snprintf(summary, size, "Finished%s. Everything is in sdmc:/kaihen-dump/%016llX/", ok ? "" : " with problems",
+             (unsigned long long)g->program_id);
     ui->say(summary, ui->user);
-    return false;
+    return ok;
 }
 
 bool dumpReadBuildId(const Game *g, char *out, size_t size)
@@ -238,11 +270,14 @@ void pcStop(void)
 }
 
 static char g_recv_path[512];
-static int g_recv_state;  // 1: the PC is sending g_recv_path (once asked), 2: done.
+static int g_recv_state;  // 1..RECV_STEPS: the PC is sending g_recv_path (a step each time it's asked); 0: idle.
 static unsigned g_pc_changes;
+#define RECV_STEPS 12
+#define RECV_SIZE (48LL << 20)  // As a 48 MB mod would show.
 
 // The PC sends a file to path (it's made there now: only its name matters):
-// "Receiving" the next time it's asked, then done.
+// "Receiving" for a few looks, its bytes going up, then done (in the transfer
+// log, as mtp.c puts it there).
 void previewPcReceive(const char *path)
 {
     FILE *f = fopen(path, "wb");
@@ -263,15 +298,21 @@ void pcStatus(PcStatus *out)
         return;
     out->connected = true;
     snprintf(out->speed, sizeof(out->speed), "USB 3");
-    if (g_recv_state == 1) {
+    if (g_recv_state >= 1 && g_recv_state <= RECV_STEPS) {
         snprintf(out->verb, sizeof(out->verb), "Receiving");
         const char *slash = strrchr(g_recv_path, '/');
         snprintf(out->file, sizeof(out->file), "%s", slash ? slash + 1 : g_recv_path);
         snprintf(out->path, sizeof(out->path), "%s", g_recv_path);
-        g_recv_state = 2;
-        g_pc_changes++;  // Counted when it's done (the next status).
-        out->changes = g_pc_changes - 1;
+        out->total = RECV_SIZE;
+        out->done = RECV_SIZE * g_recv_state / (RECV_STEPS + 1);
+        out->changes = g_pc_changes;
+        g_recv_state++;
         return;
+    }
+    if (g_recv_state > RECV_STEPS) {  // Done: whole, under its name, and in the log.
+        g_recv_state = 0;
+        g_pc_changes++;
+        xferLogAdd(XFER_RECEIVED, g_recv_path, NULL, RECV_SIZE);
     }
     out->changes = g_pc_changes;
 }
@@ -346,6 +387,8 @@ bool netFetchTextEx(NetClient *c, const char *url, const char *post_json, const 
             snprintf(name, sizeof(name), "nx_files.json");
         else if (strstr(post_json, "games("))
             snprintf(name, sizeof(name), "nx_games.json");
+        else if (strstr(post_json, "facets"))  // The game's categories.
+            snprintf(name, sizeof(name), "nx_cats.json");
         else if (strstr(post_json, "mods("))
             snprintf(name, sizeof(name), "nx_mods.json");
         else if (strstr(post_json, "mod(modId"))
@@ -358,6 +401,8 @@ bool netFetchTextEx(NetClient *c, const char *url, const char *post_json, const 
         snprintf(name, sizeof(name), "gb_games.json");
     else if (strstr(url, "Util/Search"))
         snprintf(name, sizeof(name), "gb_search.json");
+    else if (strstr(url, "Mod/Categories"))
+        snprintf(name, sizeof(name), "gb_cats.json");
     else if (strstr(url, "Mod/Index"))
         snprintf(name, sizeof(name), "gb_list.json");
     else if ((at = strstr(url, "/File/")) && sscanf(at, "/File/%d", &id) == 1)

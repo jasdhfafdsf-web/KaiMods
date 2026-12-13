@@ -113,7 +113,7 @@ Compat compatOfPaths(char *const *paths, int count, const ConvGame *game, char *
     } else if (plan->option_count) {
         // Usable parts, none of them for this version.
         c = COMPAT_OTHER;
-    } else if (!plan->skipped_pc && !plan->skipped_tkcl) {
+    } else if (!plan->skipped_pc && !plan->skipped_tkcl && !plan->skipped_wiiu) {
         // Say what it is when that's clear.
         bool saves = false;
         for (int i = 0; i < count && !saves; i++)
@@ -222,6 +222,8 @@ Compat compatOfText(const char *name, const char *text, char *why, size_t why_si
                                                 "emulator", "cfw", NULL};
     static const char *const pc_words[] = {"smapi", "bepinex", "melonloader", "script extender", ".dll ",
                                            "reshade", NULL};
+    // The Wii U game (BotW's first release), played on PC with Cemu: its files don't load on Switch.
+    static const char *const wiiu_words[] = {"cemu", "wii u", "wiiu", "graphic pack", "graphicpack", NULL};
     bool save = false;
     for (int i = 0; save_names[i]; i++)
         save |= hasWord(n, save_names[i]);
@@ -242,6 +244,10 @@ Compat compatOfText(const char *name, const char *text, char *why, size_t why_si
         c = COMPAT_UNLIKELY;
     } else if (hasAny(t, pc_words)) {
         snprintf(why, why_size, "a PC mod");
+        c = COMPAT_UNLIKELY;
+    } else if ((hasAny(n, wiiu_words) || hasAny(t, wiiu_words)) && !mentions(n, "switch") && !mentions(t, "switch")) {
+        // Wii U or Cemu, and no word of Switch.
+        snprintf(why, why_size, "made for Wii U (Cemu), not Switch");
         c = COMPAT_UNLIKELY;
     } else if (hasAny(n, console_words) || hasAny(t, console_words)) {
         snprintf(why, why_size, "made for Switch");

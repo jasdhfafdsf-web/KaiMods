@@ -1,8 +1,8 @@
-// Dumping a game for modding (DumpTruck; proven on Switch 2 with kaiHEN as
-// GameDump 1.6): its code (ExeFS, from cartridges and installed games, then
+// Dumping a game for modding (KaiMods' dumper; proven on Switch 2 with kaiHEN
+// as GameDump 1.6): its code (ExeFS, from cartridges and installed games, then
 // unpacked for reading), a list of its data files (RomFS) plus the key ones
 // or all of them, and a read-only backup of its saves. Everything goes to
-// sdmc:/kaihen-dump/<program ID>/, with dumptruck.ini (dumpinfo.h) and
+// sdmc:/kaihen-dump/<program ID>/, with kaimods-dump.ini (dumpinfo.h) and
 // AI-README.md (dumpkit.h). It only reads the game.
 #pragma once
 

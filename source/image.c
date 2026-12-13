@@ -239,6 +239,9 @@ bool imageExifThumbnail(const uint8_t *data, size_t size, size_t *offset, size_t
 // ---------------------------------------------------------------- web pictures
 
 #define WEB_SLOTS 64
+// Pictures load this many at a time (as a browser does), each on its own thread
+// and connection.
+#define WEB_THREADS 3
 #define WEB_MAX_BYTES (4 * 1024 * 1024)
 
 typedef enum { SLOT_FREE, SLOT_WANTED, SLOT_LOADING, SLOT_READY, SLOT_FAILED } SlotState;
@@ -253,7 +256,8 @@ typedef struct {
 
 static Slot g_slots[WEB_SLOTS];
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
-static pthread_t g_thread;
+static pthread_t g_threads[WEB_THREADS];
+static int g_thread_count;
 static volatile bool g_running;
 static uint64_t g_clock;
 static volatile bool g_arrived;
@@ -317,12 +321,15 @@ void imageWebStart(void)
         return;
     g_running = true;
     g_cancel = false;
-    // curl, TLS and the image decoders run on it: libounce's default 128 KB is too tight.
+    // curl, TLS and the image decoders run on them: libounce's default 128 KB is too tight.
     pthread_attr_t attr;
     pthread_attr_init(&attr);
     pthread_attr_setstacksize(&attr, 512 * 1024);
-    if (pthread_create(&g_thread, &attr, webMain, NULL) != 0)
-        g_running = false;
+    g_thread_count = 0;
+    for (int i = 0; i < WEB_THREADS; i++)
+        if (pthread_create(&g_threads[g_thread_count], &attr, webMain, NULL) == 0)
+            g_thread_count++;
+    g_running = g_thread_count > 0;
     pthread_attr_destroy(&attr);
 #endif
 }
@@ -347,7 +354,9 @@ void imageWebStop(void)
     if (g_running) {
         g_running = false;
         g_cancel = true;
-        pthread_join(g_thread, NULL);
+        for (int i = 0; i < g_thread_count; i++)
+            pthread_join(g_threads[i], NULL);
+        g_thread_count = 0;
     }
     for (int i = 0; i < WEB_SLOTS; i++) {
         imageFree(&g_slots[i].img);

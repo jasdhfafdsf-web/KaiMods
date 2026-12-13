@@ -126,6 +126,61 @@ static int refuseSome(const char *path)
     return remove(path);
 }
 
+// Settings, Remove all mods: every mod goes, on or off, with the folders it
+// used; files added by hand stay, and a mod still putting a save back stays.
+static void testRemoveAll(void)
+{
+    char old[KM_PATH_MAX], msg[300];
+    strCopy(old, sizeof(old), kmSdRoot());
+    if (system("rm -rf " ROOT "/sd-all") != 0)
+        return;
+    kmSetSdRoot(ROOT "/sd-all");
+    char ips[64] = "PATCH";
+    memcpy(ips + 5, "\x00\x01\x00\x00\x02\xAA\xBB" "EOF", 10);
+    putBytes(sd("kaihen/mods/" TOTK "/a/exefs_patches/" TOTK_BID ".ips"), ips, 15);
+    put(sd("kaihen/mods/" TOTK "/a/mod.ini"), "name=A\n");
+    put(sd("kaihen/mods/" TOTK "/a/romfs/Pack/Actor/A.pack.zs"), "A");
+    put(sd("kaihen/mods/" TOTK "/b/mod.ini"), "name=B\n");
+    put(sd("kaihen/mods/" TOTK "/b/romfs/Model/B.bfres"), "B");
+    put(sd("kaihen/mods/" TOTK "/c/mod.ini"), "name=C\n");
+    put(sd("kaihen/mods/" TOTK "/c/romfs/UI/C.sarc"), "C");
+    put(sd("kaihen/mods/" ER "/er-runes/mod.ini"), "name=Runes\nundo_note=run once\n");
+    put(sd("kaihen/mods/" ER "/er-runes/romfs/regulation.bin"), "MOD-REGULATION");
+    put(sd("kaihen/mods/" ER "/er-runes/undo/romfs/regulation.bin"), "RESTORE-REGULATION");
+    put(sd("kaihen/mods/0400a2b0007da000/game.ini"), "nexus_id=3333\n");
+    put(sd("kaihen/contents/" TOTK "/romfs/Hand.txt"), "by hand");
+    ModList list;
+    CHECK(modsScan(TOTK, &list) && list.count == 3);
+    for (int i = 0; i < list.count; i++)
+        if (strcmp(list.items[i].slug, "c"))
+            CHECK(modEnable(&list.items[i], NULL, msg, sizeof(msg)));
+    modListFree(&list);
+    CHECK(fileExists(sd("kaihen/contents/" TOTK "/romfs/Pack/Actor/A.pack.zs")));
+    CHECK(fileExists(sd("kaihen/exefs_patches/a/" TOTK_BID ".ips")));
+    CHECK(modsScan(ER, &list) && list.count == 1);
+    CHECK(modEnable(&list.items[0], NULL, msg, sizeof(msg)) && modDisable(&list.items[0], NULL, msg, sizeof(msg)));
+    CHECK(list.items[0].state == MOD_UNDO_PENDING);
+    modListFree(&list);
+    ModsRemoved r;
+    modsRemoveAll(&r);
+    CHECK(r.deleted == 3 && r.kept == 1 && r.failed == 0 && r.in_use == 0);
+    CHECK(r.folders >= 1);  // The game's library folder (turning mods off takes the folders it empties).
+    CHECK(modsScan(TOTK, &list) && list.count == 0);
+    modListFree(&list);
+    CHECK(!dirExists(sd("kaihen/mods/" TOTK)));
+    CHECK(!dirExists(sd("kaihen/contents/" TOTK "/romfs/Pack")) && !dirExists(sd("kaihen/contents/" TOTK "/romfs/Model")));
+    CHECK(same(sd("kaihen/contents/" TOTK "/romfs/Hand.txt"), "by hand"));  // Added by hand: stays.
+    CHECK(!dirExists(sd("kaihen/exefs_patches/a")) && dirExists(sd("kaihen/exefs_patches")));
+    CHECK(fileExists(sd("kaihen/mods/0400a2b0007da000/game.ini")));
+    CHECK(modsScan(ER, &list) && list.count == 1 && list.items[0].state == MOD_UNDO_PENDING);  // Its save first.
+    modListFree(&list);
+    // Nothing left: nothing happens.
+    put(sd("kaihen/contents/" TOTK "/romfs/Hand.txt"), "by hand");
+    modsRemoveAll(&r);
+    CHECK(r.deleted == 0 && r.kept == 1 && r.failed == 0);
+    kmSetSdRoot(old);
+}
+
 static void testMods(void)
 {
     makeLibrary();
@@ -694,6 +749,7 @@ void testNexus(void);
 void testCompat(void);
 void testFiles(void);
 void testPhone(void);
+void testXferLog(void);
 
 // A turn-on the console stopped partway through is undone at the next start:
 // an old file it moved aside comes back, and a copy it made goes unless the
@@ -903,6 +959,7 @@ int main(void)
     logOpen();
     testUtil();
     testMods();
+    testRemoveAll();
     testJournal();
     testTouch();
     testPchtxt();
@@ -916,6 +973,7 @@ int main(void)
     testCompat();
     testFiles();
     testPhone();
+    testXferLog();
     logClose();
     printf("%d checks, %d failed\n", g_checks, g_failures);
     return g_failures ? 1 : 0;

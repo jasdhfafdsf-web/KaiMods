@@ -1,4 +1,4 @@
-// DumpTruck's mod kit and what KaiMods reads from a dump: LZ4, unpacking a
+// KaiMods' mod kit and what KaiMods reads from a dump: LZ4, unpacking a
 // code file (NSO) with its names, the dump record (new and GameDump's),
 // AI-README.md, the game's file list and checking a mod against it.
 #include <stdint.h>
@@ -234,7 +234,7 @@ static void testDumpInfo(void)
     char list[KM_PATH_MAX];
     CHECK(dumpInfoListFor(TOTK_ID, "1.0.0", list, sizeof(list)) && strstr(list, "romfs_list.txt"));
     CHECK(!dumpInfoListFor(TOTK_ID, "1.2.1", list, sizeof(list)));  // The game was updated since.
-    // DumpTruck's own record wins, and keeps each part's version.
+    // KaiMods' own record (kaimods-dump.ini) wins, and keeps each part's version.
     d.data_all = true;
     strCopy(d.code_version, sizeof(d.code_version), "1.0.0");
     strCopy(d.data_version, sizeof(d.data_version), "1.2.1");
@@ -242,6 +242,26 @@ static void testDumpInfo(void)
     DumpInfo again;
     CHECK(dumpInfoLoad(TOTK_ID, &again) && again.data_all && !strcmp(again.data_version, "1.2.1"));
     CHECK(!strcmp(again.build_id, d.build_id) && again.data_files == 5 && again.updated > 0);
+    pathJoin(path, sizeof(path), folder, "kaimods-dump.ini");
+    CHECK(fileExists(path));
+    pathJoin(path, sizeof(path), folder, "dumptruck.ini");
+    CHECK(!fileExists(path));  // No other name is written.
+    // A record under the name dumps had before 1.1 (dumptruck.ini) is still read.
+    DumpInfo older;
+    memset(&older, 0, sizeof(older));
+    strCopy(older.name, sizeof(older.name), "Elden Ring");
+    strCopy(older.code_version, sizeof(older.code_version), "1.0.0");
+    strCopy(older.data_version, sizeof(older.data_version), "1.0.0");
+    CHECK(dumpInfoSave(0x0400F5802371E000ULL, &older));
+    char er_folder[KM_PATH_MAX], er_new[KM_PATH_MAX], er_old[KM_PATH_MAX];
+    dumpInfoFolder(0x0400F5802371E000ULL, er_folder, sizeof(er_folder));
+    pathJoin(er_new, sizeof(er_new), er_folder, "kaimods-dump.ini");
+    pathJoin(er_old, sizeof(er_old), er_folder, "dumptruck.ini");
+    CHECK(rename(er_new, er_old) == 0);
+    DumpInfo read_old;
+    CHECK(dumpInfoLoad(0x0400F5802371E000ULL, &read_old) && read_old.found);
+    CHECK_STR(read_old.name, "Elden Ring");
+    CHECK_STR(read_old.data_version, "1.0.0");
     CHECK(dumpInfoListFor(TOTK_ID, "1.2.1", list, sizeof(list)));
     strCopy(d.data_version, sizeof(d.data_version), "1.0.0");
     CHECK(dumpInfoSave(TOTK_ID, &d));
@@ -264,10 +284,25 @@ static void testGuide(void)
     CHECK(fileHas(path, "# The Legend of Zelda: Tears of the Kingdom 1.0.0: mod kit"));
     CHECK(fileHas(path, "sdmc:/kaihen/contents/0100f2c0115b6000/romfs/<path>"));
     CHECK(fileHas(path, "0100F2C0115B6000/romfs/<path of each data file>"));
-    CHECK(fileHas(path, "exefs_patches/082CE09B06E33A123CB1E2770F5F9147709033DB.ips"));
+    // Install as mod's layout: the program ID folder, for a code patch too (so the game is known).
+    CHECK(fileHas(path, "0100F2C0115B6000/exefs/082CE09B06E33A123CB1E2770F5F9147709033DB.ips"));
+    CHECK(fileHas(path, "a `mod.ini` in it isn't read"));
+    CHECK(fileHas(path, "sdmc:/kaihen/mods/0100f2c0115b6000/<mod folder>/"));
+    CHECK(fileHas(path, "`exefs_patches/<BUILD ID>.ips` (IPS only)"));
+    // .pchtxt's two silent traps, and where each code file's .ips name is.
+    CHECK(fileHas(path, "must come after the\n  `@nsobid-<BUILD ID>` line"));
+    CHECK(fileHas(path, "only the first byte would be kept"));
+    CHECK(fileHas(path, "`info.txt` lists every code file"));
+    // Pick files and Every game file (the dump menu), and the longer guide.
+    CHECK(fileHas(path, "**Pick files**: tick files and whole folders"));
+    CHECK(fileHas(path, "pick **Every game file**"));
+    CHECK(!fileHas(path, "Choose files"));
+    CHECK(fileHas(path, "`docs/MAKING_MODS_WITH_AI.md`"));
+    CHECK(!fileHas(path, "folder with mod.ini"));
     CHECK(fileHas(path, "| `pack.zs` | 3 |"));
     CHECK(fileHas(path, "| `Pack/` | 3 |"));
     CHECK(fileHas(path, "ResourceSizeTable.Product.100.rsizetable.zs"));
+    CHECK(!fileHas(path, "Product.100.Nin_NX_NVN"));
     CHECK(fileHas(path, "`code/main.bin`"));
     CHECK(fileHas(path, "(5 files,"));
     CHECK(fileHas(path, "game_version=1.0.0"));
@@ -282,6 +317,18 @@ static void testGuide(void)
     CHECK(fileHas(path, "regulation.bin"));
     CHECK(fileHas(path, "weren't listed yet"));
     CHECK(fileHas(path, "0400F5802371E000/romfs/"));
+    CHECK(!fileHas(path, ".pchtxt") && !fileHas(path, "exefs_patches/<BUILD ID>.ips"));  // No code mods.
+    // Tears of the Kingdom's Switch 2 Edition (it runs as 0400...): the same notes, and from 1.4.0
+    // the size table's name has the platform in it.
+    char s2[KM_PATH_MAX];
+    dumpInfoFolder(0x0400F2C0115B6000ULL, s2, sizeof(s2));
+    mkdirs(s2);
+    GuideFacts t2 = {"The Legend of Zelda: Tears of the Kingdom", 0x0400F2C0115B6000ULL, "0400f2c0115b6000", "1.4.2",
+                     "", false, false, false};
+    CHECK(dumpWriteGuide(s2, &t2));
+    pathJoin(path, sizeof(path), s2, "AI-README.md");
+    CHECK(fileHas(path, "## Notes for Tears of the Kingdom"));
+    CHECK(fileHas(path, "ResourceSizeTable.Product.142.Nin_NX_NVN.rsizetable.zs"));
 }
 
 static void testGameFiles(void)
@@ -339,9 +386,137 @@ static void testSelect(void)
     CHECK(selectDefault("/regulation.bin", 1925376));
 }
 
+// Choose files (the dump question, Y): what's typed on the console becomes
+// want.txt's patterns, counted against the list from the last dump.
+static void testChooseFiles(void)
+{
+    static WantList w;
+    memset(&w, 0, sizeof(w));
+    CHECK(selectFromInput(" zonai, Pack\\Actor\\ ;*.bfres,, regulation.bin ,ZONAI", &w) == 4);
+    CHECK(w.count == 4);
+    CHECK_STR(w.patterns[0], "/*zonai*");
+    CHECK_STR(w.patterns[1], "/Pack/Actor/");
+    CHECK_STR(w.patterns[2], "/**.bfres");
+    CHECK_STR(w.patterns[3], "/*regulation.bin*");
+    CHECK(selectWanted(&w, "/Pack/Actor/SpObj_Rocket_A_01.pack.zs"));    // The folder.
+    CHECK(selectWanted(&w, "/Model/ZonaiDevice/Zonai_Fan.bfres"));       // A word, any case.
+    CHECK(selectWanted(&w, "/Model/Link.bfres"));                        // A name pattern, any folder.
+    CHECK(selectWanted(&w, "/Bfres.bfres"));                             // ... and the top one.
+    CHECK(selectWanted(&w, "/regulation.bin"));
+    CHECK(!selectWanted(&w, "/System/Resource/ResourceSizeTable.Product.100.rsizetable.zs"));
+    CHECK(!selectWanted(&w, "/Pack/ActorInfo.byml"));  // Not in the folder Pack/Actor/.
+    CHECK(selectFromInput("/Pack/Actor/, zonai", &w) == 0 && w.count == 4);  // Typed again: once.
+    CHECK(selectFromInput("  , ;", &w) == 0);
+    // Counted against the list (Windows line ends too).
+    const char *list = "# size\tpath\n100\t/Pack/Actor/SpObj_Rocket_A_01.pack.zs\r\n250\t/Model/Zonai_Fan.bfres\n"
+                       "300\t/System/Resource/ResourceSizeTable.Product.100.rsizetable.zs\n7\t/Mals/USen.sarc.zs";
+    long long bytes = 0;
+    CHECK(selectCountList(&w, list, &bytes) == 2 && bytes == 350);
+    static WantList none;
+    memset(&none, 0, sizeof(none));
+    selectFromInput("Mals/", &none);
+    CHECK(selectCountList(&none, list, NULL) == 1);
+    // Saved to want.txt next to the dump (made the first time), each pattern once, and read by the
+    // dumper as typed. What's there already (written by hand) stays.
+    char folder[KM_PATH_MAX], path[KM_PATH_MAX];
+    dumpInfoFolder(TOTK_ID, folder, sizeof(folder));
+    pathJoin(path, sizeof(path), folder, "want.txt");
+    remove(path);
+    int added = -1;
+    CHECK(dumpWantAdd(TOTK_ID, &w, &added) && added == 4);
+    static WantList back;
+    char *text = fileRead(path, 65536, NULL);
+    CHECK(text && text[0] == '#');
+    selectParseWant(text, &back);
+    free(text);
+    CHECK(back.count == 4 && !strcmp(back.patterns[1], "/Pack/Actor/") && !strcmp(back.patterns[2], "/**.bfres"));
+    CHECK(dumpWantAdd(TOTK_ID, &w, &added) && added == 0);
+    putText(path, "/Mals/USen.Product.100.sarc.zs");  // By hand, with no line end.
+    CHECK(dumpWantAdd(TOTK_ID, &none, &added) && added == 1);
+    CHECK(dumpWantAdd(TOTK_ID, &w, &added) && added == 4);
+    text = fileRead(path, 65536, NULL);
+    selectParseWant(text, &back);
+    free(text);
+    CHECK(back.count == 6 && !strcmp(back.patterns[0], "/Mals/USen.Product.100.sarc.zs") &&
+          !strcmp(back.patterns[1], "/Mals/"));
+    remove(path);
+    // A want.txt.txt (as Windows names a text file called want.txt) is the one added to.
+    char other[KM_PATH_MAX];
+    pathJoin(other, sizeof(other), folder, "want.txt.txt");
+    putText(other, "/regulation.bin\n");
+    CHECK(dumpWantAdd(TOTK_ID, &none, &added) && added == 1 && !fileExists(path));
+    text = fileRead(other, 65536, NULL);
+    CHECK(text && strstr(text, "/regulation.bin\n/Mals/\n"));
+    free(text);
+    remove(other);
+}
+
+// Picking files from the list (Pick files in the dump menu): a folder's
+// folders and files, picks of files and whole folders.
+static void testPickFiles(void)
+{
+    const char *list = "# size\tpath\n100\t/Pack/Actor/Zonai_Rocket.pack.zs\n50\t/Pack/Actor/Player.pack.zs\r\n"
+                       "7\t/Pack/ActorInfo.byml\n1000\t/Model/Zonai_Fan.bfres\n3\t/version.txt\n"
+                       "20\t/Pack/Actor/zonai_Fan.pack.zs\n9\t/event/Opening.bfevfl\n5\t/Alpha.txt\n"
+                       "4\t/Pack/Sub/Deep/x.bin\n";
+    static SelectEntry e[16];
+    int total = -1;
+    int n = selectListFolder(list, "/", e, 16, &total);
+    CHECK(n == 5 && total == 5);
+    // Folders first, by name with case ignored; then files.
+    CHECK_STR(e[0].name, "event");
+    CHECK(e[0].folder && e[0].files == 1 && e[0].bytes == 9);
+    CHECK_STR(e[1].name, "Model");
+    CHECK_STR(e[2].name, "Pack");
+    CHECK(e[2].folder && e[2].files == 5 && e[2].bytes == 181);
+    CHECK_STR(e[3].name, "Alpha.txt");
+    CHECK(!e[3].folder && e[3].files == 1 && e[3].bytes == 5);
+    CHECK_STR(e[4].name, "version.txt");
+    n = selectListFolder(list, "/Pack/", e, 16, &total);
+    CHECK(n == 3 && total == 3);
+    CHECK_STR(e[0].name, "Actor");
+    CHECK(e[0].files == 3 && e[0].bytes == 170);
+    CHECK_STR(e[1].name, "Sub");
+    CHECK_STR(e[2].name, "ActorInfo.byml");
+    n = selectListFolder(list, "/Pack/Actor/", e, 16, NULL);
+    CHECK(n == 3 && !strcmp(e[0].name, "Player.pack.zs") && !strcmp(e[2].name, "Zonai_Rocket.pack.zs"));
+    CHECK(e[0].bytes == 50);  // Windows line ends too.
+    n = selectListFolder(list, "/Pack/", e, 2, &total);  // No room for all: how many there are.
+    CHECK(n == 2 && total == 3);
+    CHECK(selectListFolder(list, "/Nothing/", e, 16, &total) == 0 && total == 0);
+    // Picks: files and whole folders; a folder takes the place of the picks inside it.
+    static WantList w;
+    memset(&w, 0, sizeof(w));
+    CHECK(selectToggle(&w, "/Pack/Actor/Player.pack.zs") && w.count == 1);
+    CHECK(selectPicked(&w, "/Pack/Actor/Player.pack.zs") == 2);
+    CHECK(selectPicked(&w, "/pack/actor/player.pack.zs") == 2);
+    CHECK(selectPicked(&w, "/Pack/Actor/") == 0);
+    selectFromInput("zonai", &w);  // Typed: kept when a folder is picked.
+    CHECK(w.count == 2 && selectPicked(&w, "/Model/Zonai_Fan.bfres") == 0);
+    CHECK(selectToggle(&w, "/Pack/") && w.count == 2);
+    CHECK_STR(w.patterns[0], "/*zonai*");
+    CHECK_STR(w.patterns[1], "/Pack/");
+    CHECK(selectPicked(&w, "/Pack/Actor/Player.pack.zs") == 1 && selectPicked(&w, "/Pack/Actor/") == 1);
+    CHECK(selectPicked(&w, "/Pack/") == 2 && selectPicked(&w, "/PackX/a") == 0);
+    long long bytes = 0;
+    CHECK(selectCountList(&w, list, &bytes) == 6 && bytes == 1181);  // Pack/ (5) and Zonai_Fan.bfres.
+    CHECK(!selectToggle(&w, "/Pack/") && w.count == 1);  // Unpicked.
+    CHECK(!selectToggle(&w, "") && !selectToggle(&w, "Pack/") && w.count == 1);
+    memset(&w, 0, sizeof(w));
+    char path[32];
+    for (int i = 0; i < SELECT_MAX_PATTERNS; i++) {
+        snprintf(path, sizeof(path), "/f%d", i);
+        selectToggle(&w, path);
+    }
+    CHECK(w.count == SELECT_MAX_PATTERNS && !selectToggle(&w, "/one-more") && w.count == SELECT_MAX_PATTERNS);
+    CHECK(!selectToggle(&w, "/f7") && w.count == SELECT_MAX_PATTERNS - 1);  // Room again.
+}
+
 void testDumpKit(void)
 {
     testSelect();
+    testChooseFiles();
+    testPickFiles();
     testLz4();
     testNso();
     testDumpInfo();

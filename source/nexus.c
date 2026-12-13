@@ -67,14 +67,17 @@ bool nxGamesBody(char *out, size_t size, const char *name)
 }
 
 bool nxModsBody(char *out, size_t size, const char *domain, const char *query, int sort, int offset, int count,
-                bool adult)
+                bool adult, const char *category)
 {
-    char d[200], q[300];
+    char d[200], q[300], cat[120];
     nxJsonEscape(domain, d, sizeof(d));
     nxJsonEscape(query ? query : "", q, sizeof(q));
-    char name_filter[400] = "";
+    nxJsonEscape(category ? category : "", cat, sizeof(cat));
+    char name_filter[400] = "", cat_filter[200] = "";
     if (q[0])
         snprintf(name_filter, sizeof(name_filter), ",\"name\":[{\"value\":\"%s\",\"op\":\"WILDCARD\"}]", q);
+    if (cat[0])
+        snprintf(cat_filter, sizeof(cat_filter), ",\"categoryName\":[{\"value\":\"%s\",\"op\":\"EQUALS\"}]", cat);
     const char *adult_filter = adult ? "" : ",\"adultContent\":[{\"value\":false,\"op\":\"EQUALS\"}]";
     // A search is in order of how well it matches; a list in the chosen order.
     char sort_json[120];
@@ -86,10 +89,22 @@ bool nxModsBody(char *out, size_t size, const char *domain, const char *query, i
     int n = snprintf(out, size,
                      "{\"query\":\"query($f: ModsFilter, $s: [ModsSort!], $o: Int, $c: Int) { mods(filter: $f, "
                      "sort: $s, offset: $o, count: $c) { totalCount nodes { modId name summary author version "
-                     "endorsements downloads thumbnailUrl pictureUrl adultContent uploader { name } } } }\","
-                     "\"variables\":{\"f\":{\"gameDomainName\":[{\"value\":\"%s\",\"op\":\"EQUALS\"}]%s%s},"
-                     "\"s\":%s,\"o\":%d,\"c\":%d}}",
-                     d, name_filter, adult_filter, sort_json, offset, count);
+                     "endorsements downloads thumbnailUrl pictureUrl adultContent uploader { name } modCategory "
+                     "{ name } } } }\",\"variables\":{\"f\":{\"gameDomainName\":[{\"value\":\"%s\",\"op\":"
+                     "\"EQUALS\"}]%s%s%s},\"s\":%s,\"o\":%d,\"c\":%d}}",
+                     d, name_filter, cat_filter, adult_filter, sort_json, offset, count);
+    return n > 0 && (size_t)n < size;
+}
+
+bool nxCategoriesBody(char *out, size_t size, const char *domain)
+{
+    char d[200];
+    nxJsonEscape(domain, d, sizeof(d));
+    int n = snprintf(out, size,
+                     "{\"query\":\"query($f: ModsFilter) { mods(filter: $f, count: 0, facets: {categoryName: []}) "
+                     "{ totalCount facetsData } }\",\"variables\":{\"f\":{\"gameDomainName\":[{\"value\":"
+                     "\"%s\",\"op\":\"EQUALS\"}],\"adultContent\":[{\"value\":false,\"op\":\"EQUALS\"}]}}}",
+                     d);
     return n > 0 && (size_t)n < size;
 }
 
@@ -169,9 +184,35 @@ static void nxMod(const JsonValue *m, DbMod *out)
     out->downloads = jsonInt(m, "downloads");
     const char *thumb = jsonText(m, "thumbnailUrl");
     strCopy(out->thumb_url, sizeof(out->thumb_url), thumb[0] ? thumb : jsonText(m, "pictureUrl"));
+    strCopy(out->category, sizeof(out->category), jsonText(jsonGet(m, "modCategory"), "name"));
     const JsonValue *adult = jsonGet(m, "adultContent");
     if (adult && adult->type == JSON_TRUE)
         strCopy(out->category, sizeof(out->category), "Adult");
+}
+
+bool nxParseCategories(const char *json, size_t size, DbCategory *out, int max, int *count)
+{
+    *count = 0;
+    JsonDoc *doc = jsonParse(json, size);
+    if (!doc)
+        return false;
+    const JsonValue *names = jsonGet(jsonGet(jsonGet(gqlData(doc), "mods"), "facetsData"), "categoryName");
+    bool ok = names && names->type == JSON_OBJECT;
+    DbCategory all[64];
+    int n = 0;
+    for (const JsonValue *c = ok ? names->child : NULL; c && n < 64; c = c->next) {
+        if (c->type != JSON_NUMBER || c->number < 1 || !c->key || !c->key[0])
+            continue;
+        memset(&all[n], 0, sizeof(all[n]));
+        strCopy(all[n].name, sizeof(all[n].name), c->key);
+        all[n].count = c->number > 1e9 ? 1000000000 : (int)c->number;
+        n++;
+    }
+    dbSortCategories(all, n);
+    for (int i = 0; i < n && *count < max; i++)
+        out[(*count)++] = all[i];
+    jsonFree(doc);
+    return ok;
 }
 
 bool nxParseMods(const char *json, size_t size, DbMod *out, int max, int *count, int *total)

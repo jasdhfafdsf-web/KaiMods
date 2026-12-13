@@ -128,6 +128,20 @@ bool modFinishUndo(Mod *m, char *msg, size_t msg_size);
 // are removed later by modsRetryRemovals: *left (may be NULL) gets how many,
 // and msg says so. The app's own mods can't be deleted.
 bool modDelete(Mod *m, int *left, char *msg, size_t msg_size);
+// What modsRemoveAll did.
+typedef struct {
+    int deleted;  // Mods deleted.
+    int kept;     // Mods still putting a save back (MOD_UNDO_PENDING): left, to be finished first.
+    int failed;   // Mods that couldn't be deleted.
+    int in_use;   // Files a running game keeps open: they go the next time KaiMods starts.
+    int folders;  // Empty folders removed.
+} ModsRemoved;
+// Settings, Remove all mods: deletes every library mod of every game, each
+// turned off first (as modDelete), then removes the folders mods used that are
+// empty now: each game's kaihen/contents/<game> and library folder, the code
+// patch folders in kaihen/exefs_patches and kaihen/nro_patches, and KaiMods'
+// own records. Files added by hand stay.
+void modsRemoveAll(ModsRemoved *out);
 // Undoes the turn-ons that were left unfinished (the console turned off partway
 // through one). Run once at start. Returns how many were undone.
 int modsRecoverTurnOns(void);

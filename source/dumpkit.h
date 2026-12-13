@@ -1,4 +1,4 @@
-// DumpTruck's mod kit, made from a dump on the console (platform-free, so the
+// KaiMods' mod kit, made from a dump on the console (platform-free, so the
 // PC tests run it): the game's code unpacked into something people and AI
 // can read, and AI-README.md, the guide to making mods from the dump.
 #pragma once

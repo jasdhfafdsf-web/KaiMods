@@ -22,6 +22,7 @@
 #include "mtp.h"
 #include "mtp_objects.h"
 #include "mtp_usb.h"
+#include "xferlog.h"
 
 #define logPrintf mtpLog
 
@@ -733,6 +734,8 @@ static bool getObjectRange(const Container* c, u32 handle, u64 offset, u64 max, 
     fclose(f);
     if (!ok) return false;
     if (ioError) return respond(c, RC_IncompleteTransfer, 0, 0, 0, 0);
+    // KaiMods: in the transfer log once the PC has all of it (pieces: with the last one).
+    if (!partial || offset + n >= size) xferLogAdd(XFER_SENT, path, NULL, (long long)size);
     return partial ? respond(c, RC_OK, 1, (u32)n, 0, 0) : respond(c, RC_OK, 0, 0, 0, 0);
 }
 
@@ -748,13 +751,32 @@ static bool opDeleteObject(const Container* c) {
     if (rc == -2) return respond(c, RC_AccessDenied, 0, 0, 0, 0);
     objForget(h);
     changed();
+    xferLogAdd(rc == 0 ? XFER_DELETED : XFER_FAILED, path, NULL, 0);
     return respond(c, rc == 0 ? RC_OK : RC_GeneralError, 0, 0, 0, 0);
 }
 
 // Create the object announced by SendObjectInfo or SendObjectPropList: a
 // folder right away, a file that the following SendObject fills. `size` is
 // UINT64_MAX when the host did not say (4 GiB or more in SendObjectInfo).
+// KaiMods: a file announced (SendObjectInfo) whose data never came (the PC
+// cancelled, or the cable went) leaves no empty file under its real name.
+// Only one announced with a size: an empty file is a file.
+static void dropUnsent(void) {
+    u32 h = g_sendHandle;
+    g_sendHandle = 0;
+    char path[OBJ_PATH_MAX];
+    struct stat st;
+    if (!h || g_sendSize == 0 || !objGet(h) || !objPath(h, path, sizeof(path))) return;
+    if (stat(path, &st) == 0 && S_ISREG(st.st_mode) && st.st_size == 0) {
+        logPrintf("  %s was announced but never sent: removed\n", path + 5);
+        unlink(path);
+        objForget(h);
+        changed();
+    }
+}
+
 static bool beginSend(const Container* c, u32 parent, u16 format, u64 size, const char* name) {
+    dropUnsent();  // One announced before this and never sent.
     if (!validName(name) || objIsHidden(parent, name)) return respond(c, RC_InvalidParameter, 0, 0, 0, 0);
     char ppath[OBJ_PATH_MAX], path[OBJ_PATH_MAX];
     if (!objPath(parent, ppath, sizeof(ppath)) || !objJoin(path, sizeof(path), ppath, name))
@@ -773,6 +795,7 @@ static bool beginSend(const Container* c, u32 parent, u16 format, u64 size, cons
             return respond(c, RC_AccessDenied, 0, 0, 0, 0);
         }
         g_sendHandle = 0;
+        xferLogAdd(XFER_FOLDER, path, NULL, 0);
     } else {
         u64 total, free;
         storageSpace(po->storage, &total, &free);
@@ -987,7 +1010,7 @@ static bool opSendObject(const Container* c) {
     u64 ns = armTicksToNs(armGetSystemTick()) - t0;
     if (!ok) {
         activityFile(NULL);
-        if (open) { unlink(part); unlink(path); objForget(h); }
+        if (open) { unlink(part); unlink(path); objForget(h); xferLogAdd(XFER_FAILED, path, NULL, (long long)bytes); }
         return false;
     }
     if (!open) return respond(c, RC_NoValidObjectInfo, 0, 0, 0, 0);
@@ -1000,6 +1023,7 @@ static bool opSendObject(const Container* c) {
         unlink(part);
         unlink(path);
         objForget(h);
+        xferLogAdd(XFER_FAILED, path, NULL, (long long)bytes);
         // FS "not enough free space" is 2-30..2-45 on Horizon; report it as a full store.
         bool full = R_MODULE(s.rc) == 2 && R_DESCRIPTION(s.rc) >= 30 && R_DESCRIPTION(s.rc) <= 45;
         return respond(c, full ? RC_StoreFull : RC_GeneralError, 0, 0, 0, 0);
@@ -1010,9 +1034,13 @@ static bool opSendObject(const Container* c) {
         logFsDiag("rename", part, path);
         unlink(part);
         objForget(h);
+        xferLogAdd(XFER_FAILED, path, NULL, (long long)bytes);
         return respond(c, RC_GeneralError, 0, 0, 0, 0);
     }
     changed();
+    // In the log before the activity ends: the app takes the file from the log,
+    // so none is missed however fast or close together they come.
+    xferLogAdd(XFER_RECEIVED, path, NULL, (long long)bytes);
     activityFile(NULL);
     return respond(c, RC_OK, 0, 0, 0, 0);
 }
@@ -1048,6 +1076,7 @@ static bool opMoveObject(const Container* c) {
     }
     objMove(h, parent);
     changed();
+    xferLogAdd(XFER_MOVED, to, from, 0);
     return respond(c, RC_OK, 0, 0, 0, 0);
 }
 
@@ -1112,6 +1141,7 @@ static bool opSetObjectPropValue(const Container* c) {
     }
     objRename(h, name);
     changed();
+    xferLogAdd(XFER_RENAMED, to, from, 0);
     return respond(c, RC_OK, 0, 0, 0, 0);
 }
 
@@ -1222,10 +1252,12 @@ bool mtpHandle(const u8* data, u32 len) {
     case OP_OpenSession:
         // Re-opening is allowed: some hosts do it after a reconnect.
         logPrintf("session opened\n");
+        dropUnsent();
         g_session = true;
         return respond(&c, RC_OK, 0, 0, 0, 0);
     case OP_CloseSession:
         logPrintf("session closed\n");
+        dropUnsent();
         g_session = false;
         return respond(&c, RC_OK, 0, 0, 0, 0);
     case OP_GetStorageIDs:   return opGetStorageIDs(&c);
@@ -1288,7 +1320,8 @@ void mtpExit(void) {
 
 void mtpReset(void) {
     g_session = false;
-    g_sendHandle = 0;
+    dropUnsent();        // KaiMods: a file announced but cut off before its data: no empty file left.
+    activityFile(NULL);  // KaiMods: nothing shows as moving once the PC is gone.
 }
 
 uint8_t* mtpCommandBuffer(void) { return g_cmd; }

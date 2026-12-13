@@ -8,6 +8,7 @@
 #include <string.h>
 #include <strings.h>
 #include <time.h>
+#include <unistd.h>
 
 #include "ini.h"
 #include "log.h"
@@ -1737,4 +1738,99 @@ bool modsAdoptUnmanagedPatches(const char *folder, const char *build_id, int *ke
     else if (adopted == found.count)
         snprintf(msg, msg_size, "%d code patch folder%s now managed by KaiMods", adopted, adopted == 1 ? " is" : "s are");
     return adopted == found.count;
+}
+
+// ---- Remove all mods
+
+// Removes the empty folders inside dir, and dir too when it's empty then
+// (unless keep). Returns how many folders went.
+static int pruneEmpty(const char *dir, bool keep)
+{
+    DIR *d = opendir(dir);
+    if (!d)
+        return 0;
+    // The names first, then the removing (as removeTree).
+    char **names = NULL;
+    int count = 0, cap = 0, removed = 0;
+    struct dirent *e;
+    while ((e = readdir(d))) {
+        if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, ".."))
+            continue;
+        if (count == cap) {
+            int grown_cap = cap ? cap * 2 : 32;
+            char **grown = realloc(names, sizeof(char *) * (size_t)grown_cap);
+            if (!grown)
+                break;
+            names = grown;
+            cap = grown_cap;
+        }
+        if ((names[count] = strdup(e->d_name)))
+            count++;
+    }
+    closedir(d);
+    for (int i = 0; i < count; i++) {
+        char child[KM_PATH_MAX];
+        snprintf(child, sizeof(child), "%s/%s", dir, names[i]);
+        if (dirExists(child))
+            removed += pruneEmpty(child, false);
+        free(names[i]);
+    }
+    free(names);
+    if (!keep && rmdir(dir) == 0)  // Only an empty folder goes.
+        removed++;
+    return removed;
+}
+
+void modsRemoveAll(ModsRemoved *out)
+{
+    memset(out, 0, sizeof(*out));
+    char dir[KM_PATH_MAX], path[KM_PATH_MAX];
+    kmSdPath(dir, sizeof(dir), "kaihen/mods");
+    DIR *d = opendir(dir);
+    if (!d)
+        return;
+    char (*folders)[MOD_FOLDER_MAX] = calloc(256, MOD_FOLDER_MAX);
+    int count = 0;
+    struct dirent *e;
+    while (folders && (e = readdir(d)) && count < 256)
+        if (strlen(e->d_name) == MOD_FOLDER_MAX - 1 && e->d_name[0] != '.')
+            strCopy(folders[count++], MOD_FOLDER_MAX, e->d_name);
+    closedir(d);
+    for (int i = 0; i < count; i++) {
+        ModList list;
+        if (modsScan(folders[i], &list)) {
+            for (int k = 0; k < list.count; k++) {
+                Mod *m = &list.items[k];
+                if (m->state == MOD_UNDO_PENDING) {  // Its save first: play once, then Finish.
+                    out->kept++;
+                    continue;
+                }
+                char msg[400];
+                int left = 0;
+                if (modDelete(m, &left, msg, sizeof(msg))) {
+                    out->deleted++;
+                    out->in_use += left;
+                } else {
+                    out->failed++;
+                    logLine("mods: remove all: %s/%s: %s", m->folder, m->slug, msg);
+                }
+            }
+            modListFree(&list);
+        }
+        snprintf(path, sizeof(path), "kaihen/contents/%s", folders[i]);
+        kmSdPath(dir, sizeof(dir), path);
+        out->folders += pruneEmpty(dir, false);
+        snprintf(path, sizeof(path), "kaihen/mods/%s", folders[i]);
+        kmSdPath(dir, sizeof(dir), path);
+        out->folders += pruneEmpty(dir, false);  // A game.ini (its Nexus page) keeps it.
+    }
+    free(folders);
+    static const char *const ROOTS[] = {"kaihen/exefs_patches", "kaihen/nro_patches", "kaihen/mods/.state",
+                                        "kaihen/mods/.backup"};
+    for (size_t i = 0; i < sizeof(ROOTS) / sizeof(ROOTS[0]); i++) {
+        kmSdPath(dir, sizeof(dir), ROOTS[i]);
+        out->folders += pruneEmpty(dir, true);
+    }
+    logLine("mods: remove all: %d deleted, %d kept (save to finish), %d failed, %d files in use, %d folders",
+            out->deleted, out->kept, out->failed, out->in_use, out->folders);
 }

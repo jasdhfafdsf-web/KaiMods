@@ -1,4 +1,4 @@
-// A game's own data files, from a DumpTruck dump (romfs_list.txt): KaiMods
+// A game's own data files, from a KaiMods dump (romfs_list.txt): KaiMods
 // checks mods against them, so what it offers fits the player's own version
 // of the game, not just the one KaiMods' catalog was made with.
 #pragma once

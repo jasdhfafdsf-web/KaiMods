@@ -41,7 +41,7 @@ static struct {
 
 static bool isArchiveName(const char *name)
 {
-    static const char *const ext[] = {".zip", ".7z", ".rar", ".tar", ".gz", ".xz", ".bz2", ".tgz"};
+    static const char *const ext[] = {".zip", ".7z", ".rar", ".tar", ".gz", ".xz", ".bz2", ".tgz", ".bnp"};
     for (size_t i = 0; i < sizeof(ext) / sizeof(ext[0]); i++)
         if (strEndsWithCase(name, ext[i]))
             return true;

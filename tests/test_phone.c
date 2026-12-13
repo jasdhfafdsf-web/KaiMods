@@ -136,6 +136,21 @@ static void testPure(void)
     CHECK(!phoneAlbumPath("../x.jpg") && !phoneAlbumPath("a/../x.jpg") && !phoneAlbumPath("a/.."));
     CHECK(!phoneAlbumPath("/x.jpg") && !phoneAlbumPath("x.txt") && !phoneAlbumPath("a\\x.jpg"));
     CHECK(!phoneAlbumPath("sdmc:/x.jpg") && !phoneAlbumPath(""));
+    // The code typed at the short address.
+    char code[PHONE_CODE_LEN + 1];
+    CHECK(phoneCodeParse("code=123456", code, sizeof(code)));
+    CHECK_STR(code, "123456");
+    CHECK(phoneCodeParse("x=1&code=123+456&y=2", code, sizeof(code)) && !strcmp(code, "123456"));
+    CHECK(phoneCodeParse("code=123%20456", code, sizeof(code)) && !strcmp(code, "123456"));
+    CHECK(phoneCodeParse("code=12-34-56", code, sizeof(code)) && !strcmp(code, "123456"));
+    CHECK(phoneCodeParse("code=000042", code, sizeof(code)) && !strcmp(code, "000042"));
+    CHECK(!phoneCodeParse("code=12345", code, sizeof(code)));     // Too few digits.
+    CHECK(!phoneCodeParse("code=1234567", code, sizeof(code)));   // Too many.
+    CHECK(!phoneCodeParse("code=12345a", code, sizeof(code)));    // Not a digit.
+    CHECK(!phoneCodeParse("xcode=123456", code, sizeof(code)));   // Another name.
+    CHECK(!phoneCodeParse("", code, sizeof(code)) && !phoneCodeParse(NULL, code, sizeof(code)));
+    CHECK(!phoneCodeParse("code=123456", code, 4));              // No room.
+    CHECK(!phoneCodeParse("code=12%zz3456", code, sizeof(code))); // Broken %XX.
 }
 
 static void testQr(void)
@@ -184,8 +199,10 @@ static void testServer(void)
     places.album_count = 1;
     phoneSetPlaces(&places);
     static char out[1 << 21];
-    // Without the key, nothing.
-    CHECK(request(port, "GET / HTTP/1.1\r\n\r\n", NULL, 0, out, sizeof(out)) == 404);
+    // Without the key, nothing but the short address's box for the code.
+    CHECK(request(port, "GET / HTTP/1.1\r\n\r\n", NULL, 0, out, sizeof(out)) == 200);
+    CHECK(strstr(bodyOf(out), "name=\"code\"") && strstr(bodyOf(out), "action=\"/go\"") && !strstr(out, key));
+    CHECK(request(port, "GET /album HTTP/1.1\r\n\r\n", NULL, 0, out, sizeof(out)) == 404);
     CHECK(get(port, "00000000000000000000", "", out, sizeof(out)) == 404);
     CHECK(request(port, "GET /k/ HTTP/1.1\r\n\r\n", NULL, 0, out, sizeof(out)) == 404);
     char head[200];
@@ -196,6 +213,32 @@ static void testServer(void)
     CHECK(strstr(out, location) != NULL);
     snprintf(head, sizeof(head), "GET /k/%sX/ HTTP/1.1\r\n\r\n", key);
     CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 404);  // The key and more is not the key.
+    // The short address: the right code goes on to the page; wrong ones count,
+    // and after PHONE_CODE_TRIES even the right one is refused.
+    char code[16];
+    phoneCode(code, sizeof(code));
+    CHECK(strlen(code) == PHONE_CODE_LEN && strspn(code, "0123456789") == PHONE_CODE_LEN);
+    char wrong[PHONE_CODE_LEN + 1];
+    snprintf(wrong, sizeof(wrong), "%06d", (atoi(code) + 1) % 1000000);
+    snprintf(head, sizeof(head), "GET /go?code=%.3s+%s HTTP/1.1\r\n\r\n", code, code + 3);
+    CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 302 && strstr(out, location));
+    snprintf(head, sizeof(head), "GET /go?code=%s HTTP/1.1\r\n\r\n", wrong);
+    CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 403 && strstr(bodyOf(out), "isn't the code") &&
+          !strstr(out, key));
+    CHECK(request(port, "GET /go?code=abc HTTP/1.1\r\n\r\n", NULL, 0, out, sizeof(out)) == 403);
+    PhoneStatus st;
+    phoneStatus(&st);
+    CHECK(st.code_misses == 2);
+    for (int i = 2; i < PHONE_CODE_TRIES; i++)
+        CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 403);
+    phoneStatus(&st);
+    CHECK(st.code_misses == PHONE_CODE_TRIES);
+    snprintf(head, sizeof(head), "GET /go?code=%s HTTP/1.1\r\n\r\n", code);
+    CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 403 && strstr(bodyOf(out), "Too many wrong codes") &&
+          !strstr(out, key));
+    phoneStatus(&st);
+    CHECK(st.code_misses == PHONE_CODE_TRIES);  // Counting stops there.
+    // The keyed address still works (the phone's QR code).
     // The page, what it shows, the Album.
     CHECK(get(port, key, "", out, sizeof(out)) == 200);
     CHECK_STR(bodyOf(out), page);
@@ -236,7 +279,6 @@ static void testServer(void)
     CHECK(strstr(bodyOf(out), "\"ok\":true,\"name\":\"evil_1.zip\""));
     CHECK(same(PROOT "/sd/Downloads/evil_1.zip", "hello world", 11));
     CHECK(!fileExists(PROOT "/sd/Downloads/evil_1.zip.kmpart") && !fileExists(PROOT "/sd/evil_1.zip"));
-    PhoneStatus st;
     phoneStatus(&st);
     CHECK(st.stored == 1 && strEndsWithCase(st.stored_path, "/sd/Downloads/evil_1.zip") && !st.verb[0]);
     CHECK(st.asked >= 10);
@@ -272,7 +314,45 @@ static void testServer(void)
     phoneKey(key2, sizeof(key2));
     CHECK(strlen(key2) == PHONE_KEY_LEN && strcmp(key, key2) != 0);
     CHECK(get(port, key, "", out, sizeof(out)) == 404 && get(port, key2, "", out, sizeof(out)) == 200);
+    // A new code with it, taken again (the wrong ones were the old key's).
+    phoneStatus(&st);
+    CHECK(st.code_misses == 0);
+    phoneCode(code, sizeof(code));
+    snprintf(head, sizeof(head), "GET /go?code=%s HTTP/1.1\r\n\r\n", code);
+    snprintf(location, sizeof(location), "Location: /k/%s/\r\n", key2);
+    CHECK(request(port, head, NULL, 0, out, sizeof(out)) == 302 && strstr(out, location));
     phoneStop();
+    phoneCode(code, sizeof(code));
+    CHECK(!code[0]);
+    // A kept key (phoneUseKey): the same address after a restart; a bad one: a new key.
+    phoneUseKey(key2);
+    CHECK(phoneStart(port, page, sizeof(page) - 1));
+    char key3[64];
+    phoneKey(key3, sizeof(key3));
+    CHECK(!strcmp(key3, key2) && get(port, key2, "", out, sizeof(out)) == 200);
+    // The network came back (phoneRelisten): a new listening socket on the same
+    // port, with the same key and code, still answering.
+    char code_before[16], code_after[16];
+    phoneCode(code_before, sizeof(code_before));
+    int listens = phoneListens();
+    phoneRelisten();
+    for (int i = 0; i < 150 && phoneListens() == listens; i++)
+        usleep(20000);
+    CHECK(phoneListens() == listens + 1);
+    phoneKey(key3, sizeof(key3));
+    phoneCode(code_after, sizeof(code_after));
+    CHECK(!strcmp(key3, key2) && !strcmp(code_after, code_before));
+    CHECK(get(port, key2, "", out, sizeof(out)) == 200);
+    phoneStop();
+    phoneRelisten();  // Stopped: nothing to do.
+    usleep(100000);
+    CHECK(phoneListens() == listens + 1);
+    phoneUseKey("not-a-key");
+    CHECK(phoneStart(port, page, sizeof(page) - 1));
+    phoneKey(key3, sizeof(key3));
+    CHECK(strlen(key3) == PHONE_KEY_LEN && strcmp(key3, key2) != 0);
+    phoneStop();
+    phoneUseKey("");
 }
 
 void testPhone(void)

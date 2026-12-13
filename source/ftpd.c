@@ -1,5 +1,7 @@
 #include "ftpd.h"
 
+#include "log.h"
+
 #include <arpa/inet.h>
 #include <dirent.h>
 #include <errno.h>
@@ -52,6 +54,8 @@ static FtpdMounts g_mounts;
 static volatile bool g_stop;
 static bool g_running;
 static int g_listen = -1;
+static int g_port;
+static volatile bool g_relisten;  // ftpdRelisten: a new listening socket at the next turn.
 static pthread_t g_thread;
 static int g_ctrl[SESSIONS_MAX];       // Each connection's control socket (to wake it at stop), -1 for none.
 static bool g_slot_used[SESSIONS_MAX];
@@ -807,19 +811,73 @@ static void startSession(int fd)
     pthread_attr_destroy(&attr);
 }
 
+// A listening socket on the port (on every address the console has), or -1.
+static int openListen(int port)
+{
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0)
+        return -1;
+    int yes = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
+    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port), .sin_addr.s_addr = htonl(INADDR_ANY)};
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0 || listen(fd, SESSIONS_MAX) < 0) {
+        close(fd);
+        return -1;
+    }
+    return fd;
+}
+
+static void pause1s(void)
+{
+    for (int i = 0; i < 20 && !g_stop; i++)
+        usleep(50000);
+}
+
+// Takes each connection until stopped. When the console sleeps or its Wi-Fi
+// drops, the listening socket can die: then (or when asked, ftpdRelisten) a
+// new one on the same port.
 static void *listenMain(void *arg)
 {
     (void)arg;
+    const char *why = NULL;
+    int logged = 0;
     while (!g_stop) {
+        if (g_relisten || g_listen < 0) {
+            if (g_relisten && !why)
+                why = "the network changed";
+            g_relisten = false;
+            if (g_listen >= 0)
+                close(g_listen);
+            g_listen = openListen(g_port);
+            if (g_listen < 0) {
+                pause1s();  // No network yet: again in a second.
+                continue;
+            }
+            if (why && logged++ < 5)
+                logLine("ftp: listening again on port %d (%s)", g_port, why);
+            why = NULL;
+        }
         struct pollfd p = {.fd = g_listen, .events = POLLIN};
         int ready = poll(&p, 1, 500);
-        if (ready <= 0 || g_stop)
+        if (g_stop || ready == 0 || (ready < 0 && errno == EINTR))
             continue;
-        int fd = accept(g_listen, NULL, NULL);
-        if (fd >= 0)
+        int fd = ready > 0 && (p.revents & POLLIN) ? accept(g_listen, NULL, NULL) : -1;
+        if (fd >= 0) {
             startSession(fd);
+        } else if (ready < 0 || !(p.revents & POLLIN) ||
+                   (errno != EINTR && errno != ECONNABORTED && errno != EAGAIN && errno != EWOULDBLOCK)) {
+            why = "its socket stopped working";
+            g_relisten = true;
+            pause1s();
+        }
     }
     return NULL;
+}
+
+void ftpdRelisten(void)
+{
+    if (g_running)
+        g_relisten = true;
 }
 
 bool ftpdStart(int port, FtpdMounts mounts)
@@ -828,18 +886,13 @@ bool ftpdStart(int port, FtpdMounts mounts)
         return true;
     g_mounts = mounts;
     g_stop = false;
+    g_relisten = false;
     for (int i = 0; i < SESSIONS_MAX; i++)
         g_ctrl[i] = -1;
-    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    g_port = port;
+    int fd = openListen(port);
     if (fd < 0)
         return false;
-    int yes = 1;
-    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
-    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port), .sin_addr.s_addr = htonl(INADDR_ANY)};
-    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0 || listen(fd, SESSIONS_MAX) < 0) {
-        close(fd);
-        return false;
-    }
     g_listen = fd;
     pthread_attr_t attr;
     pthread_attr_init(&attr);
@@ -861,7 +914,8 @@ void ftpdStop(void)
         return;
     g_stop = true;
     pthread_join(g_thread, NULL);
-    close(g_listen);
+    if (g_listen >= 0)
+        close(g_listen);
     g_listen = -1;
     pthread_mutex_lock(&g_lock);
     for (int i = 0; i < SESSIONS_MAX; i++)

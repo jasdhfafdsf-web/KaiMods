@@ -32,11 +32,11 @@ static Catalog g_cat;
 static void urls(void)
 {
     char url[DB_URL_MAX];
-    gbListUrl(url, sizeof(url), dbGameBananaId(TOTK), "Generic_MostDownloaded", 1, 20);
+    gbListUrl(url, sizeof(url), dbGameBananaId(TOTK), "Generic_MostDownloaded", 1, 20, 0);
     printf("gb_list\t%s\n", url);
     gbSearchUrl(url, sizeof(url), dbGameBananaId(TOTK), "rocket", 1);
     printf("gb_search\t%s\n", url);
-    gbListUrl(url, sizeof(url), dbGameBananaId(ER), "Generic_MostLiked", 1, 20);
+    gbListUrl(url, sizeof(url), dbGameBananaId(ER), "Generic_MostLiked", 1, 20, 0);
     printf("gb_er_list\t%s\n", url);
     gbGameSearchUrl(url, sizeof(url), "Super Mario Odyssey");
     printf("gb_games\t%s\n", url);

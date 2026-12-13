@@ -9,6 +9,7 @@
 #include <usbhsfs.h>
 #include <usbhsfs_s2.h>
 
+#include "cores.h"
 #include "files.h"
 #include "log.h"
 #include "mtp.h"
@@ -157,6 +158,7 @@ static bool waitHook(void)
 static void *pcMain(void *arg)
 {
     (void)arg;
+    coresMoveWorker();
     bool posted = false;
     u32 urb = 0;
     u8 *cmd = mtpCommandBuffer();

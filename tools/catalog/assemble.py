@@ -22,6 +22,20 @@ SWITCH = re.compile(r"(^|[^a-z])(switch|console)([^a-z]|$)", re.I)
 WIDE = re.compile(r"ultra ?wide|21:9|32:9|21x9|32x9", re.I)
 
 
+def load_picks(path, version):
+    """KaiMods' picks by file. A pick's "also" files (the same mod for other game
+    versions) get its parts too; its skip and why apply only on its "versions"
+    (on every version when it names none)."""
+    picks = {}
+    with open(path, encoding="utf-8") as f:
+        for p in json.load(f):
+            if version and p.get("versions") and version not in p["versions"]:
+                p = {k: v for k, v in p.items() if k not in ("skip", "why")}
+            for file_id in [p["file"]] + p.get("also", []):
+                picks[file_id] = p
+    return picks
+
+
 def plain(text):
     text = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", text or "", flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
@@ -50,9 +64,9 @@ def main():
     crawl_path, verdicts_path, picks_path, folder, version, out_path, report_path = sys.argv[1:8]
     with open(crawl_path, encoding="utf-8") as f:
         crawl = json.load(f)
+    picks = load_picks(picks_path, version)
     with open(picks_path, encoding="utf-8") as f:
-        picks = {p["file"]: p for p in json.load(f)}
-    pick_mods = {p["mod"]: i for i, p in enumerate(picks.values())}
+        pick_mods = {p["mod"]: i for i, p in enumerate(json.load(f))}
     verdicts = {}
     with open(verdicts_path, encoding="utf-8", errors="replace") as f:  # notes may be cut mid-character
         for line in f:

@@ -133,6 +133,21 @@ static void testPaths(void)
     CHECK(compatOfPaths(atmos, 2, &g, why, sizeof(why)) == COMPAT_WORKS);
     char *pchtxt[] = {"60fps/exefs_patches/fps/082CE09B06E33A12.pchtxt"};
     CHECK(compatOfPaths(pchtxt, 1, &g, why, sizeof(why)) == COMPAT_WORKS);
+    // A BCML package for Wii U (Cemu), as PS4 UI Complete's .bnp: big-endian files, Won't work.
+    char *wiiu[] = {"rules.txt", "content/Pack/Bootup.pack", "content/Font/Font_US.sbfarc", "logs/packs.log",
+                    "aoc/0010/Pack/AocMainField.pack"};
+    CHECK(compatOfPaths(wiiu, 5, &g, why, sizeof(why)) == COMPAT_NO && strstr(why, "Wii U"));
+    // The Switch one (BCML's Switch layout): works.
+    char *bnp_nx[] = {"rules.txt", "01007EF00011E000/romfs/Pack/Bootup.pack"};
+    CHECK(compatOfPaths(bnp_nx, 2, &g, why, sizeof(why)) == COMPAT_WORKS);
+    // A Wii U title ID as a folder (a Cemu graphic pack's install): Won't work.
+    char *wiiu_id[] = {"00050000101C9400/content/Actor/Pack/X.sbactorpack"};
+    CHECK(compatOfPaths(wiiu_id, 1, &g, why, sizeof(why)) == COMPAT_NO && strstr(why, "Wii U"));
+    // Words, when the contents can't be seen: Cemu alone is Wii U; with Switch it's fine.
+    CHECK(compatOfText("PS4 UI", "If you've already changed Cemu's input settings...", why, sizeof(why)) ==
+              COMPAT_UNLIKELY &&
+          strstr(why, "Wii U"));
+    CHECK(compatOfText("Better UI", "Works on Switch and Cemu.", why, sizeof(why)) == COMPAT_LIKELY);
     char *pc[] = {"Tool/Tool.exe", "Tool/lib.dll"};
     CHECK(compatOfPaths(pc, 2, &g, why, sizeof(why)) == COMPAT_NO && strstr(why, "PC"));
     char *tkcl[] = {"mod.tkcl"};

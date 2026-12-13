@@ -3,6 +3,7 @@
 // others don't. Runs on the PC (tools/catalog/README.md has the whole chain).
 //
 //   catalog <jobs folder> <cache folder> <out.tsv> <game folder> <version> <build id>
+//   (scratch files in $KMCAT_WORK, or /tmp/kmcat)
 //
 // <jobs>/index.tsv comes from prepare.py. Each file is unpacked from its
 // downloaded copy when there is one (always for code patches), or else laid
@@ -15,7 +16,8 @@
 //     patches for the game's build) and builds a mod from it;
 //   * it brings no replacement game code (exefs NSOs, subsdk): kaiHEN ignores
 //     main.npdm, so those can't be relied on;
-//   * code patches it has include one for the game's build ID;
+//   * code patches it has include one for the game's build ID (so none get in
+//     for a version whose build ID isn't known);
 //   * data files are shown to be for this version: one of its folders names
 //     it, or it ships the version's own size table, or the file's description
 //     names it as the game's version (not the mod's own: "(OLD) v1.0.0" or a
@@ -37,7 +39,9 @@
 #include "unpack.h"
 #include "util.h"
 
-#define WORK "/tmp/kmcat"
+// Its scratch folder: KMCAT_WORK, or /tmp/kmcat. Give each run its own to check
+// several versions at once.
+static char g_work[512] = "/tmp/kmcat";
 
 static bool matchI(const char *text, const char *pattern)
 {
@@ -187,9 +191,14 @@ int main(int argc, char **argv)
     snprintf(product_tag, sizeof(product_tag), ".Product.%d.", game_v);
     snprintf(version_re, sizeof(version_re), "%d\\.%d\\.%d", game_v / 100, game_v / 10 % 10, game_v % 10);
 
-    if (system("rm -rf " WORK " && mkdir -p " WORK "/sd") != 0)
+    if (getenv("KMCAT_WORK") && getenv("KMCAT_WORK")[0])
+        strCopy(g_work, sizeof(g_work), getenv("KMCAT_WORK"));
+    char cmd[1200], sd[600];
+    snprintf(cmd, sizeof(cmd), "rm -rf '%s' && mkdir -p '%s/sd'", g_work, g_work);
+    if (strchr(g_work, '\'') || system(cmd) != 0)
         return 1;
-    kmSetSdRoot(WORK "/sd");
+    snprintf(sd, sizeof(sd), "%s/sd", g_work);
+    kmSetSdRoot(sd);
     logOpen();
     char index_path[KM_PATH_MAX];
     snprintf(index_path, sizeof(index_path), "%s/index.tsv", jobs);
@@ -214,7 +223,7 @@ int main(int argc, char **argv)
         bool game_versions = !strcmp(f[10], "1");
         total++;
         char root[KM_PATH_MAX], reason[300] = "", notes[CONV_NOTES_MAX] = "", chosen[600] = "";
-        snprintf(root, sizeof(root), WORK "/work/%s", file_id);
+        snprintf(root, sizeof(root), "%s/work/%s", g_work, file_id);
         removeTree(root);
         mkdirs(root);
         bool unpacked = false;
@@ -267,6 +276,8 @@ int main(int argc, char **argv)
                 snprintf(reason, sizeof(reason), "replaces game code files (exefs), which kaiHEN can't load reliably");
             } else if (has_code && !unpacked) {
                 snprintf(reason, sizeof(reason), "code patches not checked (download too big)");
+            } else if (has_code && !game.build_id[0]) {
+                snprintf(reason, sizeof(reason), "code patches not checked (this version's build isn't known)");
             } else {
                 ConvInfo info = {"check", "", "", "", "catalog", made_for, skip, NULL};
                 char slug[MOD_SLUG_MAX], msg[300];

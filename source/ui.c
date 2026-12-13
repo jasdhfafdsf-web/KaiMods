@@ -39,10 +39,104 @@ static const UiTheme LIGHT = {
     .button_ink = GFX_RGB(14, 14, 14),
 };
 
+// Themes after a game series: the series' own colours for what's picked, on,
+// warned of and told about, over greys tinted its way. Kept soft (no bright
+// backgrounds), with words as easy to read as in the plain sets.
+
+// Mario: red caps, blue overalls, coin yellow, pipe green.
+static const UiTheme MARIO_DARK = {
+    .bg_top = GFX_RGB(29, 22, 24),       .bg_bottom = GFX_RGB(33, 25, 27),
+    .surface = GFX_RGB(44, 34, 36),      .surface2 = GFX_RGB(61, 47, 49),      .outline = GFX_RGB(86, 68, 70),
+    .text = GFX_RGB(240, 234, 230),      .text2 = GFX_RGB(184, 172, 170),      .text3 = GFX_RGB(132, 120, 118),
+    .accent = GFX_RGB(232, 64, 52),      .accent_dim = GFX_RGB(80, 36, 34),    .on_accent = GFX_RGB(255, 255, 255),
+    .on = GFX_RGB(96, 192, 92),          .on_dim = GFX_RGB(38, 66, 40),        .on_ink = GFX_RGB(14, 22, 14),
+    .warn = GFX_RGB(250, 206, 44),       .warn_dim = GFX_RGB(74, 62, 22),
+    .danger = GFX_RGB(240, 92, 80),      .danger_dim = GFX_RGB(82, 34, 32),
+    .info = GFX_RGB(70, 172, 232),       .info_dim = GFX_RGB(26, 58, 76),
+    .game_box = GFX_RGB(44, 34, 36),     .game_box_sel = GFX_RGB(61, 47, 49),
+    .top_bar = GFX_RGB(44, 34, 36),      .button = GFX_RGB(80, 62, 64),        .scrim = GFX_RGB(0, 0, 0),
+    .button_ink = GFX_RGB(240, 234, 230),
+};
+static const UiTheme MARIO_LIGHT = {
+    .bg_top = GFX_RGB(252, 248, 240),    .bg_bottom = GFX_RGB(244, 236, 224),
+    .surface = GFX_RGB(255, 255, 255),   .surface2 = GFX_RGB(247, 239, 231),   .outline = GFX_RGB(228, 214, 206),
+    .text = GFX_RGB(30, 18, 18),         .text2 = GFX_RGB(98, 80, 78),         .text3 = GFX_RGB(146, 132, 130),
+    .accent = GFX_RGB(212, 36, 30),      .accent_dim = GFX_RGB(250, 224, 220), .on_accent = GFX_RGB(255, 255, 255),
+    .on = GFX_RGB(52, 150, 60),          .on_dim = GFX_RGB(224, 242, 222),     .on_ink = GFX_RGB(255, 255, 255),
+    .warn = GFX_RGB(176, 128, 0),        .warn_dim = GFX_RGB(252, 240, 200),
+    .danger = GFX_RGB(200, 40, 34),      .danger_dim = GFX_RGB(250, 226, 222),
+    .info = GFX_RGB(20, 118, 190),       .info_dim = GFX_RGB(222, 238, 250),
+    .game_box = GFX_RGB(255, 255, 255),  .game_box_sel = GFX_RGB(247, 239, 231),
+    .top_bar = GFX_RGB(255, 255, 255),   .button = GFX_RGB(240, 228, 222),     .scrim = GFX_RGB(255, 255, 255),
+    .button_ink = GFX_RGB(30, 18, 18),
+};
+
+// Zelda: Hylian gold, forest green, Sheikah blue.
+static const UiTheme ZELDA_DARK = {
+    .bg_top = GFX_RGB(18, 24, 21),       .bg_bottom = GFX_RGB(21, 28, 24),
+    .surface = GFX_RGB(30, 40, 35),      .surface2 = GFX_RGB(43, 56, 49),      .outline = GFX_RGB(66, 84, 74),
+    .text = GFX_RGB(238, 232, 212),      .text2 = GFX_RGB(178, 170, 148),      .text3 = GFX_RGB(126, 122, 106),
+    .accent = GFX_RGB(216, 180, 94),     .accent_dim = GFX_RGB(66, 58, 34),    .on_accent = GFX_RGB(22, 20, 10),
+    .on = GFX_RGB(86, 198, 208),         .on_dim = GFX_RGB(26, 62, 66),        .on_ink = GFX_RGB(10, 22, 24),
+    .warn = GFX_RGB(228, 172, 72),       .warn_dim = GFX_RGB(70, 54, 26),
+    .danger = GFX_RGB(216, 98, 80),      .danger_dim = GFX_RGB(72, 36, 30),
+    .info = GFX_RGB(132, 190, 142),      .info_dim = GFX_RGB(36, 60, 42),
+    .game_box = GFX_RGB(30, 40, 35),     .game_box_sel = GFX_RGB(43, 56, 49),
+    .top_bar = GFX_RGB(30, 40, 35),      .button = GFX_RGB(58, 74, 64),        .scrim = GFX_RGB(0, 0, 0),
+    .button_ink = GFX_RGB(238, 232, 212),
+};
+static const UiTheme ZELDA_LIGHT = {
+    .bg_top = GFX_RGB(245, 240, 227),    .bg_bottom = GFX_RGB(234, 228, 210),
+    .surface = GFX_RGB(252, 249, 240),   .surface2 = GFX_RGB(240, 234, 218),   .outline = GFX_RGB(214, 204, 180),
+    .text = GFX_RGB(28, 36, 28),         .text2 = GFX_RGB(84, 90, 74),         .text3 = GFX_RGB(134, 134, 116),
+    .accent = GFX_RGB(146, 108, 28),     .accent_dim = GFX_RGB(238, 226, 192), .on_accent = GFX_RGB(255, 255, 255),
+    .on = GFX_RGB(28, 126, 138),         .on_dim = GFX_RGB(214, 236, 236),     .on_ink = GFX_RGB(255, 255, 255),
+    .warn = GFX_RGB(166, 110, 10),       .warn_dim = GFX_RGB(246, 232, 200),
+    .danger = GFX_RGB(176, 64, 46),      .danger_dim = GFX_RGB(246, 222, 214),
+    .info = GFX_RGB(46, 110, 70),        .info_dim = GFX_RGB(220, 236, 222),
+    .game_box = GFX_RGB(252, 249, 240),  .game_box_sel = GFX_RGB(240, 234, 218),
+    .top_bar = GFX_RGB(252, 249, 240),   .button = GFX_RGB(232, 224, 204),     .scrim = GFX_RGB(255, 255, 255),
+    .button_ink = GFX_RGB(28, 36, 28),
+};
+
+// Pokémon: the logo's yellow and blue, the Poké Ball's red.
+static const UiTheme POKEMON_DARK = {
+    .bg_top = GFX_RGB(20, 22, 32),       .bg_bottom = GFX_RGB(24, 26, 38),
+    .surface = GFX_RGB(34, 38, 54),      .surface2 = GFX_RGB(48, 54, 76),      .outline = GFX_RGB(72, 80, 106),
+    .text = GFX_RGB(240, 240, 246),      .text2 = GFX_RGB(178, 182, 200),      .text3 = GFX_RGB(122, 128, 150),
+    .accent = GFX_RGB(255, 203, 5),      .accent_dim = GFX_RGB(72, 62, 22),    .on_accent = GFX_RGB(20, 20, 30),
+    .on = GFX_RGB(92, 152, 232),         .on_dim = GFX_RGB(30, 48, 82),        .on_ink = GFX_RGB(255, 255, 255),
+    .warn = GFX_RGB(255, 162, 44),       .warn_dim = GFX_RGB(76, 52, 22),
+    .danger = GFX_RGB(240, 64, 52),      .danger_dim = GFX_RGB(82, 30, 28),
+    .info = GFX_RGB(124, 172, 240),      .info_dim = GFX_RGB(32, 50, 86),
+    .game_box = GFX_RGB(34, 38, 54),     .game_box_sel = GFX_RGB(48, 54, 76),
+    .top_bar = GFX_RGB(34, 38, 54),      .button = GFX_RGB(62, 68, 94),        .scrim = GFX_RGB(0, 0, 0),
+    .button_ink = GFX_RGB(240, 240, 246),
+};
+static const UiTheme POKEMON_LIGHT = {
+    .bg_top = GFX_RGB(246, 247, 252),    .bg_bottom = GFX_RGB(234, 237, 247),
+    .surface = GFX_RGB(255, 255, 255),   .surface2 = GFX_RGB(238, 241, 250),   .outline = GFX_RGB(212, 218, 234),
+    .text = GFX_RGB(16, 20, 40),         .text2 = GFX_RGB(78, 86, 116),        .text3 = GFX_RGB(132, 140, 166),
+    .accent = GFX_RGB(42, 117, 187),     .accent_dim = GFX_RGB(222, 233, 248), .on_accent = GFX_RGB(255, 255, 255),
+    .on = GFX_RGB(240, 186, 0),          .on_dim = GFX_RGB(252, 241, 198),     .on_ink = GFX_RGB(20, 20, 30),
+    .warn = GFX_RGB(196, 120, 0),        .warn_dim = GFX_RGB(252, 236, 206),
+    .danger = GFX_RGB(214, 40, 30),      .danger_dim = GFX_RGB(250, 222, 220),
+    .info = GFX_RGB(42, 117, 187),       .info_dim = GFX_RGB(222, 233, 248),
+    .game_box = GFX_RGB(255, 255, 255),  .game_box_sel = GFX_RGB(238, 241, 250),
+    .top_bar = GFX_RGB(255, 255, 255),   .button = GFX_RGB(226, 230, 244),     .scrim = GFX_RGB(255, 255, 255),
+    .button_ink = GFX_RGB(16, 20, 40),
+};
+
+const char *const UI_THEME_NAMES[UI_THEMES] = {"Plain", "Mario", "Zelda", "Pok\u00e9mon"};
+static const UiTheme *const SETS[UI_THEMES][2] = {
+    {&DARK, &LIGHT},
+    {&MARIO_DARK, &MARIO_LIGHT},
+    {&ZELDA_DARK, &ZELDA_LIGHT},
+    {&POKEMON_DARK, &POKEMON_LIGHT},
+};
+
 UiTheme g_ui = DARK;
 static bool s_light;
-static Image s_wall;  // The picture over the background (pixels NULL: none).
-static int s_dim;     // Percent of the scrim over the picture.
 
 // 0 (black) to 255 (white): how light a colour looks.
 static int lightness(Color c)
@@ -56,51 +150,24 @@ Color uiInkOn(Color c)
     return lightness(c) > 160 ? GFX_RGB(12, 12, 12) : GFX_RGB(255, 255, 255);
 }
 
-void uiThemeSet(bool light)
+void uiThemeSet(int theme, bool light)
 {
+    if (theme < 0 || theme >= UI_THEMES)
+        theme = 0;
     s_light = light;
-    g_ui = light ? LIGHT : DARK;
+    g_ui = *SETS[theme][light ? 1 : 0];
 }
 
-void uiWallpaperSet(Image *img)
+Color uiThemeAccent(int theme, bool light)
 {
-    imageFree(&s_wall);
-    s_wall = *img;
-    img->pixels = NULL;
-    img->w = img->h = 0;
-}
-
-bool uiHasWallpaper(void)
-{
-    return s_wall.pixels != NULL;
-}
-
-void uiWallpaperClear(void)
-{
-    imageFree(&s_wall);
-}
-
-void uiWallpaperDim(int percent)
-{
-    s_dim = percent < 0 ? 0 : percent > 90 ? 90 : percent;
+    if (theme < 0 || theme >= UI_THEMES)
+        theme = 0;
+    return SETS[theme][light ? 1 : 0]->accent;
 }
 
 void uiBackground(void)
 {
-    if (s_wall.pixels && s_wall.w == GFX_FB_WIDTH && s_wall.h == GFX_FB_HEIGHT) {
-        // Made for the screen (loadWallpaper fills it): copied as it is.
-        gfxCopyFrame(s_wall.pixels);
-    } else {
-        gfxGradientV(0, 0, GFX_WIDTH, GFX_HEIGHT, g_ui.bg_top, g_ui.bg_bottom);
-        if (s_wall.pixels)  // Another size: centred, in framebuffer pixels.
-            gfxDrawImageFb((GFX_FB_WIDTH - s_wall.w) / 2, (GFX_FB_HEIGHT - s_wall.h) / 2, s_wall.w, s_wall.h,
-                           s_wall.pixels);
-    }
-    if (s_wall.pixels) {
-        if (s_dim)
-            gfxBlendRect(0, 0, GFX_WIDTH, GFX_HEIGHT, g_ui.scrim, (unsigned)(s_dim * 255 / 100));
-        return;
-    }
+    gfxGradientV(0, 0, GFX_WIDTH, GFX_HEIGHT, g_ui.bg_top, g_ui.bg_bottom);
     // A soft glow behind the top bar.
     for (int i = 0; i < 6; i++)
         gfxBlendRect(0, 0, GFX_WIDTH, 72 - i * 12, C_ACCENT, s_light ? 3 : 4);
@@ -180,6 +247,7 @@ int uiHintWidth(const char *button, const char *label)
 }
 
 static UiHintTap s_hint_tap;
+static int s_hints_left = GFX_WIDTH;
 
 void uiSetHintTap(UiHintTap fn)
 {
@@ -203,11 +271,23 @@ void uiHints(const char *const *pairs, int count)
     for (int i = 0; i < count; i++)
         total += uiHintWidth(pairs[i * 2], pairs[i * 2 + 1]) + (i ? 22 : 0);
     int x = GFX_WIDTH - 40 - total;
+    if (x < s_hints_left)
+        s_hints_left = x;
     for (int i = 0; i < count; i++) {
         if (i)
             x += 22;
         x += uiHint(x, GFX_HEIGHT - 36, pairs[i * 2], pairs[i * 2 + 1]);
     }
+}
+
+int uiHintsLeft(void)
+{
+    return s_hints_left;
+}
+
+void uiHintsReset(void)
+{
+    s_hints_left = GFX_WIDTH;
 }
 
 void uiProgress(int x, int y, int w, int h, double fraction, Color color)

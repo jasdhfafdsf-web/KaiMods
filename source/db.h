@@ -31,6 +31,17 @@ typedef struct {
     char thumb_url[DB_URL_MAX];
 } DbMod;
 
+// A site's category of mods for a game: GameBanana's top categories, Nexus
+// Mods' categories. Lists can be asked for one category.
+#define DB_CATEGORIES_MAX 12
+typedef struct {
+    int id;         // GameBanana's (Nexus asks by name: 0).
+    char name[48];
+    int count;      // Mods in it.
+} DbCategory;
+// The most mods first (the same count: A to Z).
+void dbSortCategories(DbCategory *cats, int count);
+
 // How a downloadable file fits the game's version.
 typedef enum {
     FIT_EXACT,    // Made for this version (or a range that includes it).
@@ -77,13 +88,18 @@ typedef struct {
 } DbProfile;
 
 // ---- GameBanana
-void gbListUrl(char *out, size_t size, int game_id, const char *sort, int page, int per_page);
+// category_id: one of the game's categories (gbCategoriesUrl), 0 for every one.
+void gbListUrl(char *out, size_t size, int game_id, const char *sort, int page, int per_page, int category_id);
 void gbSearchUrl(char *out, size_t size, int game_id, const char *query, int page);
 void gbProfileUrl(char *out, size_t size, int mod_id);
 void gbFileUrl(char *out, size_t size, int file_id);
 void gbGameSearchUrl(char *out, size_t size, const char *name);
 // A list (Mod/Index or Util/Search/Results). total gets how many there are in all.
 bool gbParseList(const char *json, size_t size, DbMod *out, int max, int *count, int *total);
+// The game's top categories of mods (Mod/Categories).
+void gbCategoriesUrl(char *out, size_t size, int game_id);
+// Those with mods in them, not obsolete, the most mods first (at most max).
+bool gbParseCategories(const char *json, size_t size, DbCategory *out, int max, int *count);
 bool gbParseProfile(const char *json, size_t size, const char *game_version, DbProfile *out);
 // The first game in a game search, 0 if none.
 int gbParseGameSearch(const char *json, size_t size, char *name, size_t name_size);
@@ -126,8 +142,11 @@ typedef struct {
 } Catalog;
 
 // Reads dir/<folder>.json. False (and an empty catalog) if there's none for
-// the folder or it was checked for another version: then the live lists are
-// used. game_version may be "" (unknown): a catalog then isn't used either.
+// the folder or it wasn't checked for this version: then the live lists are
+// used. A catalog names its version ("version", "*" for any) or versions
+// ("versions": [...]); a file with "for": [...] is only for those versions,
+// so each version gets the files checked for it. game_version may be ""
+// (unknown): a catalog then isn't used either.
 bool dbCatalogLoad(const char *dir, const char *folder, const char *game_version, Catalog *out);
 void dbCatalogFree(Catalog *c);
 // A mod page's files from a catalog mod: only its checked files, with what

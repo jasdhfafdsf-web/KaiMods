@@ -24,6 +24,9 @@ typedef size_t (*FtpdMounts)(FtpdMount *out, size_t max);
 bool ftpdStart(int port, FtpdMounts mounts);
 // Stops it, and every connection.
 void ftpdStop(void);
+// The network came back or changed (sleep, Wi-Fi): listen on a new socket, the
+// old one may be dead.
+void ftpdRelisten(void);
 bool ftpdRunning(void);
 // Connections open now.
 int ftpdClients(void);

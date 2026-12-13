@@ -58,7 +58,7 @@ FileKind filesKind(const char *name, bool folder)
     static const char *const pictures[] = {".jpg", ".jpeg", ".png", ".webp", NULL};
     static const char *const texts[] = {".txt", ".ini", ".json", ".md", ".log", ".cfg", ".xml", ".csv",
                                         ".yml", ".yaml", ".toml", ".nfo", NULL};
-    static const char *const archives[] = {".zip", ".7z", ".rar", ".tar", ".tar.gz", ".tgz", NULL};
+    static const char *const archives[] = {".zip", ".7z", ".rar", ".tar", ".tar.gz", ".tgz", ".bnp", NULL};
     static const char *const videos[] = {".mp4", ".webm", ".mkv", ".mov", ".avi", NULL};
     if (folder)
         return FILE_FOLDER;

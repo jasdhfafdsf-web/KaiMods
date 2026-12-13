@@ -1,10 +1,14 @@
 // The phone page's web server (phone.h): HTTP/1.1, one request a connection.
+// /                  the short address (for a PC): a box for the code on the console
+// /go?code=<digits>  the right code: on to /k/<key>/ (a wrong one: the box again)
 // /k/<key>/          the page (romfs:/phone.html)
 // /k/<key>/state     what the page shows that changes: the mod page to open on the phone
 // /k/<key>/album     the Album's pictures and videos, newest first (JSON)
 // /k/<key>/a/<n>/<p> one of them (?dl=1: as a download)
 // /k/<key>/upload    POST ?name=<file>: the body is the file, saved to Downloads
 #include "phone.h"
+
+#include "log.h"
 
 #include <arpa/inet.h>
 #include <dirent.h>
@@ -47,12 +51,18 @@ static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static volatile bool g_stop;
 static bool g_running;
 static int g_listen = -1;
+static int g_port;
+static volatile bool g_relisten;  // phoneRelisten: a new listening socket at the next turn.
+static int g_listens;             // How many were opened since the start (tests).
+static bool g_visited;            // A phone came (logged once a run).
 static pthread_t g_thread;
 static int g_conn[CONN_MAX];  // Each connection's socket (to wake it at stop), -1 for none.
 static int g_clients;
 static char *g_page;
 static size_t g_page_size;
 static char g_key[PHONE_KEY_LEN + 1];
+static char g_use_key[PHONE_KEY_LEN + 1];  // phoneUseKey: for the next start.
+static char g_code[PHONE_CODE_LEN + 1];
 static PhonePlaces g_places;
 static char g_link[PHONE_PATH_MAX], g_link_title[256];
 static PhoneStatus g_status;
@@ -143,6 +153,40 @@ bool phoneAlbumPath(const char *rel)
     return isPicture(rel) || isVideo(rel);
 }
 
+bool phoneCodeParse(const char *query, char *out, size_t size)
+{
+    if (!out || size < PHONE_CODE_LEN + 1)
+        return false;
+    memset(out, 0, size);
+    const char *v = NULL;
+    for (const char *q = query ? query : ""; *q; q++)
+        if ((q == query || q[-1] == '&') && !strncmp(q, "code=", 5)) {
+            v = q + 5;
+            break;
+        }
+    if (!v)
+        return false;
+    size_t len = strcspn(v, "&");
+    if (len > 60)
+        return false;
+    char raw[64], text[64];
+    memcpy(raw, v, len);
+    raw[len] = '\0';
+    if (!phoneUrlDecode(raw, text, sizeof(text)))
+        return false;
+    size_t n = 0;
+    for (const char *c = text; *c; c++) {
+        if (*c >= '0' && *c <= '9') {
+            if (n == PHONE_CODE_LEN)
+                return false;  // Too many digits.
+            out[n++] = *c;
+        } else if (*c != ' ' && *c != '+' && *c != '-') {
+            return false;
+        }
+    }
+    return n == PHONE_CODE_LEN;
+}
+
 // ---- waiting on a socket
 // The console's sockets go through a few sessions to its network service (3),
 // shared by FTP, downloads and every connection here, and a call that waits
@@ -225,6 +269,7 @@ static const char *reason(int code)
     case 200: return "OK";
     case 302: return "Found";
     case 400: return "Bad Request";
+    case 403: return "Forbidden";
     case 404: return "Not Found";
     case 405: return "Method Not Allowed";
     case 411: return "Length Required";
@@ -643,6 +688,72 @@ static long long headerNumber(const char *head, const char *name)
     return -1;
 }
 
+// The short address's page: a box for the code shown on the console (note: a
+// line over it, or NULL).
+static void sendCodePage(int fd, int code, const char *note)
+{
+    Buf b = {0};
+    bufPrintf(&b,
+              "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+              "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+              "<meta name=\"referrer\" content=\"no-referrer\"><meta name=\"color-scheme\" content=\"dark light\">"
+              "<title>KaiMods</title><style>"
+              ":root{--bg:#171717;--card:#242424;--card2:#323232;--text:#e2e2e2;--text2:#a6a6a6;--accent:#cecece;"
+              "--ink:#161616;--warn:#e0a040}"
+              "@media (prefers-color-scheme: light){:root{--bg:#f2f2f2;--card:#fff;--card2:#e6e6e6;--text:#161616;"
+              "--text2:#5c5c5c;--accent:#2a2a2a;--ink:#fff;--warn:#a05a00}}"
+              "body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,\"Segoe UI\",Roboto,"
+              "sans-serif}main{max-width:520px;margin:0 auto;padding:40px 16px}"
+              ".logo{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--ink);display:grid;"
+              "place-items:center;font-weight:700;font-size:20px}"
+              ".card{background:var(--card);border-radius:16px;padding:20px;margin:16px 0}p{color:var(--text2)}"
+              "input{font:600 28px/1 ui-monospace,monospace;letter-spacing:.2em;width:9ch;padding:10px 14px;"
+              "border-radius:12px;border:0;background:var(--card2);color:var(--text)}"
+              "button{font:600 16px/1 inherit;border:0;border-radius:22px;padding:14px 22px;background:var(--accent);"
+              "color:var(--ink);cursor:pointer;margin-left:8px}.note{color:var(--warn);font-weight:600}"
+              "</style></head><body><main><div class=\"logo\">K</div><div class=\"card\"><h2>KaiMods</h2>"
+              "<p>Type the code your Switch shows in KaiMods (Files, Your phone).</p>");
+    if (note)
+        bufPrintf(&b, "<p class=\"note\">%s</p>", note);
+    bufPrintf(&b, "<form action=\"/go\" method=\"get\" autocomplete=\"off\"><input name=\"code\" "
+                  "inputmode=\"numeric\" maxlength=\"9\" placeholder=\"000000\" autofocus required>"
+                  "<button>Open</button></form></div></main></body></html>");
+    if (b.failed || !b.p)
+        respondText(fd, 500, "Out of memory");
+    else
+        respond(fd, code, "text/html; charset=utf-8", b.p, (long long)b.n, NULL);
+    free(b.p);
+}
+
+// /go?code=...: the right code (compared in full) goes on to the keyed
+// address; a wrong one counts, and after PHONE_CODE_TRIES none is taken.
+static void checkCode(int fd, const char *query)
+{
+    char typed[PHONE_CODE_LEN + 1];
+    bool formed = phoneCodeParse(query, typed, sizeof(typed));
+    char key[PHONE_KEY_LEN + 1];
+    pthread_mutex_lock(&g_lock);
+    bool locked = g_status.code_misses >= PHONE_CODE_TRIES;
+    unsigned diff = !formed || !g_code[0] || !g_key[0];
+    for (int i = 0; i < PHONE_CODE_LEN; i++)
+        diff |= (unsigned)(typed[i] ^ g_code[i]);
+    bool right = !locked && !diff;
+    if (!right && !locked)
+        g_status.code_misses++;
+    locked = g_status.code_misses >= PHONE_CODE_TRIES;
+    memcpy(key, g_key, sizeof(key));
+    pthread_mutex_unlock(&g_lock);
+    if (right) {
+        char location[96];
+        snprintf(location, sizeof(location), "Location: /k/%s/\r\n", key);
+        respond(fd, 302, "text/plain", "", 0, location);
+        return;
+    }
+    sendCodePage(fd, 403,
+                 locked ? "Too many wrong codes. On your Switch, press Y for a new code, then type that one."
+                        : "That isn't the code on your Switch. Try again.");
+}
+
 static void handle(int fd)
 {
     char head[HEAD_MAX + 1];
@@ -675,7 +786,17 @@ static void handle(int fd)
     memcpy(target, sp + 1, (size_t)(sp2 - sp - 1));
     target[sp2 - sp - 1] = '\0';
     const char *rest;
-    if (strncmp(target, "/k/", 3) != 0 || !keyAt(target + 3, &rest)) {
+    if (strncmp(target, "/k/", 3) != 0) {  // The short address, for a PC.
+        bool get = !strcmp(method, "GET");
+        if (get && (!strcmp(target, "/") || !strncmp(target, "/?", 2)))
+            sendCodePage(fd, 200, NULL);
+        else if (get && !strncmp(target, "/go?", 4))
+            checkCode(fd, target + 4);
+        else
+            respondText(fd, 404, "Not found. Open the address your Switch shows (Files, Your phone).");
+        return;
+    }
+    if (!keyAt(target + 3, &rest)) {
         respondText(fd, 404, "This address is old: scan the code on your Switch again (Files, Your phone).");
         return;
     }
@@ -794,10 +915,73 @@ static void startConn(int fd)
     }
 }
 
+// A listening socket on the port (on every address the console has), or -1.
+static int openListen(int port)
+{
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0)
+        return -1;
+    int yes = 1;
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
+    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port), .sin_addr.s_addr = htonl(INADDR_ANY)};
+    setNonBlocking(fd);
+    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0 || listen(fd, 16) < 0) {
+        close(fd);
+        return -1;
+    }
+    pthread_mutex_lock(&g_lock);
+    g_listens++;
+    pthread_mutex_unlock(&g_lock);
+    return fd;
+}
+
+// The listening socket: 1 a phone is connecting, 0 none within timeout_ms,
+// -1 the socket stopped working.
+static int listenWait(int fd, int timeout_ms)
+{
+    for (int waited = 0; !g_stop && waited < timeout_ms; waited += 20) {
+        struct pollfd p = {.fd = fd, .events = POLLIN};
+        int r = poll(&p, 1, 0);
+        if (r < 0 && errno != EINTR)
+            return -1;
+        if (r > 0)
+            return p.revents & POLLIN ? 1 : -1;
+        usleep(20000);
+    }
+    return 0;
+}
+
+static void pause1s(void)
+{
+    for (int i = 0; i < 20 && !g_stop; i++)
+        usleep(50000);
+}
+
+// Takes each phone's connection until stopped. When the console sleeps or its
+// Wi-Fi drops, the listening socket can die and nothing would answer any more:
+// then (or when asked, phoneRelisten) a new one on the same port. The key and
+// the code stay, so the phone's address keeps working.
 static void *listenMain(void *arg)
 {
     (void)arg;
+    const char *why = NULL;
+    int logged = 0;
     while (!g_stop) {
+        if (g_relisten || g_listen < 0) {
+            if (g_relisten && !why)
+                why = "the network changed";
+            g_relisten = false;
+            if (g_listen >= 0)
+                close(g_listen);
+            g_listen = openListen(g_port);
+            if (g_listen < 0) {
+                pause1s();  // No network yet: again in a second.
+                continue;
+            }
+            if (why && logged++ < 5)
+                logLine("phone: listening again on port %d (%s)", g_port, why);
+            why = NULL;
+        }
         pthread_mutex_lock(&g_lock);
         bool full = g_clients >= CONN_MAX;
         pthread_mutex_unlock(&g_lock);
@@ -805,26 +989,53 @@ static void *listenMain(void *arg)
             usleep(20000);  // The next waits in the queue until one is done.
             continue;
         }
-        if (!waitReady(g_listen, POLLIN, 500) || g_stop)
+        int ready = listenWait(g_listen, 500);
+        if (g_stop || ready == 0)
             continue;
-        int fd = accept(g_listen, NULL, NULL);  // Doesn't wait (a phone that gave up: nothing).
-        if (fd >= 0)
+        struct sockaddr_in from;
+        socklen_t from_len = sizeof(from);
+        int fd = ready > 0 ? accept(g_listen, (struct sockaddr *)&from, &from_len) : -1;  // Doesn't wait.
+        if (fd >= 0) {
+            if (!g_visited) {
+                g_visited = true;
+                char ip[INET_ADDRSTRLEN] = "?";
+                inet_ntop(AF_INET, &from.sin_addr, ip, sizeof(ip));
+                logLine("phone: first visit this run, from %s", ip);
+            }
             startConn(fd);
+        } else if (ready < 0 || (!wouldBlock() && errno != EINTR && errno != ECONNABORTED)) {
+            why = "its socket stopped working";
+            g_relisten = true;
+            pause1s();
+        }
     }
     return NULL;
 }
 
-static void newKey(char *out)
+void phoneRelisten(void)
 {
-    uint8_t bytes[PHONE_KEY_LEN / 2];
+    if (g_running)
+        g_relisten = true;
+}
+
+int phoneListens(void)
+{
+    pthread_mutex_lock(&g_lock);
+    int n = g_listens;
+    pthread_mutex_unlock(&g_lock);
+    return n;
+}
+
+static void randomBytes(uint8_t *bytes, size_t size)
+{
     bool got = false;
 #ifdef __SWITCH__
-    randomGet(bytes, sizeof(bytes));
+    randomGet(bytes, size);
     got = true;
 #else
     FILE *f = fopen("/dev/urandom", "rb");
     if (f) {
-        got = fread(bytes, 1, sizeof(bytes), f) == sizeof(bytes);
+        got = fread(bytes, 1, size, f) == size;
         fclose(f);
     }
 #endif
@@ -832,11 +1043,28 @@ static void newKey(char *out)
         struct timeval tv;
         gettimeofday(&tv, NULL);
         srand((unsigned)(tv.tv_sec ^ tv.tv_usec ^ (long)getpid()));
-        for (size_t i = 0; i < sizeof(bytes); i++)
+        for (size_t i = 0; i < size; i++)
             bytes[i] = (uint8_t)(rand() >> 7);
     }
+}
+
+static void newKey(char *out)
+{
+    uint8_t bytes[PHONE_KEY_LEN / 2];
+    randomBytes(bytes, sizeof(bytes));
     for (size_t i = 0; i < sizeof(bytes); i++)
         snprintf(out + i * 2, 3, "%02x", bytes[i]);
+}
+
+// PHONE_CODE_LEN random digits (a million codes; PHONE_CODE_TRIES guesses).
+static void newCode(char *out)
+{
+    uint8_t bytes[8];
+    randomBytes(bytes, sizeof(bytes));
+    uint64_t v = 0;
+    for (size_t i = 0; i < sizeof(bytes); i++)
+        v = v << 8 | bytes[i];
+    snprintf(out, PHONE_CODE_LEN + 1, "%06u", (unsigned)(v % 1000000u));
 }
 
 bool phoneStart(int port, const char *page, size_t page_size)
@@ -848,19 +1076,13 @@ bool phoneStart(int port, const char *page, size_t page_size)
         return false;
     memcpy(copy, page, page_size);
     g_stop = false;
+    g_relisten = false;
+    g_visited = false;
     for (int i = 0; i < CONN_MAX; i++)
         g_conn[i] = -1;
-    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    g_port = port;
+    int fd = openListen(port);
     if (fd < 0) {
-        free(copy);
-        return false;
-    }
-    int yes = 1;
-    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
-    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port), .sin_addr.s_addr = htonl(INADDR_ANY)};
-    setNonBlocking(fd);
-    if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0 || listen(fd, 16) < 0) {
-        close(fd);
         free(copy);
         return false;
     }
@@ -868,7 +1090,11 @@ bool phoneStart(int port, const char *page, size_t page_size)
     free(g_page);
     g_page = copy;
     g_page_size = page_size;
-    newKey(g_key);
+    if (strlen(g_use_key) == PHONE_KEY_LEN)
+        memcpy(g_key, g_use_key, sizeof(g_key));
+    else
+        newKey(g_key);
+    newCode(g_code);
     memset(&g_status, 0, sizeof(g_status));
     pthread_mutex_unlock(&g_lock);
     g_listen = fd;
@@ -892,7 +1118,8 @@ void phoneStop(void)
         return;
     g_stop = true;
     pthread_join(g_thread, NULL);
-    close(g_listen);
+    if (g_listen >= 0)
+        close(g_listen);
     g_listen = -1;
     pthread_mutex_lock(&g_lock);
     for (int i = 0; i < CONN_MAX; i++)
@@ -909,6 +1136,7 @@ void phoneStop(void)
     }
     pthread_mutex_lock(&g_lock);
     g_key[0] = '\0';
+    g_code[0] = '\0';
     pthread_mutex_unlock(&g_lock);
     g_running = false;
 }
@@ -922,6 +1150,13 @@ void phoneKey(char *out, size_t size)
 {
     pthread_mutex_lock(&g_lock);
     snprintf(out, size, "%s", g_key);
+    pthread_mutex_unlock(&g_lock);
+}
+
+void phoneCode(char *out, size_t size)
+{
+    pthread_mutex_lock(&g_lock);
+    snprintf(out, size, "%s", g_code);
     pthread_mutex_unlock(&g_lock);
 }
 
@@ -948,5 +1183,16 @@ void phoneStatus(PhoneStatus *out)
     *out = g_status;
     out->running = g_running;
     out->clients = g_clients;
+    pthread_mutex_unlock(&g_lock);
+}
+
+void phoneUseKey(const char *key)
+{
+    size_t n = key ? strlen(key) : 0;
+    bool ok = n == PHONE_KEY_LEN;
+    for (size_t i = 0; ok && i < n; i++)
+        ok = (key[i] >= '0' && key[i] <= '9') || (key[i] >= 'a' && key[i] <= 'f');
+    pthread_mutex_lock(&g_lock);
+    snprintf(g_use_key, sizeof(g_use_key), "%s", ok ? key : "");
     pthread_mutex_unlock(&g_lock);
 }

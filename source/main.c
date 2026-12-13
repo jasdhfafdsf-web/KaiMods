@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "app.h"
+#include "cores.h"
 #include "files.h"
 #include "dump.h"
 #include "font.h"
@@ -83,6 +84,10 @@ static uint64_t readKeys(void)
         keys |= K_LEFT;
     if (pressed & (HidNpadButton_Right | HidNpadButton_StickLRight))
         keys |= K_RIGHT;
+    if (pressed & HidNpadButton_StickRUp)
+        keys |= K_RUP;
+    if (pressed & HidNpadButton_StickRDown)
+        keys |= K_RDOWN;
     return keys;
 }
 
@@ -180,6 +185,7 @@ int main(int argc, char **argv)
     appSetPhonePage("romfs:/phone.html");
     logOpen();
     logLine("romfs 0x%08X", romfs);
+    coresInit();  // Before any background thread: they move off the screen's core.
     bool own_out = R_SUCCEEDED(romfs) && ownFilesOut();
     if (own_out) {
         romfsExit();
@@ -201,7 +207,7 @@ int main(int argc, char **argv)
     hidInitializeTouchScreen();
     inputRepeatInit(&g_repeat, HidNpadButton_Up | HidNpadButton_Down | HidNpadButton_Left | HidNpadButton_Right |
                                    HidNpadButton_StickLUp | HidNpadButton_StickLDown | HidNpadButton_StickLLeft |
-                                   HidNpadButton_StickLRight | HidNpadButton_ZL | HidNpadButton_ZR);
+                                   HidNpadButton_StickLRight | HidNpadButton_StickRUp | HidNpadButton_StickRDown);
     // A first frame while the game list is read.
     gfxBegin();
     gfxClear(GFX_RGB(14, 16, 22));

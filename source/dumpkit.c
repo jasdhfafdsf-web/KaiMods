@@ -6,6 +6,7 @@
 #include <string.h>
 #include <strings.h>
 
+#include "convert.h"
 #include "util.h"
 
 // ---------------------------------------------------------------- LZ4
@@ -298,7 +299,7 @@ bool nsoUnpack(const char *nso_path, const char *out_base, NsoFacts *f, char *er
         goto done;
     }
     const char *name = pathName(out_base);
-    fprintf(out, "# %s, unpacked by DumpTruck from exefs/%s\n", name, pathName(nso_path));
+    fprintf(out, "# %s, unpacked by KaiMods from exefs/%s\n", name, pathName(nso_path));
     fprintf(out, "build_id=%s\n", f->build_id);
     fprintf(out, "image=%s.bin  (the code as it sits in memory: address 0 is its first byte)\n", name);
     fprintf(out, "text   0x%08X-0x%08X  code (read, execute)\n", f->text[0], f->text[0] + f->text[1]);
@@ -495,30 +496,33 @@ static void codeFiles(FILE *out, const char *folder)
 
 static void gameNotes(FILE *out, const GuideFacts *g)
 {
-    if (!strcasecmp(g->folder, "0100f2c0115b6000")) {
+    if (convIsTotk(g->folder)) {  // The Switch 1 game, or its Switch 2 Edition.
         char digits[24] = "";  // "1.0.0" -> "100", as in the size table's name.
         size_t n = 0;
         for (const char *p = g->version; *p && n + 1 < sizeof(digits); p++)
             if (*p != '.')
                 digits[n++] = *p;
         digits[n] = '\0';
+        // From 1.4.0 the table's name says the platform too (as convRetargetProduct knows).
+        bool platform = n == 3 && atoi(digits) >= 140;
         fprintf(out,
                 "## Notes for Tears of the Kingdom\n\n"
                 "- Most data files end in `.zs`: they're compressed with zstd, and most need one of the\n"
                 "  dictionaries in `Pack/ZsDic.pack.zs` (a SARC archive, itself zstd-compressed without a\n"
                 "  dictionary): `pack.zsdic` for `.pack.zs`, `bcett.byml.zsdic` for `.bcett.byml.zs`, `zs.zsdic`\n"
-                "  for the rest. DumpTruck copies `Pack/ZsDic.pack.zs` and the size tables by itself.\n"
+                "  for the rest. KaiMods copies `Pack/ZsDic.pack.zs` and the size tables by itself.\n"
                 "- `.pack` files are SARC archives; `.byml` and `.bgyml` are BYML (game data in a tree of\n"
                 "  values); models and textures are `.bfres` (many packed further); `.msbt` files (in\n"
                 "  `Mals/*.sarc.zs`) are the texts.\n"
-                "- `System/Resource/ResourceSizeTable.Product.%s.rsizetable.zs` lists how much memory each\n"
-                "  file needs (the number in its name is the game version without dots). A mod that makes a\n"
+                "- `System/Resource/ResourceSizeTable.Product.%s.%srsizetable.zs` lists how much memory each\n"
+                "  file needs (the number in its name is the game version without dots; from 1.4.0 the name\n"
+                "  has `Nin_NX_NVN.` before `rsizetable`). A mod that makes a\n"
                 "  file bigger, or adds one, usually has to list it there too, or the game can crash while\n"
                 "  loading. Files with a version number in their name belong to that version only.\n"
                 "- Code patches (`.ips`) are known to work with kaiHEN on 1.0.0 (build ID\n"
                 "  `082CE09B06E33A123CB1E2770F5F9147709033DB`). A patch only applies to the build ID it's\n"
                 "  named after.\n\n",
-                digits[0] ? digits : "<version>");
+                digits[0] ? digits : "<version>", platform ? "Nin_NX_NVN." : "");
     } else if (!strcasecmp(g->folder, "0400f5802371e000")) {
         fprintf(out,
                 "## Notes for Elden Ring (Switch 2)\n\n"
@@ -552,7 +556,7 @@ bool dumpWriteGuide(const char *folder, const GuideFacts *g)
 
     fprintf(out, "# %s %s: mod kit\n\n", g->name, g->version);
     fprintf(out,
-            "DumpTruck made this folder on your console from your own copy of the game. It holds what\n"
+            "KaiMods made this folder on your console from your own copy of the game. It holds what\n"
             "you need to make mods for it: give this file (and the folder) to an AI assistant on your PC,\n"
             "say what you want the mod to do, and ask it to follow the steps here. These are the game's\n"
             "files: keep them to yourself, and play modded games offline.\n\n");
@@ -585,7 +589,7 @@ bool dumpWriteGuide(const char *folder, const GuideFacts *g)
     }
     if (saves.files)
         fprintf(out, "| `save/` | A read-only backup of your saves (not needed for mods) |\n");
-    fprintf(out, "| `dumptruck.ini`, `info.txt` | What was dumped and when (KaiMods reads these) |\n\n");
+    fprintf(out, "| `kaimods-dump.ini`, `info.txt` | What was dumped and when (KaiMods reads these) |\n\n");
 
     fprintf(out,
             "## How kaiHEN loads mods\n\n"
@@ -605,21 +609,33 @@ bool dumpWriteGuide(const char *folder, const GuideFacts *g)
                 "  `code/<file>.bin` + 0x100 (the code file's header): `code/<file>.txt` has the addresses\n"
                 "  of the code's parts and the names the file carries. Use IPS32 (`IPS32` at the start, 4-byte\n"
                 "  big-endian offsets, 2-byte sizes, `EEOF` at the end) for offsets past 16 MB. Code is\n"
-                "  AArch64 (ARMv8, little endian).\n\n");
+                "  AArch64 (ARMv8, little endian). `info.txt` lists every code file (`main`, `subsdk...`)\n"
+                "  with its build ID and the name its `.ips` must have.\n"
+                "- **`.pchtxt` (IPSwitch text)** works too: KaiMods turns it into IPS when it installs the mod.\n"
+                "  Two things it doesn't warn about: `@flag offset_shift 0x100` must come after the\n"
+                "  `@nsobid-<BUILD ID>` line (each `@nsobid` line resets it), and each patch's bytes must\n"
+                "  have no spaces (`1F2003D5`, not `1F 20 03 D5`: only the first byte would be kept).\n\n");
 
     fprintf(out,
             "## Making a mod for KaiMods\n\n"
-            "Make a folder (or a .zip of it) like this:\n\n"
+            "Make a folder named after the mod (or a .zip of it) like this:\n\n"
             "```\n"
-            "My Mod/\n"
-            "  mod.ini\n"
+            "Infinite Stamina/\n"
             "  %s/romfs/<path of each data file>\n",
             id);
     if (!g->switch2 && g->build_id[0])
-        fprintf(out, "  exefs_patches/%s.ips      (a code patch, if it has one)\n", g->build_id);
+        fprintf(out, "  %s/exefs/%s.ips      (a code patch, if it has one; or a .pchtxt)\n", id, g->build_id);
     fprintf(out,
             "```\n\n"
-            "`mod.ini`, one setting per line:\n\n"
+            "Copy it to the SD card (with KaiMods open, a PC on the USB cable sees the SD card), then in\n"
+            "KaiMods' Files tab open it and choose Install as mod. KaiMods names the mod after the folder\n"
+            "or .zip and writes the mod's own record: a `mod.ini` in it isn't read. Keep the `%s` folder\n"
+            "in the paths, for code patches too: KaiMods uses it to know the mod was made for this game.\n"
+            "KaiMods checks every path against `romfs_list.txt` and says so if a file isn't somewhere the\n"
+            "game has files.\n\n"
+            "To give the mod its own name, summary and notes, it can be a ready mod folder instead, copied\n"
+            "to `sdmc:/kaihen/mods/%s/<mod folder>/`: `romfs/<path>`%s straight inside\n"
+            "it, with a `mod.ini`, one setting per line:\n\n"
             "```\n"
             "name=Infinite Stamina\n"
             "author=you\n"
@@ -627,11 +643,8 @@ bool dumpWriteGuide(const char *folder, const GuideFacts *g)
             "game_version=%s\n"
             "summary=One line about what it does\n"
             "```\n\n"
-            "Copy it to the SD card (with KaiMods open, a PC on the USB cable sees the SD card), then in\n"
-            "KaiMods' Files tab open it and choose Install as mod. Keep the `%s` folder in the paths: KaiMods\n"
-            "uses it to know the mod was made for this game. KaiMods checks every path against\n"
-            "`romfs_list.txt` and says so if a file isn't somewhere the game has files.\n\n",
-            g->version, id);
+            "It shows on the game's page as it is: nothing is checked or converted.\n\n",
+            id, g->folder, g->switch2 ? "" : " and `exefs_patches/<BUILD ID>.ips` (IPS only)", g->version);
 
     if (listed && st->files) {
         fprintf(out, "## The game's data at a glance\n\nKinds of files (from `romfs_list.txt`):\n\n");
@@ -659,18 +672,23 @@ bool dumpWriteGuide(const char *folder, const GuideFacts *g)
             "`romfs_list.txt`) into `want.txt` in this folder, one per line, and dump the data again.\n"
             "A line ending in `/` takes a whole folder; `*` matches anything, `?` one character:\n\n"
             "```\n/Pack/Actor/\n/System/Resource/*.rsizetable.zs\n```\n\n"
-            "Or copy all of them: start the game holding R, open KaiMods, press ZR on the game, then\n"
-            "press X (**Every file**). It checks the free space first, and a stopped copy carries on\n"
-            "where it left off.\n\n");
+            "Or on the console: start the game holding R, open KaiMods, press ZR on the game and pick\n"
+            "**Pick files**: tick files and whole folders from the list (Y types names, parts of names\n"
+            "or paths: `zonai`, `*.bfres`, `Pack/Actor/`). KaiMods adds them to `want.txt` and copies\n"
+            "them.\n\n"
+            "Or copy all of them: start the game holding R, open KaiMods, press ZR on the game and\n"
+            "pick **Every game file**. A stopped copy carries on where it left off.\n\n");
 
     gameNotes(out, g);
 
     fprintf(out,
             "## Asking an AI\n\n"
-            "Something like: *\"This folder is a DumpTruck dump of my copy of %s, version %s.\n"
+            "Something like: *\"This folder is a KaiMods dump of my copy of %s, version %s.\n"
             "Read AI-README.md first. I want a mod that ... Work out which files to change, write any tools you need, and\n"
-            "give me the finished mod as a folder with mod.ini and the files at the right paths for\n"
-            "kaiHEN.\"* Test one change at a time, and keep a copy of every file you replace.\n",
+            "give me the finished mod as a folder named after it, laid out as in Making a mod for KaiMods.\"*\n"
+            "Test one change at a time, and keep a copy of every file you replace.\n\n"
+            "KaiMods' source has a longer guide for this: `docs/MAKING_MODS_WITH_AI.md` (file formats,\n"
+            "tools, checks before installing), and a prompt to start from in `docs/AI_MOD_PROMPT.md`.\n",
             g->name, g->version);
     free(st);
     return fclose(out) == 0;

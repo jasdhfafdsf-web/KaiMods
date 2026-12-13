@@ -1,6 +1,6 @@
 """Turns crawl.py's result into jobs for catalog.c (KaiMods' converter, run on the PC).
 
-Usage: python -I prepare.py <crawl.json> <cache folder> <jobs folder> [picks.json]
+Usage: python -I prepare.py <crawl.json> <cache folder> <jobs folder> [picks.json [game version]]
 
 Writes <jobs>/index.tsv, one line per downloadable file:
   mod id, file id, archive (a downloaded copy, or "-"), paths file, file name,
@@ -8,7 +8,8 @@ Writes <jobs>/index.tsv, one line per downloadable file:
   version, and 1 if its files name two or more game versions (then a version
   in a file's description is the game's, not the mod's)
 and <jobs>/paths/<file id>.txt with the paths inside its archive. picks.json
-gives the parts and left-out paths of KaiMods' picks, as in the app.
+gives the parts and left-out paths of KaiMods' picks, as in the app (left-out
+paths only on the versions a pick names).
 """
 import html
 import json
@@ -27,6 +28,20 @@ def versions_in(text):
     return found
 
 
+def load_picks(path, version):
+    """KaiMods' picks by file. A pick's "also" files (the same mod for other game
+    versions) get its parts too; its skip and why apply only on its "versions"
+    (on every version when it names none)."""
+    picks = {}
+    with open(path, encoding="utf-8") as f:
+        for p in json.load(f):
+            if version and p.get("versions") and version not in p["versions"]:
+                p = {k: v for k, v in p.items() if k not in ("skip", "why")}
+            for file_id in [p["file"]] + p.get("also", []):
+                picks[file_id] = p
+    return picks
+
+
 def plain(text, limit=1500):
     text = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", text or "", flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
@@ -41,11 +56,7 @@ def clean(text):
 
 def main():
     crawl, cache, jobs = sys.argv[1], sys.argv[2], sys.argv[3]
-    picks = {}
-    if len(sys.argv) > 4:
-        with open(sys.argv[4], encoding="utf-8") as f:
-            for p in json.load(f):
-                picks[p["file"]] = p
+    picks = load_picks(sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else "") if len(sys.argv) > 4 else {}
     with open(crawl, encoding="utf-8") as f:
         data = json.load(f)
     os.makedirs(os.path.join(jobs, "paths"), exist_ok=True)

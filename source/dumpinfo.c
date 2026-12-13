@@ -46,7 +46,10 @@ static void infoValue(const char *text, const char *key, char *out, size_t size)
     infoValueOf(text, key, false, out, size);
 }
 
-// A dump from before DumpTruck: its info.txt says what's there.
+#define INFO_FILE "kaimods-dump.ini"
+#define INFO_FILE_OLD "dumptruck.ini"  // The same record, as dumps before 1.1 named it.
+
+// A dump from before those records: its info.txt says what's there.
 static bool loadOld(uint64_t program_id, DumpInfo *out)
 {
     char path[KM_PATH_MAX];
@@ -89,10 +92,13 @@ bool dumpInfoLoad(uint64_t program_id, DumpInfo *out)
 {
     memset(out, 0, sizeof(*out));
     char path[KM_PATH_MAX];
-    infoPath(program_id, "dumptruck.ini", path, sizeof(path));
+    infoPath(program_id, INFO_FILE, path, sizeof(path));
     static Ini ini;
-    if (!iniLoad(&ini, path))
-        return loadOld(program_id, out);
+    if (!iniLoad(&ini, path)) {
+        infoPath(program_id, INFO_FILE_OLD, path, sizeof(path));
+        if (!iniLoad(&ini, path))
+            return loadOld(program_id, out);
+    }
     strCopy(out->name, sizeof(out->name), iniGet(&ini, "name"));
     strCopy(out->code_version, sizeof(out->code_version), iniGet(&ini, "code_version"));
     strCopy(out->build_id, sizeof(out->build_id), iniGet(&ini, "build_id"));
@@ -131,7 +137,7 @@ bool dumpInfoSave(uint64_t program_id, const DumpInfo *in)
     snprintf(number, sizeof(number), "%lld", in->updated ? in->updated : (long long)time(NULL));
     iniSet(&ini, "updated", number);
     char path[KM_PATH_MAX];
-    infoPath(program_id, "dumptruck.ini", path, sizeof(path));
+    infoPath(program_id, INFO_FILE, path, sizeof(path));
     return mkdirsFor(path) && iniSave(&ini, path);
 }
 
@@ -147,4 +153,47 @@ bool dumpInfoListFor(uint64_t program_id, const char *version, char *out, size_t
         return false;
     }
     return true;
+}
+
+bool dumpWantAdd(uint64_t program_id, const WantList *add, int *added)
+{
+    *added = 0;
+    char path[KM_PATH_MAX], other[KM_PATH_MAX];
+    infoPath(program_id, "want.txt", path, sizeof(path));
+    infoPath(program_id, "want.txt.txt", other, sizeof(other));
+    if (!fileExists(path) && fileExists(other))
+        strCopy(path, sizeof(path), other);
+    char *text = fileRead(path, 256 * 1024, NULL);
+    static WantList have;
+    selectParseWant(text, &have);
+    size_t length = text ? strlen(text) : 0;
+    size_t size = length + 512 + (size_t)add->count * (SELECT_PATTERN_SIZE + 1);
+    char *out = malloc(size);
+    if (!out) {
+        free(text);
+        return false;
+    }
+    size_t at = 0;
+    if (length) {
+        memcpy(out, text, length);
+        at = length;
+        if (out[at - 1] != '\n')
+            out[at++] = '\n';
+    } else {
+        at = (size_t)snprintf(out, size,
+                              "# The game files KaiMods copies when it dumps this game's data, one a line: a path\n"
+                              "# from the game's RomFS (a folder ends in /), * any run of characters, ? one.\n");
+    }
+    free(text);
+    for (int i = 0; i < add->count; i++) {
+        int before = have.count;
+        selectFromInput(add->patterns[i], &have);  // A pattern from it is read back as it is.
+        if (have.count == before)
+            continue;
+        at += (size_t)snprintf(out + at, size - at, "%s\n", add->patterns[i]);
+        (*added)++;
+    }
+    bool ok = *added == 0 || (mkdirsFor(path) && fileWrite(path, out, at));
+    free(out);
+    return ok;
 }

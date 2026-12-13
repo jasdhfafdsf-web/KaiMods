@@ -12,6 +12,15 @@
 
 // ---------------------------------------------------------------- catalog
 
+// A JSON list of strings (a catalog's "versions", a file's "for") holds text.
+static bool listHas(const JsonValue *list, const char *text)
+{
+    for (const JsonValue *v = list && list->type == JSON_ARRAY ? list->child : NULL; v; v = v->next)
+        if (v->type == JSON_STRING && !strcmp(v->text, text))
+            return true;
+    return false;
+}
+
 static void catFile(const JsonValue *f, CatFile *out)
 {
     memset(out, 0, sizeof(*out));
@@ -42,7 +51,8 @@ bool dbCatalogLoad(const char *dir, const char *folder, const char *game_version
         return false;
     const JsonValue *root = jsonRoot(doc);
     const char *version = jsonText(root, "version");
-    bool ok = !strcasecmp(jsonText(root, "folder"), folder) && (!strcmp(version, game_version) || !strcmp(version, "*"));
+    bool ok = !strcasecmp(jsonText(root, "folder"), folder) &&
+              (!strcmp(version, game_version) || !strcmp(version, "*") || listHas(jsonGet(root, "versions"), game_version));
     const JsonValue *mods = jsonGet(root, "mods");
     ok = ok && mods && mods->type == JSON_ARRAY;
     int n = 0;
@@ -74,6 +84,10 @@ bool dbCatalogLoad(const char *dir, const char *folder, const char *game_version
             const JsonValue *files = jsonGet(m, "files");
             for (const JsonValue *f = files && files->type == JSON_ARRAY ? files->child : NULL;
                  f && c->file_count < CAT_FILES_MAX; f = f->next) {
+                // A file checked for some versions only: "for" lists them.
+                const JsonValue *only = jsonGet(f, "for");
+                if (only && !listHas(only, game_version))
+                    continue;
                 catFile(f, &c->files[c->file_count]);
                 if (c->files[c->file_count].id > 0)
                     c->file_count++;
@@ -359,10 +373,62 @@ static void urlEncode(const char *in, char *out, size_t size)
     out[at] = '\0';
 }
 
-void gbListUrl(char *out, size_t size, int game_id, const char *sort, int page, int per_page)
+void gbListUrl(char *out, size_t size, int game_id, const char *sort, int page, int per_page, int category_id)
 {
-    snprintf(out, size, GB_API "/Mod/Index?_nPage=%d&_nPerpage=%d&_aFilters%%5BGeneric_Game%%5D=%d&_sSort=%s", page,
-             per_page, game_id, sort);
+    int n = snprintf(out, size, GB_API "/Mod/Index?_nPage=%d&_nPerpage=%d&_aFilters%%5BGeneric_Game%%5D=%d&_sSort=%s",
+                     page, per_page, game_id, sort);
+    if (category_id > 0 && n > 0 && (size_t)n < size)
+        snprintf(out + n, size - (size_t)n, "&_aFilters%%5BGeneric_Category%%5D=%d", category_id);
+}
+
+void gbCategoriesUrl(char *out, size_t size, int game_id)
+{
+    snprintf(out, size, GB_API "/Mod/Categories?_idGameRow=%d&_sSort=a_to_z&_bShowEmpty=true", game_id);
+}
+
+static int moreMods(const void *a, const void *b)
+{
+    const DbCategory *x = a, *y = b;
+    if (x->count != y->count)
+        return x->count > y->count ? -1 : 1;
+    return strcasecmp(x->name, y->name);
+}
+
+void dbSortCategories(DbCategory *cats, int count)
+{
+    if (count > 1)
+        qsort(cats, (size_t)count, sizeof(*cats), moreMods);
+}
+
+bool gbParseCategories(const char *json, size_t size, DbCategory *out, int max, int *count)
+{
+    *count = 0;
+    JsonDoc *doc = jsonParse(json, size);
+    if (!doc)
+        return false;
+    const JsonValue *root = jsonRoot(doc);
+    bool ok = root && root->type == JSON_ARRAY;
+    // Every one first (to keep the biggest), then cut to max.
+    int n = 0;
+    for (const JsonValue *c = ok ? root->child : NULL; c; c = c->next)
+        n++;
+    DbCategory *all = n ? calloc((size_t)n, sizeof(DbCategory)) : NULL;
+    int kept = 0;
+    for (const JsonValue *c = all ? root->child : NULL; c; c = c->next) {
+        const JsonValue *obsolete = jsonGet(c, "_bIsObsolete");
+        DbCategory *x = &all[kept];
+        x->id = (int)jsonInt(c, "_idRow");
+        strCopy(x->name, sizeof(x->name), jsonText(c, "_sName"));
+        x->count = (int)jsonInt(c, "_nItemCount");
+        if (x->id > 0 && x->name[0] && x->count > 0 && !(obsolete && obsolete->type == JSON_TRUE))
+            kept++;
+    }
+    dbSortCategories(all, kept);
+    for (int i = 0; i < kept && *count < max; i++)
+        out[(*count)++] = all[i];
+    free(all);
+    jsonFree(doc);
+    return ok;
 }
 
 void gbSearchUrl(char *out, size_t size, int game_id, const char *query, int page)
